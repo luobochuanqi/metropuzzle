@@ -1,0 +1,26 @@
+const paths = {
+  compass: '<circle cx="12" cy="12" r="9"/><path d="m16 8-2 6-6 2 2-6Z"/>',
+  arrow: '<path d="M5 12h14m-6-6 6 6-6 6"/>',
+  back: '<path d="M19 12H5m6-6-6 6 6 6"/>',
+  pin: '<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>',
+  book: '<path d="M12 5C8 2 3 4 3 4v15s5-2 9 1c4-3 9-1 9-1V4s-5-2-9 1v15"/>',
+  spark: '<path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5Zm7-1v4m-2-2h4"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  walk: '<circle cx="14" cy="4" r="2"/><path d="m7 21 4-7-2-4 4-3 2 5 4 1m-9-4-4 4m5 1 5 7"/>',
+  bike: '<circle cx="5" cy="16" r="4"/><circle cx="19" cy="16" r="4"/><path d="m5 16 5-9 5 9H5m5-9h7l2 9M8 4h4m4 0h2l2 4"/>',
+  metro: '<rect x="5" y="2" width="14" height="17" rx="4"/><path d="M5 11h14M8 22l2-3m4 0 2 3M9 6h6m-6 9h.01M15 15h.01"/>',
+  history: '<path d="m3 8 9-5 9 5H3Zm2 3v7m5-7v7m4-7v7m5-7v7M3 21h18M2 18h20"/>',
+  finance: '<path d="M4 21V9l6-3v15m0-15V3l10 4v14M2 21h20M7 11v1m0 3v1m7-8v2m3-1v2m-3 2v2m3-1v2"/>',
+  red: '<path d="M5 21V3m0 1c5-4 9 4 15 0v10c-6 4-10-4-15 0"/>',
+  local: '<path d="M3 11h18l-2-7H5l-2 7Zm1 0v10h16V11M9 21v-7h6v7M3 11c1 3 4 3 5 0 1 3 4 3 5 0 1 3 4 3 5 0 1 3 3 2 3 0"/>',
+  lock: '<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V6a4 4 0 0 1 8 0v4m-4 4v3"/>',
+  check: '<path d="m5 12 4 4L19 6"/>',
+  hint: '<path d="M9 18h6m-5 3h4M8 14a7 7 0 1 1 8 0c-1 1-1 2-1 2H9s0-1-1-2Z"/>',
+  flag: '<path d="M5 21V3m0 0h14l-3 5 3 5H5"/>',
+  close: '<path d="m6 6 12 12M6 18 18 6"/>',
+  info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10h.01"/>',
+  route: '<circle cx="5" cy="5" r="2"/><circle cx="19" cy="19" r="2"/><path d="M5 7v8a4 4 0 0 0 4 4h4m6-2V9a4 4 0 0 0-4-4h-4"/>',
+  export: '<path d="M12 3v12m-4-4 4 4 4-4M4 15v6h16v-6"/>',
+};
+
+export const icon = (name, cls = '') => `<svg class="icon ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name] || paths.compass}</svg>`;

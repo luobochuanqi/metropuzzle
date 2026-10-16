@@ -3,3 +3,10 @@ docs/MCP-usage.md
 .tmp/*
 data/PolisSH-fudan-5
 docs/trip-hackson-mcp-report.md
+node_modules/
+.env
+.env.*
+!.env.example
+dist/
+coverage/
+.DS_Store
