@@ -1,1 +1,5 @@
 docs/MCP-usage.md
+.omp/*
+.tmp/*
+data/PolisSH-fudan-5
+docs/trip-hackson-mcp-report.md
