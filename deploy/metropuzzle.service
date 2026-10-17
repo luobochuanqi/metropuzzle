@@ -10,7 +10,7 @@ Group=metropuzzle
 WorkingDirectory=/opt/metropuzzle/current
 Environment=NODE_ENV=production
 EnvironmentFile=/etc/metropuzzle.env
-ExecStart=/opt/metropuzzle/runtime/bin/node /opt/metropuzzle/current/server.mjs
+ExecStart=/opt/metropuzzle/runtime/bin/node server.mjs
 Restart=on-failure
 RestartSec=5
 TimeoutStopSec=30
