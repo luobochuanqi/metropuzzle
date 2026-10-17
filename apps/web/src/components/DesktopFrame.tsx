@@ -13,7 +13,7 @@ export function DesktopFrame() {
     <div className="df">
       <aside className="df__side">
         <img className="df__logo" src="/icons/icon.svg" alt="" />
-        <h1 className="df__name">都市谜境</h1>
+        <h1 className="df__name">城境探秘</h1>
         <p className="df__slogan">一句话生成你的城市解谜探险</p>
         <ul className="df__points">
           <li>AI 分钟级生成定向探险路线与谜题</li>
@@ -28,7 +28,7 @@ export function DesktopFrame() {
       </aside>
       <div className="df__phone">
         <div className="df__screen">
-          <iframe title="都市谜境" src={inner.toString()} allow="camera; geolocation; clipboard-write; web-share" />
+          <iframe title="城境探秘" src={inner.toString()} allow="camera; geolocation; clipboard-write; web-share" />
         </div>
         <div className="df__island" />
       </div>
