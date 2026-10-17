@@ -1,0 +1,12 @@
+{
+  "name": "metropuzzle",
+  "private": true,
+  "packageManager": "pnpm@9.15.9",
+  "scripts": {
+    "dev:web": "pnpm --filter @metropuzzle/web dev",
+    "dev:server": "cd apps/server && go run ./cmd/metropuzzle",
+    "build:web": "pnpm --filter @metropuzzle/web build",
+    "build": "pnpm build:web && cd apps/server && go build -o ../../bin/metropuzzle ./cmd/metropuzzle",
+    "check": "pnpm --filter @metropuzzle/web typecheck && cd apps/server && go vet ./... && go test ./..."
+  }
+}

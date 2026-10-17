@@ -1,0 +1,69 @@
+/* MetroPuzzle Design Tokens v1.0 —— 来源 docs/design/experience/design-system.md §1.4 / §8 */
+:root {
+  --paper:#E7D6B6; --paper-lite:#F0E2C8; --paper-dim:#DCC69F; --paper-hi:#F5EDDC;
+  --paper-edge:#C9AE82;
+  --ink:#2A241C; --ink-muted:#5C5245; --ink-faint:#7D7263;
+  --seal:#A02C22; --seal-deep:#7A1D15; --seal-hi:#E9B87A;
+  --thread:#9E2418; --paper-on-seal:#F3E7CE;
+  --ok:#3F6B4A; --warn:#8A5A12; --err:#7A1D15;
+
+  --bp:#0B1826; --bp-panel:#10344C; --bp-hi:#143F5C;
+  --bp-grid:#33546F; --bp-rule:#A9C9E3;
+  --bp-ink:#E6EFF6; --bp-ink-muted:#8FA8BE; --bp-ink-faint:#67809B;
+  --bp-hot:#E4553F;
+
+  /* 语义层：组件只读这一层，切域只换 [data-surface] 映射 */
+  --surface:var(--paper); --surface-raised:var(--paper-lite); --surface-sunken:var(--paper-dim); --surface-overlay:var(--paper-hi);
+  --border-hairline:var(--paper-edge); --border-strong:var(--ink);
+  --text-primary:var(--ink); --text-secondary:var(--ink-muted); --text-tertiary:var(--ink-faint); --text-on-accent:var(--paper-on-seal);
+  --accent:var(--seal); --accent-pressed:var(--seal-deep); --thread-color:var(--thread);
+  --shadow-1:0 1px 0 rgb(42 36 28/.10), 0 2px 10px rgb(42 36 28/.08);
+  --shadow-2:0 2px 0 rgb(42 36 28/.12), 0 12px 32px rgb(42 36 28/.16);
+  --shadow-inset:inset 0 1px 2px rgb(42 36 28/.18);
+  --scrim:rgb(42 36 28/.48);
+
+  --font-display:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
+  --font-body:"Noto Sans SC","PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",sans-serif;
+  --font-hand:"LXGW WenKai","Kaiti SC","STKaiti","KaiTi",serif;
+  --font-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+
+  --fs-display-1:40px; --lh-display-1:1.15;
+  --fs-display-2:30px; --lh-display-2:1.2;
+  --fs-title:22px;     --lh-title:1.35;
+  --fs-heading:18px;   --lh-heading:1.5;
+  --fs-body:15px;      --lh-body:1.75;
+  --fs-story:17px;     --lh-story:1.9;
+  --fs-label:13px;     --lh-label:1.5;
+  --fs-micro:11px;     --lh-micro:1.4;
+
+  --ease-paper:cubic-bezier(0.22,0.61,0.36,1);
+  --ease-ink:cubic-bezier(0.16,1,0.30,1);
+  --ease-press:cubic-bezier(0.34,1.56,0.64,1);
+  --ease-measure:cubic-bezier(0.65,0.05,0.36,1);
+  --dur-1:100ms; --dur-2:180ms; --dur-3:280ms; --dur-4:420ms; --dur-5:900ms;
+
+  --r-card:8px; --r-control:4px; --r-cell:2px; --r-round:9999px;
+
+  --tap-min:48px; --actionbar-h:72px; --tabbar-h:56px;
+  /* z 刻度：对应 lib/z.ts，组件不写裸数字 */
+  --z-base:0; --z-map:10; --z-map-overlay:20; --z-sticky:30; --z-drawer:40; --z-modal:50; --z-toast:60; --z-grain:70;
+  --pad-x:20px;
+}
+
+@media (min-width: 480px) {
+  :root { --pad-x:24px; }
+}
+
+[data-surface="blueprint"] {
+  --surface:var(--bp); --surface-raised:var(--bp-panel); --surface-sunken:var(--bp); --surface-overlay:var(--bp-hi);
+  --border-hairline:var(--bp-grid); --border-strong:var(--bp-rule);
+  --text-primary:var(--bp-ink); --text-secondary:var(--bp-ink-muted); --text-tertiary:var(--bp-ink-faint); --text-on-accent:var(--paper-on-seal);
+  --accent:var(--seal); --accent-pressed:var(--seal-deep); --thread-color:var(--bp-hot);
+  --shadow-1:0 1px 0 rgb(0 0 0/.40), 0 2px 12px rgb(0 0 0/.32);
+  --shadow-2:0 2px 0 rgb(0 0 0/.48), 0 14px 36px rgb(0 0 0/.44);
+  --scrim:rgb(4 10 18/.60);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-1:0ms; --dur-2:0ms; --dur-3:60ms; --dur-4:60ms; --dur-5:0ms; }
+}

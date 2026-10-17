@@ -1,0 +1,792 @@
+/* S5–S9 游玩屏。色值/时长/z-index 全走 token；卡片与按钮一律用 components/ui，不在这里重写 */
+
+/* ---------- S5 → S6 共用的舞台 ---------- */
+/* 一次渲染、两套外壳：展开态地图铺满屏，导航态收成上半屏。地图实例不重建，
+   这样「展开结束地图不消失」是结构上成立的，而不是靠两段动画接得巧。 */
+.play-stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.play-stage__map {
+  position: relative;
+  flex: none;
+  height: 42dvh;
+  min-height: 220px;
+  /* 纸张按容器比例投影，四周留白由蓝图底色承担；不用纯色块盖住，纸边是不规则的 */
+  background: linear-gradient(180deg, var(--bp) 0%, color-mix(in srgb, var(--bp) 88%, #0f2a3e) 100%);
+  overflow: hidden;
+}
+.play-stage--unfold {
+  min-height: 100dvh;
+}
+.play-stage--unfold .play-stage__map {
+  height: auto;
+  flex: 1;
+  min-height: 0;
+  background: #2a1d10;
+}
+/* 演出态的纸面铺满，不留边（地图容器本身是定位上下文） */
+/* 演出期间只留「跳过」一行，其他 DOM 一律不出现在纸上（§2.10） */
+.play-unfold__bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: calc(env(safe-area-inset-top) + 10px);
+  z-index: var(--z-sticky);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 var(--pad-x);
+  pointer-events: none;
+}
+.play-unfold__bar > * {
+  pointer-events: auto;
+}
+.play-unfold__hint {
+  font-size: var(--fs-label);
+  letter-spacing: 0.1em;
+  color: #f5eddc;
+  text-shadow: 0 1px 8px rgb(30 20 10 / 0.65);
+  pointer-events: none;
+}
+.play-skip {
+  color: #f5eddc;
+  text-shadow: 0 1px 8px rgb(30 20 10 / 0.65);
+}
+
+/* ---------- S6 点位探索 ---------- */
+.play-sheet {
+  flex: 1;
+  padding: 18px var(--pad-x) calc(var(--actionbar-h) + env(safe-area-inset-bottom) + 24px);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.play-skip {
+  color: #f5eddc;
+  text-shadow: 0 1px 8px rgb(30 20 10 / 0.65);
+}
+
+.play-sheet__head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.play-sheet__meta {
+  margin: 0;
+  font-family: var(--font-mono);
+}
+.play-taskbrief {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 10px;
+  align-items: baseline;
+  padding: 10px 12px;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--r-control);
+  background: var(--surface-raised);
+}
+.play-taskbrief__mode {
+  font-size: var(--fs-micro);
+  letter-spacing: 0.08em;
+  color: var(--bp-hot);
+}
+.play-taskbrief__text {
+  font-size: var(--fs-body);
+  line-height: 1.5;
+}
+.play-taskbrief .u-micro {
+  grid-column: 2;
+}
+.play-story {
+  border-top: 1px solid var(--border-hairline);
+  padding-top: 12px;
+}
+.play-story summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: var(--fs-label);
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+  cursor: pointer;
+  list-style: none;
+}
+.play-story summary::-webkit-details-marker {
+  display: none;
+}
+.play-story[open] summary svg {
+  transform: rotate(180deg);
+}
+.play-story p {
+  margin: 10px 0 0;
+}
+/* 故事内嵌片：纸境内容嵌在蓝图屏里，本身是一小块纸 */
+.play-story p {
+  background: var(--paper-lite);
+  color: var(--ink);
+  border: 1px solid var(--paper-edge);
+  border-radius: var(--r-control);
+  padding: 12px 14px;
+}
+.play-sheet__acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.play-linkbtn {
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--accent);
+  font-size: var(--fs-label);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.play-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.play-topbar-right .u-iconbtn {
+  margin-left: 0;
+}
+
+/* ---------- 进度罗盘 ---------- */
+.play-compass {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.play-compass svg {
+  position: absolute;
+  inset: 0;
+}
+.play-compass__ring {
+  fill: none;
+  stroke: var(--border-hairline);
+  stroke-width: 1.5;
+}
+.play-compass__tick {
+  stroke: var(--border-hairline);
+  stroke-width: 1.5;
+}
+.play-compass__tick--done {
+  stroke: var(--thread-color);
+}
+.play-compass__arc {
+  fill: none;
+  stroke: var(--thread-color);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  transform-origin: 50% 50%;
+  transform: rotate(-90deg);
+  transition: stroke-dasharray var(--dur-4) var(--ease-measure);
+}
+.play-compass__num {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+.play-compass__total {
+  display: none;
+}
+
+/* ---------- S7 任务页 ---------- */
+.play-task {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+.play-task__page {
+  flex: 1;
+  padding-bottom: calc(var(--actionbar-h) + env(safe-area-inset-bottom) + 16px);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.play-mode {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.play-mode__title {
+  font-size: var(--fs-label);
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+}
+/* 题面：纸境排版（--fs-story 17px/1.9），是读题区的视觉主体 */
+.play-mode__prompt {
+  margin: 0;
+  padding: 0;
+}
+.play-frame {
+  position: relative;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--r-card);
+  background: var(--surface-sunken);
+  overflow: hidden;
+  touch-action: none;
+}
+.play-frame img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.play-frame__lens {
+  position: absolute;
+  width: 96px;
+  height: 96px;
+  border-radius: var(--r-round);
+  border: 2px solid var(--paper-on-seal);
+  box-shadow: 0 6px 20px rgb(42 36 28 / 0.35);
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+.play-frame__lens[data-pinned='1'] {
+  border-color: var(--accent);
+}
+.play-frame__grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgb(243 231 206 / 0.45) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(243 231 206 / 0.45) 1px, transparent 1px);
+  background-size: 33.33% 33.33%;
+}
+.play-frame__box {
+  position: absolute;
+  border: 2px dashed var(--paper-on-seal);
+  border-radius: var(--r-cell);
+  pointer-events: none;
+}
+.play-tasklist {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.play-tasklist li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--fs-label);
+}
+.play-tasklist svg {
+  color: var(--accent);
+  flex: none;
+}
+.play-answer-spec {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  color: var(--text-secondary);
+}
+.play-result {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 14px;
+  border-radius: var(--r-control);
+}
+.play-result--ok {
+  background: color-mix(in srgb, var(--ok) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ok) 40%, transparent);
+}
+.play-result--bad {
+  background: color-mix(in srgb, var(--err) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--err) 34%, transparent);
+}
+.play-result--note {
+  background: var(--surface-raised);
+  border: 1px solid var(--border-hairline);
+}
+.play-reveal {
+  position: relative;
+  background: var(--paper-lite);
+  color: var(--ink);
+  border: 1px solid var(--paper-edge);
+  border-radius: var(--r-card);
+  padding: 18px 16px 16px;
+  overflow: hidden;
+}
+.play-reveal__name {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: var(--fs-display-2);
+  line-height: var(--lh-display-2);
+  margin: 0 0 6px;
+}
+.play-reveal__frag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: 0.1em;
+  color: var(--seal-deep);
+}
+.play-reveal__stamp {
+  position: absolute;
+  right: -18px;
+  top: -18px;
+  width: 96px;
+  height: 96px;
+  border-radius: var(--r-round);
+  border: 3px solid var(--seal);
+  opacity: 0.16;
+}
+.play-reveal[data-fresh='1'] .play-reveal__stamp {
+  animation: play-stamp 520ms var(--ease-press) both;
+}
+@keyframes play-stamp {
+  from {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 0.16;
+  }
+}
+
+/* ---------- S7 蓝图提交域（跨域转场，§7.0） ---------- */
+.play-submit {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px var(--pad-x);
+  margin: 0 calc(-1 * var(--pad-x));
+  background: var(--bp);
+  border-top: 1px solid var(--bp-grid);
+  animation: play-crossdomain var(--dur-4) var(--ease-paper) both;
+}
+@keyframes play-crossdomain {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.play-cells {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.play-cell {
+  width: 40px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-top: 1px solid var(--bp-grid);
+  border-bottom: 1px solid var(--bp-grid);
+  border-radius: var(--r-cell);
+  background: var(--bp-panel);
+  color: var(--bp-ink);
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 22px;
+  text-align: center;
+  caret-color: var(--bp-hot);
+}
+
+.play-cell--alpha {
+  width: 34px;
+  font-family: var(--font-mono);
+}
+.play-cell:focus-visible {
+  outline: 2px solid var(--bp-hot);
+  outline-offset: 1px;
+}
+.play-cell[data-wrong='1'] {
+  background: color-mix(in srgb, var(--err) 26%, var(--bp-panel));
+}
+.play-cell[data-doubt='1'] {
+  background: color-mix(in srgb, var(--warn) 22%, var(--bp-panel));
+}
+.play-submit[data-shake='1'] {
+  animation: play-shake 260ms var(--ease-measure) 2;
+}
+@keyframes play-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-3px); }
+  75% { transform: translateX(3px); }
+}
+.play-submit__row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.play-hintentry {
+  margin-left: auto;
+}
+
+/* ---------- S7 各模式专属块 ---------- */
+.play-quote {
+  font-family: var(--font-hand);
+  font-size: 19px;
+  line-height: 1.7;
+  padding: 16px 18px;
+  background: var(--paper-hi);
+  border: 1px solid var(--paper-edge);
+  border-radius: var(--r-control);
+  box-shadow: var(--shadow-1);
+}
+.play-quote__ask {
+  display: block;
+  margin-top: 8px;
+  font-family: var(--font-body);
+  font-size: var(--fs-label);
+  color: var(--ink-muted);
+}
+.play-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.play-choice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  padding: 14px 14px;
+  min-height: var(--tap-min);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--r-control);
+  background: var(--surface-raised);
+  color: var(--text-primary);
+}
+.play-choice[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, var(--surface-raised));
+}
+.play-choice__key {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  color: var(--accent);
+  flex: none;
+}
+.play-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.play-card {
+  min-height: 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 14px;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--r-card);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-1);
+}
+.play-card[data-open='1'] {
+  background: var(--paper-lite);
+}
+.play-card__name {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: var(--fs-heading);
+}
+.play-card__effect {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  color: var(--accent);
+}
+.play-steps {
+  display: flex;
+  gap: 4px;
+}
+.play-steps i {
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--r-cell);
+}
+.play-steps i[data-on='1'] {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.play-upload {
+  display: none;
+}
+.play-photo {
+  width: 100%;
+  border-radius: var(--r-card);
+  border: 1px solid var(--border-hairline);
+}
+.play-photo-note {
+  font-size: var(--fs-label);
+  color: var(--warn);
+}
+
+/* ---------- S8 提示阶梯抽屉 ---------- */
+.play-hint-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-drawer);
+  background: var(--scrim);
+  animation: play-fade var(--dur-3) var(--ease-paper) both;
+}
+@keyframes play-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.play-hint {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: var(--z-drawer);
+  max-height: 82dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface-raised);
+  border-top: 1px solid var(--border-hairline);
+  border-radius: var(--r-card) var(--r-card) 0 0;
+  box-shadow: var(--shadow-2);
+  animation: play-rise var(--dur-4) var(--ease-paper) both;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+@keyframes play-rise {
+  from { transform: translateY(100%); }
+  to { transform: none; }
+}
+.play-hint__inner {
+  width: 100%;
+  max-width: 480px;
+  margin-inline: auto;
+  padding: 8px var(--pad-x) 16px;
+  overflow-y: auto;
+}
+.play-hint__grip {
+  width: 40px;
+  height: 4px;
+  margin: 0 auto 10px;
+  border-radius: var(--r-round);
+  background: var(--border-hairline);
+}
+.play-hint__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.play-hint__rung {
+  display: grid;
+  grid-template-columns: 20px 1fr auto;
+  gap: 8px 10px;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border-hairline);
+}
+/* 未点亮的档位：「点亮」按钮占满整行，别被挤在 20px 的圆点列里 */
+.play-hint__rung > .u-btn {
+  grid-column: 2 / 4;
+  justify-self: start;
+}
+.play-hint__dot {
+  width: 12px;
+  height: 12px;
+  border-radius: var(--r-round);
+  border: 1.5px solid var(--border-strong);
+}
+.play-hint__dot[data-lit='1'] {
+  background: var(--accent);
+  border-color: var(--accent-deep, var(--accent));
+}
+.play-hint__label {
+  font-size: var(--fs-body);
+  font-weight: 700;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.play-hint__cost {
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  color: var(--text-tertiary);
+}
+.play-hint__text {
+  grid-column: 1 / 4;
+  margin: 8px 0 0;
+  font-family: var(--font-hand);
+  font-size: 17px;
+  line-height: 1.75;
+  color: var(--ink);
+  background: var(--paper-lite);
+  border: 1px solid var(--paper-edge);
+  border-radius: var(--r-control);
+  padding: 10px 12px;
+}
+.play-hint__text[data-last='1'] {
+  font-family: var(--font-body);
+}
+.play-hint__foot {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* ---------- S9 终局 ---------- */
+.play-finale {
+  position: relative;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+.play-finale__map {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 46dvh;
+  z-index: var(--z-map);
+  -webkit-mask-image: linear-gradient(to bottom, #000 68%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 68%, transparent 100%);
+}
+.play-finale__body {
+  position: relative;
+  z-index: var(--z-sticky);
+  /* 地图在上半屏，正文从它的底部开始：压在图上会读不清（名称牌与红线会穿到字里） */
+  margin-top: 42dvh;
+  padding: 20px var(--pad-x) calc(var(--actionbar-h) + env(safe-area-inset-bottom) + 20px);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  /* 正文压在地图下半段之上，必须有不透明的底；地图靠 mask 淡出，不靠渐变叠色 */
+  background: var(--paper);
+  flex: 1;
+}
+
+/* 终局的地图标签会浮到正文上方，演出结束就收起，避免与文字抢层级 */
+.play-finale .mp-map-label__inner {
+  opacity: 0.9;
+}
+.play-finale .mp-map-label {
+  transition: none;
+}
+.play-finale__world summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--fs-label);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+.play-finale__truth {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: var(--fs-title);
+  line-height: 1.5;
+  margin: 0;
+}
+.play-finale__frags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.play-frag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 34px;
+  padding: 0 8px;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 18px;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--r-cell);
+  background: var(--paper-lite);
+}
+.play-frag[data-missing='1'] {
+  color: var(--text-tertiary);
+  border-style: dashed;
+}
+.play-wax {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--scrim);
+  animation: play-fade var(--dur-3) var(--ease-paper) both;
+}
+.play-wax__seal {
+  width: 168px;
+  height: 168px;
+  border-radius: var(--r-round);
+  background: radial-gradient(circle at 34% 30%, var(--seal-hi), var(--seal) 42%, var(--seal-deep) 100%);
+  box-shadow: 0 26px 60px rgb(42 36 28 / 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: play-wax-drop 620ms var(--ease-press) both;
+}
+@keyframes play-wax-drop {
+  from {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+.play-wax__glyph {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 44px;
+  color: var(--paper-on-seal);
+  letter-spacing: 0.06em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .play-hint,
+  .play-wax,
+  .play-wax__seal,
+  .play-submit,
+  .play-reveal[data-fresh='1'] .play-reveal__stamp {
+    animation: none;
+  }
+}
+
+.play-finale__topbar {
+  position: relative;
+  z-index: var(--z-sticky);
+}
+.play-wax__tip {
+  position: absolute;
+  top: calc(50% + 108px);
+  font-size: var(--fs-label);
+  letter-spacing: 0.1em;
+  color: var(--paper-hi);
+  text-shadow: 0 1px 8px rgb(30 20 10 / 0.7);
+}
+
+/* 降级态纸面：墨迹层是透明底 PNG，纸色必须由 CSS 给出，否则会透出蓝图底色 */
+.mp-fallback__paper {
+  background-color: var(--paper);
+  background-blend-mode: multiply;
+}

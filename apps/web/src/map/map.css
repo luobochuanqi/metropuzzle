@@ -1,0 +1,270 @@
+/* S5/S6/S9 地图。所有色值/时长/z-index 走 token；红线只在 shader 或 SVG 里画，不用 DOM 元素模拟 */
+.mp-map {
+  /* 绝对定位撑满容器：宿主在 flex 列里多为 auto 高度，百分比高度会解析成 0 */
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  touch-action: none;
+  contain: layout paint;
+}
+.mp-map__stage {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-map);
+}
+.mp-map-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* 演出期间才挂 will-change，结束就摘（map-unfold-sequence §7.3 第 3 条） */
+.mp-map--playing .mp-map__stage,
+.mp-map--playing .mp-map-label {
+  will-change: transform;
+}
+
+.mp-map__labels {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-map-overlay);
+  pointer-events: none;
+}
+.mp-map-label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  /* --px/--py 是牌子的左上角（由 JS 的避让算法给出），只在这两个变量上做位移（§7.3 第 2 条） */
+  transform: translate3d(var(--px, 0), var(--py, 0), 0);
+  opacity: 0;
+  pointer-events: none;
+}
+.mp-map-label[data-appeared='1'] {
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity var(--dur-2) linear;
+}
+.mp-map-label__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 3px 7px 4px;
+  margin-bottom: 9px;
+  max-width: 42vw;
+  background: var(--paper-lite);
+  border: 1px solid var(--paper-edge);
+  border-radius: 3px;
+  box-shadow: var(--shadow-1);
+  transform: translateY(10px) scale(0.94);
+  transform-origin: 30% 100%;
+}
+
+/* 点位命中区：透明按钮，锚在名称牌下方，44px 满足 a11y 最小点击尺寸（§4.5） */
+.mp-map__hit {
+  position: absolute;
+  left: var(--hit-x, -999px);
+  top: var(--hit-y, -999px);
+  width: 44px;
+  height: 44px;
+  transform: translate(-50%, -50%);
+  border: 0;
+  padding: 0;
+  background: none;
+  pointer-events: none;
+}
+.mp-map-label[data-appeared='1'] .mp-map-label__inner {
+  transform: translateY(0) scale(1);
+  transition: transform var(--dur-3) var(--ease-ink);
+}
+.mp-map-label__no {
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.08em;
+  color: var(--seal);
+}
+.mp-map-label__name {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 14px;
+  line-height: 1.25;
+  /* 名称牌是一小块纸，文字永远走纸境墨色，不随所在屏的材质域变 */
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mp-map-label__meta {
+  font-size: var(--fs-micro);
+  line-height: 1.3;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+.mp-map-label__no {
+  color: var(--seal);
+}
+/* 第 3 处起名称打码：这是信息规则，不是动画效果（design-philosophy §3.1）。
+   同时收成紧凑态 —— 一条密集路线上九张全尺寸牌必然糊成一团，而打码牌本来就不承载信息。 */
+.mp-map-label[data-masked='1'] .mp-map-label__inner {
+  padding: 2px 6px 3px;
+  max-width: 34vw;
+}
+.mp-map-label[data-masked='1'] .mp-map-label__name {
+  filter: blur(5px);
+  opacity: 0.7;
+  font-size: 13px;
+}
+.mp-map-label[data-state='done'] .mp-map-label__no {
+  color: var(--ok);
+}
+.mp-map-label[data-state='locked'] .mp-map-label__inner {
+  background: color-mix(in srgb, var(--paper-lite) 70%, transparent);
+}
+
+/* 蓝图域的导航态：纸还是纸，标签换成蓝图面板，才不会两个材质域打架 */
+.mp-map[data-surface='blueprint'] .mp-map-label__inner {
+  background: color-mix(in srgb, var(--bp-panel) 92%, transparent);
+  border-color: var(--bp-grid);
+  box-shadow: var(--shadow-1);
+}
+.mp-map[data-surface='blueprint'] .mp-map-label__name {
+  color: var(--ink);
+}
+
+
+
+/* ---- 降级：CSS 3D 纸面 + SVG 红线（map-unfold-sequence §6） ---- */
+.mp-fallback {
+  position: absolute;
+  inset: 0;
+  perspective: 1100px;
+  --dim: 0;
+}
+.mp-fallback::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgb(20 14 8);
+  opacity: calc(var(--dim) * 0.12);
+  pointer-events: none;
+}
+.mp-fallback__paper {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 100%;
+  height: 100%;
+  transform: translate(-50%, -50%) translateZ(var(--fold-z, 0px)) rotateX(var(--fold-tilt, 18deg)) scaleX(var(--fold-scale, 1));
+  transform-origin: 50% 50%;
+  background-color: #e9dcc0;
+  background-size: cover;
+  background-position: center;
+  clip-path: inset(0 var(--fold-clip, 0%) 0 var(--fold-clip, 0%));
+  opacity: 1;
+  /* 着墨只作用于墨迹层，不能连纸底一起淡入（§镜 3） */
+  filter: opacity(calc(0.35 + 0.65 * var(--ink-amount, 1)));
+}
+.mp-fallback__shadow {
+  position: absolute;
+  inset: -6%;
+  background: radial-gradient(60% 50% at 46% 52%, rgb(30 20 10 / 0.34), transparent 72%);
+}
+.mp-fallback__threads {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.mp-fallback__thread {
+  stroke: var(--thread);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.mp-fallback__seal {
+  fill: var(--seal-deep);
+  stroke: var(--thread);
+  stroke-width: 0.35;
+}
+
+/* 读屏与 SEO 用：视觉层之下同步渲染点位清单（design-system §6.1 硬约束） */
+.mp-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* 演出覆盖层：标题、跳过、行动条 */
+.mp-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-sticky-bar);
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.mp-overlay__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: calc(env(safe-area-inset-top) + 14px) var(--pad-x) 0;
+  opacity: 0;
+  transition: opacity var(--dur-3) var(--ease-ink);
+}
+.mp-overlay[data-handoff='1'] .mp-overlay__top {
+  opacity: 1;
+}
+.mp-overlay__title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: var(--fs-title);
+  line-height: var(--lh-title);
+  margin: 0;
+  color: var(--paper-on-seal);
+  text-shadow: 0 1px 6px rgb(30 20 10 / 0.6);
+  pointer-events: none;
+}
+.mp-overlay__count {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  color: var(--paper-hi);
+  text-shadow: 0 1px 6px rgb(30 20 10 / 0.6);
+}
+.mp-overlay__skip {
+  pointer-events: auto;
+  background: none;
+  border: 0;
+  padding: 6px 2px;
+  font-size: var(--fs-label);
+  color: var(--paper-hi);
+  text-shadow: 0 1px 6px rgb(30 20 10 / 0.6);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.mp-overlay__bottom {
+  pointer-events: auto;
+  opacity: 0;
+  transform: translateY(100%);
+  transition: opacity var(--dur-3) var(--ease-ink), transform var(--dur-3) var(--ease-paper);
+}
+.mp-overlay[data-handoff='1'] .mp-overlay__bottom {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mp-overlay__top,
+  .mp-overlay__bottom {
+    transition: none;
+  }
+  .mp-map-label[data-appeared='1'] .mp-map-label__inner {
+    transition: none;
+    transform: none;
+  }
+}

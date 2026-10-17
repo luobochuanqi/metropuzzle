@@ -1,0 +1,2396 @@
+[
+ {
+  "id": "sh-bund-yuanmingyuan-road",
+  "name": "圆明园路",
+  "city": "上海",
+  "region": "外滩源·外滩",
+  "lng": 121.48809,
+  "lat": 31.242572,
+  "tags": [
+   "街道",
+   "历史建筑",
+   "外滩源"
+  ],
+  "introduction": "外滩源的核心小街，两侧是二十世纪二十年代的清水红砖与花岗岩立面。它比中山东一路安静，路面铺着旧石板，行人稀少，是外滩唯一能贴着老墙慢慢走完的一段。上午光线斜切时，砖缝的影子会排成整齐的横线。",
+  "landmark_feature": "外滩源唯一一条两侧立面几乎未经改造的小街。",
+  "has_ticket": false,
+  "public": true,
+  "verifiable_features": [
+   {
+    "key": "sh-bund-yuanmingyuan-road-f1",
+    "kind": "color",
+    "desc": "脚下这段路面的主色调（一个字）",
+    "value": "灰",
+    "stable": true
+   },
+   {
+    "key": "sh-bund-yuanmingyuan-road-f2",
+    "kind": "shape",
+    "desc": "街道两侧老建筑外墙的主体材料（一个字）",
+    "value": "砖",
+    "stable": true
+   },
+   {
+    "key": "sh-bund-yuanmingyuan-road-f3",
+    "kind": "sound",
+    "desc": "这条小街上午最常见的环境声（两个字）",
+    "value": "人声",
+    "stable": false
+   }
+  ],
+  "source": "curated"
+ },
+ {
+  "id": "sh-bund-xintianantang",
+  "name": "新天安堂",
+  "city": "上海",
+  "region": "外滩源·外滩",
+  "lng": 121.488314,
+  "lat": 31.243168,
+  "tags": [
+   "教堂",
+   "历史建筑",
+   "外滩源"
+  ],
+  "introduction": "1901 年建成的原联合礼拜堂，红砖与灰砖相间砌筑，尖拱长窗一直排到钟塔下。它在本世纪初落架大修后重现，如今贴着外滩源的小广场，尖顶从街区屋顶线上冒出来，是这一带唯一还保留教堂轮廓的建筑。",
+  "landmark_feature": "外滩源街区里唯一带钟塔的尖顶教堂。",
+  "has_ticket": false,
+  "public": true,
+  "verifiable_features": [
+   {
+    "key": "sh-bund-xintianantang-f1",
+    "kind": "shape",
+    "desc": "这座建筑的屋顶与窗顶共同构成的线条特征（两个字）",
+    "value": "尖拱",
+    "stable": true
+   },
+   {
+    "key": "sh-bund-xintianantang-f2",
+    "kind": "color",
+    "desc": "临街墙面砖的主色（一个字）",
+    "value": "红",
+    "stable": true
+   },
+   {
+    "key": "sh-bund-xintianantang-f3",
+    "kind": "shape",
+    "desc": "建筑最高处的顶部形态（两个字）",
+    "value": "钟塔",
+    "stable": true
+   },
+   {
+    "key": "sh-bund-xintianantang-f4",
+    "kind": "count",
+    "desc": "正面沿街尖拱长窗的数量（阿拉伯数字）",
+    "value": "3",
+    "stable": false
+   }
+  ],
+  "source": "curated"
+ },
+ {
+  "id": "sh-bund-zhenguang-building",
+  "name": "真光大楼",
+  "city": "上海",
+  "region": "外滩源·外滩",
+  "lng": 121.487838,
+  "lat": 31.242957,
+  "tags": [
+   "历史建筑",
+   "装饰艺术",
+   "外滩源"
+  ],
+  "introduction": "圆明园路上的装饰艺术风格大楼，立面用竖向线条把高度拉得更长，褐色面砖在阴天近乎墨色。它和隔壁几栋楼一起构成外滩源最密的一排老立面，抬头看时，窗洞像被尺子排过一样整齐。",
+  "landmark_feature": "外滩源立面上竖向线条最密集的一栋装饰艺术风格建筑。",
+  "has_ticket": false,
+  "public": true,
+  "verifiable_features": [
+   {
+    "key": "sh-bund-zhenguang-building-f1",
+    "kind": "shape",
+    "desc": "外立面上最重复出现的线条方向（两个字）",
+    "value": "竖向",
+    "stable": true
+   },
+   {
+    "key": "sh-bund-zhenguang-building-f2",
+    "kind": "color",
+    "desc": "外墙砖的主色调（一个字）",
+    "value": "褐",
+    "stable": true
+   },
+   {
+    "key": "sh-bund-zhenguang-building-f3",
+    "kind": "count",
+    "desc": "临街一列窗洞的竖向排数（阿拉伯数字）",
+    "value": "5",
+    "stable": false
+   }
+  ],
+  "source": "curated"
+ },
+ {
+  "id": "sh-bund-park-hotel",
+  "name": "和平饭店",
+  "city": "上海",
+  "region": "外滩源·外滩",
+  "lng": 121.489095,
+  "lat": 31.239165,
+  "tags": [
+   "历史建筑",
+   "地标",
+   "酒店"
+  ],
+  "introduction": "1929 年落成的沙逊大厦，外墙花岗岩，绿色金字塔顶是外滩天际线上最容易被记住的一块。大堂里的老年爵士乐队至今演出，铜管声会从旋转门漏到人行道上。南京东路与中山东一路的转角是看它的最好位置。",
+  "landmark_feature": "屋顶那一座绿色金字塔顶。",
+  "has_ticket": false,
+  "public": true,
+  "verifiable_features": [
+   {
+    "key": "sh-bund-park-hotel-f1",
+    "kind": "shape",
+    "desc": "这座建筑屋顶的标志性顶部形态（三个字）",
+    "value": "金字塔",
+    "stable": true
+   },
+   {
+    "key": "sh-bund-park-hotel-f2",
+    "kind": "color",
+    "desc": "屋顶那座标志性顶棚的颜色（一个字）",
+    "value": "绿",
+    "stable": true
+   },
+   {
+    "key": "sh-bund-park-hotel-f3",
+    "kind": "sound",
+    "desc": "傍晚从底层门厅方向传出的音乐类型（两个字）",
+    "value": "爵士",
+    "stable": false
+   },
+   {
+    "key": "sh-bund-park-hotel-f4",
+    "kind": "shape",
+    "desc": "外墙石材摸上去的观感（两个字）",
+    "value": "粗糙",
+    "stable": true
+   }
+  ],
+  "source": "curated"
+ },
+ {
+  "id": "sh-bund-customs-house",
+  "name": "江海关大楼",
+  "city": "上海",
+  "region": "外滩源·外滩",
+  "lng": 121.490127,
+  "lat": 31.236667,
+  "tags": [
+   "历史建筑",
+   "钟楼",
+   "地标"
+  ],
+  "introduction": "外滩十三号，钟楼比楼体本身更有名。四面钟盘、整点报时的钟声，从 1928 年起就是这一带的公共时间。钟塔顶层的旗杆下是层层收分的石砌塔身，隔江也看得清。",
+  "landmark_feature": "带四面钟盘的钟塔，整点会响。",
+  "has_ticket": false,
+  "public": true,
+  "verifiable_features": [
+   {
+    "key": "sh-bund-customs-house-f1",
+    "kind": "count",
+    "desc": "钟楼上的钟盘一共几个面（阿拉伯数字）",
+    "value": "4",
+    "stable": true
+   },
+   {
+    "key": "sh-bund-customs-house-f2",
+    "kind": "sound",
+    "desc": "整点时刻钟楼发出的声音类型（两个字）",
+    "value": "钟声",
+    "stable": true
+   },
+   {
+    "key": "sh-bund-customs-house-f3",
+    "kind": "shape",
+    "desc": "钟塔塔身自下而上的收分方式（两个字）",
+    "value": "收分",
+    "stable": true
+   },
+   {
+    "key": "sh-bund-customs-house-f4",
+    "kind": "color",
+    "desc": "建筑外墙石材的主色调（一个字）",
+    "value": "灰",
+    "stable": true
+   }
+  ],
+  "source": "curated"
+ },
+ {
+  "id": "sh-hengfu-nieer-square",
+  "name": "聂耳音乐广场",
+  "city": "上海",
+  "region": "衡复·武康路",
+  "lng": 121.447277,
+  "lat": 31.210266,
+  "tags": [
+   "广场",
+   "纪念地",
+   "音乐"
+  ],
+  "introduction": "淮海中路与复兴西路交口上的一小块绿地，一尊音乐家铜像立在中间，铜色的肩膀被路人摸得发亮。绿地不大，三面都是车道，只有一条窄窄的站台可以把人从车流里捞出来。午后阳光斜进来，铜像的影子会拖到草地上。",
+  "landmark_feature": "立在两条马路交口绿地里的一尊音乐家铜像。",
+  "has_ticket": false,
+  "public": true,
+  "verifiable_features": [
+   {
+    "key": "sh-hengfu-nieer-square-f1",
+    "kind": "text",
+    "desc": "铜像基座上刻着的音乐家姓名（两个字）",
+    "value": "聂耳",
+    "stable": true
+   },
+   {
+    "key": "sh-hengfu-nieer-square-f2",
+    "kind": "shape",
+    "desc": "这处纪念物的形态（两个字）",
+    "value": "铜像",
+    "stable": true
+   },
+   {
+    "key": "sh-hengfu-nieer-square-f3",
+    "kind": "sound",
+    "desc": "绿地四周最持续的声音（两个字）",
+    "value": "车流",
+    "stable": false
+   }
+  ],
+  "source": "curated"
+ },
+ {
+  "id": "sh-hengfu-pushkin-statue",
+  "name": "普希金雕像",
+  "city": "上海",
+  "region": "衡复·武康路",
+  "lng": 121.451767,
+  "lat": 31.208874,
+  "tags": [
+   "雕像",
+   "纪念地",
+   "街角"
+  ],
+  "introduction": "两条马路斜交切出来的一块三角形绿地里立着一尊外国诗人的雕像，基座上刻着他的名字。绿地背后是一排老梧桐，前面是不断过的车。本地人很少停下来看，倒是黄昏时总有人坐在旁边的石凳上等人。",
+  "landmark_feature": "三角形街角绿地里立着的一尊外国诗人雕像。",
+  "has_ticket": false,
+  "public": true,
+  "verifiable_features": [
+   {
+    "key": "sh-hengfu-pushkin-statue-f1",
+    "kind": "text",
+    "desc": "雕像所纪念的诗人姓氏（三个字）",
+    "value": "普希金",
+    "stable": true
+   },
+   {
+    "key": "sh-hengfu-pushkin-statue-f2",
+    "kind": "shape",
+    "desc": "这处绿地在路口的平面形状（三个字）",
+    "value": "三角形",
+    "stable": true
+   },
+   {
+    "key": "sh-hengfu-pushkin-statue-f3",
+    "kind": "sound",
+    "desc": "绿地旁边最持续的声音（两个字）",
+    "value": "车流",
+    "stable": false
+   }
+  ],
+  "source": "curated"
+ },
+ {
+  "id": "sh-bund-hsbc-building",
+  "name": "汇丰银行大楼",
+  "city": "上海",
+  "region": "外滩源·外滩",
+  "lng": 121.49024,
+  "lat": 31.236032,
+  "tags": [
+   "历史建筑",
+   "外滩",
+   "银行"
+  ],
+  "introduction": "外滩十二号，常被认为是外滩最讲究的一座。正立面是巨柱门廊，顶部一座圆穹顶，旧时被称作从苏伊士运河到白令海峡最讲究的建筑。如今一楼是银行，八角门厅不对普通访客开放，看得见的只有石头。",
+  "landmark_feature": "正立面上方的圆穹顶与巨柱门廊。",
+  "has_ticket": false,
+  "public": true,
+  "verifiable_features": [
+   {
+    "key": "sh-bund-hsbc-building-f1",
+    "kind": "shape",
+    "desc": "这座建筑顶部的外观形态（两个字）",
+    "value": "圆顶",
+    "stable": true
+   },
+   {
+    "key": "sh-bund-hsbc-building-f2",
+    "kind": "count",
+    "desc": "正立面门廊并立的巨柱数量（阿拉伯数字）",
+    "value": "6",
+    "stable": false
+   },
+   {
+    "key": "sh-bund-hsbc-building-f3",
+    "kind": "color",
+    "desc": "外墙石材的主色调（一个字）",
+    "value": "灰",
+    "stable": true
+   }
+  ],
+  "source": "curated"
+ },
+ {
+  "id": "sh-bund-chenyi-square",
+  "name": "陈毅广场",
+  "city": "上海",
+  "region": "外滩源·外滩",
+  "lng": 121.4906,
+  "lat": 31.2391,
+  "tags": [
+   "广场",
+   "观景",
+   "外滩"
+  ],
+  "introduction": "外滩观景平台中段的一块开阔地，因一尊铜像得名。铜像面朝黄浦江，身后是万国建筑带。白天它是旅行团的集合点，夜里是看对岸灯光的人群聚集处，也是外滩人流最密的十字路口。",
+  "landmark_feature": "面朝黄浦江的一尊人物铜像。",
+  "has_ticket": false,
+  "public": true,
+  "verifiable_features": [
+   {
+    "key": "sh-bund-chenyi-square-f1",
+    "kind": "shape",
+    "desc": "广场中央纪念物的形态（两个字）",
+    "value": "铜像",
+    "stable": true
+   },
+   {
+    "key": "sh-bund-chenyi-square-f2",
+    "kind": "sound",
+    "desc": "这里最持续的日常环境声来源（两个字）",
+    "value": "人声",
+    "stable": false
+   },
+   {
+    "key": "sh-bund-chenyi-square-f3",
+    "kind": "color",
+    "desc": "广场地面铺装的主色调（一个字）",
+    "value": "灰",
+    "stable": true
+   }
+  ],
+  "source": "curated"
+ },
+ {
+  "id": "sh-bund-huangpu-park",
+  "name": "黄浦公园",
+  "city": "上海",
+  "region": "外滩源·外滩",
+  "lng": 121.490823,
+  "lat": 31.241721,
+  "tags": [
+   "公园",
+   "纪念地",
+   "江景"
+  ],
+  "introduction": "苏州河与黄浦江交汇处的第一座公园，也是上海开埠后最早的公共绿地。园内有人民英雄纪念塔，塔身花岗岩，碑体在江风里发白发亮。站在临江栏杆前，左手是苏州河的水，右手是黄浦江的浪。",
+  "landmark_feature": "园中立着一座花岗岩纪念塔，正对两江交汇口。",
+  "has_ticket": false,
+  "public": true,
+  "verifiable_features": [
+   {
+    "key": "sh-bund-huangpu-park-f1",
+    "kind": "shape",
+    "desc": "园内最高的纪念构筑物形态（两个字）",
+    "value": "塔",
+    "stable": true
+   },
+   {
+    "key": "sh-bund-huangpu-park-f2",
+    "kind": "color",
+    "desc": "该纪念构筑物的主色调（一个字）",
+    "value": "灰",
+    "stable": true
+   },
+   {
+    "key": "sh-bund-huangpu-park-f3",
+    "kind": "sound",
+    "desc": "临江栏杆边最持续的声音（两个字）",
+    "value": "江浪",
+    "stable": false
+   }
+  ],
+  "source": "curated"
+ },
+ {
+  "id": "sh-ljz-oriental-pearl",
+  "name": "东方明珠",
+  "city": "上海",
+  "region": "陆家嘴",
+  "lng": 121.49971,
+  "lat": 31.239947,
+  "tags": [
+   "地标",
+   "电视塔",
+   "观景"
+  ],
+  "introduction": "1994 年建成的电视塔，把大小不一的球体串在三根擎天立柱上，让名字里的明珠变成结构本身。塔高 468 米，是陆家嘴最早的天际线。走到近处抬头，球体的下缘几乎压过头顶。",
+  "landmark_feature": "三根立柱上串着一列球体的电视塔。",
+  "has_ticket": true,
+  "public": true,
+  "verifiable_features": [
+   {
+    "key": "sh-ljz-oriental-pearl-f1",
+    "kind": "count",
+    "desc": "塔身上大小球体的总数（阿拉伯数字）",
+    "value": "11",
+    "stable": true
+   },
+   {
+    "key": "sh-ljz-oriental-pearl-f2",
+    "kind": "count",
+    "desc": "塔的总高度（阿拉伯数字，单位米）",
+    "value": "468",
+    "stable": true
+   },
+   {
+    "key": "sh-ljz-oriental-pearl-f3",
+    "kind": "shape",
+    "desc": "塔身主要结构单元的几何形状（两个字）",
+    "value": "球体",
+    "stable": true
+   }
+  ],
+  "source": "curated",
+  "open_hours": "09:00-21:00"
+ },
+ {
+  "id": "sh-ljz-ring-bridge",
+  "name": "陆家嘴环形天桥",
+  "city": "上海",
+  "region": "陆家嘴",
+  "lng": 121.500483,
+  "lat": 31.237617,
+  "tags": [
+   "天桥",
+   "城市景观",
+   "免费"
+  ],
+  "introduction": "被叫作明珠环的人行天桥，把三栋超高层与国金中心串成一个圆。站在桥上，脚下是六车道的陆家嘴环路，正前方是东方明珠的三根立柱。这是这一带唯一能平视楼群又不用买票的地方。",
+  "landmark_feature": "悬在路口上方、连成一圈的人行天桥。",
+  "has_ticket": false,
+  "public": true,
+  "verifiable_features": [
+   {
+    "key": "sh-ljz-ring-bridge-f1",
+    "kind": "shape",
+    "desc": "这座天桥在平面上构成的几何形状（两个字）",
+    "value": "环形",
+    "stable": true
+   },
+   {
+    "key": "sh-ljz-ring-bridge-f2",
+    "kind": "color",
+    "desc": "桥面铺装的主色调（一个字）",
+    "value": "灰",
+    "stable": true
+   },
+   {
+    "key": "sh-ljz-ring-bridge-f3",
+    "kind": "sound",
+    "desc": "桥下最持续的交通声音（两个字）",
+    "value": "车流",
+    "stable": false
+   }
+  ],
+  "source": "curated"
+ },
+ {
+  "id": "sh-ljz-jinmao",
+  "name": "金茂大厦",
+  "city": "上海",
+  "region": "陆家嘴",
+  "lng": 121.505846,
+  "lat": 31.23523,
+  "tags": [
+   "超高层",
+   "地标",
+   "办公"
+  ],
+  "introduction": "八十八层的塔楼，外形借了中国古塔的层层收分，越往上越细：底座最宽，每过一段往里收一次，一直收到塔尖。玻璃幕墙在黄昏先亮起来，从侧面看像一支竖着的温度计。三栋里它最矮，却因为塔形最好认，在江对岸也是一眼就能拎出来的一栋。",
+  "landmark_feature": "层层收分、形似古塔的玻璃塔楼。",
+  "has_ticket": true,
+  "public": true,
+  "verifiable_features": [
+   {
+    "key": "sh-ljz-jinmao-f1",
+    "kind": "count",
+    "desc": "这座塔楼的总层数（阿拉伯数字）",
+    "value": "88",
+    "stable": true
+   },
+   {
+    "key": "sh-ljz-jinmao-f2",
+    "kind": "shape",
+    "desc": "塔楼轮廓自上而下的变化方式（两个字）",
+    "value": "收分",
+    "stable": true
+   },
+   {
+    "key": "sh-ljz-jinmao-f3",
+    "kind": "color",
+    "desc": "幕墙玻璃在白天呈现的主色调（一个字）",
+    "value": "灰",
+    "stable": true
+   }
+  ],
+  "source": "curated",
+  "open_hours": "08:30-21:00"
+ },
+ {
+  "id": "sh-ljz-swfc",
+  "name": "上海环球金融中心",
+  "city": "上海",
+  "region": "陆家嘴",
+  "lng": 121.507461,
+  "lat": 31.234552,
+  "tags": [
+   "超高层",
+   "地标",
+   "观景"
+  ],
+  "introduction": "一零一层的塔楼，顶部开着一个梯形的大洞，四面贯通，风从中间穿过。这个开口让大楼在大风天里几乎不晃。它和相邻两栋一起被叫作三件套，在江对岸看过去，它是轮廓最锋利的一栋：边线笔直，顶上带一个缺口，好认得很。",
+  "landmark_feature": "顶部开着一个梯形风洞的超高层塔楼。",
+  "has_ticket": true,
+  "public": true,
+  "verifiable_features": [
+   {
+    "key": "sh-ljz-swfc-f1",
+    "kind": "count",
+    "desc": "这座塔楼的总层数（阿拉伯数字）",
+    "value": "101",
+    "stable": true
+   },
+   {
+    "key": "sh-ljz-swfc-f2",
+    "kind": "shape",
+    "desc": "塔顶那个大开口的形状（两个字）",
+    "value": "梯形",
+    "stable": true
+   },
+   {
+    "key": "sh-ljz-swfc-f3",
+    "kind": "color",
+    "desc": "幕墙玻璃的主色调（一个字）",
+    "value": "蓝",
+    "stable": true
+   }
+  ],
+  "source": "curated",
+  "open_hours": "09:00-22:00"
+ },
+ {
+  "id": "sh-ljz-shanghai-tower",
+  "name": "上海中心大厦",
+  "city": "上海",
+  "region": "陆家嘴",
+  "lng": 121.505677,
+  "lat": 31.233625,
+  "tags": [
+   "超高层",
+   "地标",
+   "观景"
+  ],
+  "introduction": "六百三十二米、一百二十八层的高楼，外表是一圈一圈扭转上去的玻璃幕墙，越往上转得越明显。曲面让风绕开楼体，也让它从任何一个角度看都不是同一张脸。",
+  "landmark_feature": "外墙螺旋扭转上升的超高层塔楼。",
+  "has_ticket": true,
+  "public": true,
+  "verifiable_features": [
+   {
+    "key": "sh-ljz-shanghai-tower-f1",
+    "kind": "count",
+    "desc": "这座塔楼的总高度（阿拉伯数字，单位米）",
+    "value": "632",
+    "stable": true
+   },
+   {
+    "key": "sh-ljz-shanghai-tower-f2",
+    "kind": "count",
+    "desc": "这座塔楼的总层数（阿拉伯数字）",
+    "value": "128",
+    "stable": true
+   },
+   {
+    "key": "sh-ljz-shanghai-tower-f3",
+    "kind": "shape",
+    "desc": "外墙整体的上升形态（两个字）",
+    "value": "扭转",
+    "stable": true
+   }
+  ],
+  "source": "curated",
+  "open_hours": "08:30-22:00"
+ },
+ {
+  "id": "sh-ljz-aquarium",
+  "name": "上海海洋水族馆",
+  "city": "上海",
+  "region": "陆家嘴",
+  "lng": 121.501724,
+  "lat": 31.240641,
+  "tags": [
+   "场馆",
+   "亲子",
+   "室内"
+  ],
+  "introduction": "陆家嘴中心绿地旁的一座场馆，最出名的是那段拱形的水下隧道：头顶是水，鱼群贴着玻璃游过去，走在里面像被人从水底穿过。它夹在三栋高楼的阴影里，门脸低调，是这一带少有的安静室内去处，雨天和暑天都有很多人带着孩子来。",
+  "landmark_feature": "一段人可以从水下穿过的拱形隧道。",
+  "has_ticket": true,
+  "public": true,
+  "verifiable_features": [
+   {
+    "key": "sh-ljz-aquarium-f1",
+    "kind": "shape",
+    "desc": "那条最著名的通道顶面结构形状（两个字）",
+    "value": "拱形",
+    "stable": true
+   },
+   {
+    "key": "sh-ljz-aquarium-f2",
+    "kind": "sound",
+    "desc": "隧道里最持续的声音（两个字）",
+    "value": "水声",
+    "stable": false
+   },
+   {
+    "key": "sh-ljz-aquarium-f3",
+    "kind": "color",
+    "desc": "场馆外墙的主色调（一个字）",
+    "value": "灰",
+    "stable": true
+   }
+  ],
+  "source": "curated",
+  "open_hours": "09:00-18:00"
+ },
+ {
+  "id": "sh-ljz-binjiang-avenue",
+  "name": "滨江大道",
+  "city": "上海",
+  "region": "陆家嘴",
+  "lng": 121.505145,
+  "lat": 31.243482,
+  "tags": [
+   "江景",
+   "步道",
+   "免费"
+  ],
+  "introduction": "沿黄浦江铺开的一段步道，正对外滩万国建筑带。夜里对岸的泛光灯一排排亮起，江面把灯光拉成竖条。栏杆是短的立柱式样，靠上去能听见水拍岸的声音，是陆家嘴最便宜的一张夜景票。",
+  "landmark_feature": "正对外滩、贴江铺开的一段观景步道。",
+  "has_ticket": false,
+  "public": true,
+  "verifiable_features": [
+   {
+    "key": "sh-ljz-binjiang-avenue-f1",
+    "kind": "sound",
+    "desc": "站在栏杆边最稳定的声音（两个字）",
+    "value": "江浪",
+    "stable": false
+   },
+   {
+    "key": "sh-ljz-binjiang-avenue-f2",
+    "kind": "shape",
+    "desc": "临江一侧护栏的形态（两个字）",
+    "value": "立柱",
+    "stable": true
+   },
+   {
+    "key": "sh-ljz-binjiang-avenue-f3",
+    "kind": "color",
+    "desc": "路面铺装的主色调（一个字）",
+    "value": "灰",
+    "stable": true
+   }
+  ],
+  "source": "curated"
+ },
+ {
+  "id": "sh-ljz-central-green",
+  "name": "陆家嘴中心绿地",
+  "city": "上海",
+  "region": "陆家嘴",
+  "lng": 121.5044,
+  "lat": 31.2369,
+  "tags": [
+   "公园",
+   "绿地",
+   "免费"
+  ],
+  "introduction": "被三栋超高层围住的一片开阔草地，中央有一方人工湖，坡地草皮铺到水边。这一带全是硬线条的玻璃和石材，只有这里能坐下来，看轮廓在天上转。中午周边的上班族会成群结队穿过草地。",
+  "landmark_feature": "高楼包围中的一片草坡与人工湖。",
+  "has_ticket": false,
+  "public": true,
+  "verifiable_features": [
+   {
+    "key": "sh-ljz-central-green-f1",
+    "kind": "shape",
+    "desc": "绿地中央人工水体的类型（两个字）",
+    "value": "人工湖",
+    "stable": true
+   },
+   {
+    "key": "sh-ljz-central-green-f2",
+    "kind": "color",
+    "desc": "园内大面积草坪的主色（一个字）",
+    "value": "绿",
+    "stable": true
+   },
+   {
+    "key": "sh-ljz-central-green-f3",
+    "kind": "sound",
+    "desc": "白天这里最常听到的声音（两个字）",
+    "value": "鸟声",
+    "stable": false
+   }
+  ],
+  "source": "curated"
+ },
+ {
+  "id": "sh-hengfu-wukang-mansion",
+  "name": "武康大楼",
+  "city": "上海",
+  "region": "衡复·武康路",
+  "lng": 121.438352,
+  "lat": 31.204388,
+  "tags": [
+   "历史建筑",
+   "地标",
+   "公寓"
+  ],
+  "introduction": "1924 年落成的公寓楼，凌空插在淮海中路与武康路的锐角路口上，整栋楼薄得像一块立起来的楔子。立面连着一圈连续拱廊，二楼以上每层都有通长阳台。站在路口抬头，楼体两侧同时往里收，把街口压成一个三角形的天井。",
+  "landmark_feature": "插在两条马路锐角交汇处、平面像一块楔子的公寓楼。",
+  "has_ticket": false,
+  "public": true,
+  "verifiable_features": [
+   {
+    "key": "sh-hengfu-wukang-mansion-f1",
+    "kind": "count",
+    "desc": "建成年份（4 位数字）",
+    "value": "1924",
+    "stable": true
+   },
+   {
+    "key": "sh-hengfu-wukang-mansion-f2",
+    "kind": "shape",
+    "desc": "这栋楼在路口的平面形状（两个字）",
+    "value": "楔形",
+    "stable": true
+   },
+   {
+    "key": "sh-hengfu-wukang-mansion-f3",
+    "kind": "color",
+    "desc": "外墙面的主色调（一个字）",
+    "value": "红",
+    "stable": true
+   },
+   {
+    "key": "sh-hengfu-wukang-mansion-f4",
+    "kind": "shape",
+    "desc": "二楼以上沿街一排的开洞形式（两个字）",
+    "value": "拱廊",
+    "stable": true
+   }
+  ],
+  "source": "curated"
+ },
+ {
+  "id": "sh-hengfu-wukang-road",
+  "name": "武康路",
+  "city": "上海",
+  "region": "衡复·武康路",
+  "lng": 121.439204,
+  "lat": 31.206094,
+  "tags": [
+   "街道",
+   "历史建筑",
+   "梧桐"
+  ],
+  "introduction": "从淮海中路往北拐进来的一条小街，两侧全是悬铃木，夏天把整条路盖在阴凉里。沿路的老宅大多给围墙和铁门挡着，看得见的是树、屋檐和门牌。走到中段，路会微微往西北偏，像有人随手把整条街拧了一下。",
+  "landmark_feature": "两侧悬铃木成拱、沿路是围了院墙的老宅的小街。",
+  "has_ticket": false,
+  "public": true,
+  "verifiable_features": [
+   {
+    "key": "sh-hengfu-wukang-road-f1",
+    "kind": "shape",
+    "desc": "路两侧行道树连成的顶部形态（两个字）",
+    "value": "拱形",
+    "stable": true
+   },
+   {
+    "key": "sh-hengfu-wukang-road-f2",
+    "kind": "count",
+    "desc": "这条街从南到北的全长（一位小数，单位公里）",
+    "value": "1.1",
+    "stable": false
+   },
+   {
+    "key": "sh-hengfu-wukang-road-f3",
+    "kind": "sound",
+    "desc": "午后这条街上最稳定的声音（两个字）",
+    "value": "鸟声",
+    "stable": false
+   }
+  ],
+  "source": "curated"
+ },
+ {
+  "id": "sh-hengfu-soong-residence",
+  "name": "宋庆龄故居",
+  "city": "上海",
+  "region": "衡复·武康路",
+  "lng": 121.439039,
+  "lat": 31.203899,
+  "tags": [
+   "名人故居",
+   "近代建筑",
+   "纪念地"
+  ],
+  "introduction": "淮海中路上的一处宅院，主楼是德国乡村别墅式的外廊建筑，白色墙面，院子比房子更开阔。楼里保存着旧主人的陈设，草坪上有一尊白色坐像。围墙外车流不断，进了门却听不到。",
+  "landmark_feature": "院中一栋白色外廊式别墅，草坪上有白色坐像。",
+  "has_ticket": true,
+  "public": true,
+  "verifiable_features": [
+   {
+    "key": "sh-hengfu-soong-residence-f1",
+    "kind": "color",
+    "desc": "主楼外墙的主色调（一个字）",
+    "value": "白",
+    "stable": true
+   },
+   {
+    "key": "sh-hengfu-soong-residence-f2",
+    "kind": "shape",
+    "desc": "主楼的屋顶形式（两个字）",
+    "value": "坡顶",
+    "stable": true
+   },
+   {
+    "key": "sh-hengfu-soong-residence-f3",
+    "kind": "sound",
+    "desc": "院子里最常听到的声音（两个字）",
+    "value": "鸟声",
+    "stable": false
+   }
+  ],
+  "source": "curated",
+  "open_hours": "09:00-16:30"
+ },
+ {
+  "id": "sh-hengfu-craft-museum",
+  "name": "上海工艺美术博物馆",
+  "city": "上海",
+  "region": "衡复·武康路",
+  "lng": 121.454483,
+  "lat": 31.21032,
+  "tags": [
+   "历史建筑",
+   "博物馆",
+   "汾阳路"
+  ],
+  "introduction": "汾阳路上的一栋法国后期文艺复兴式花园住宅，1905 年建成，正立面突出一个半圆形门厅，两侧各有一道弧形的露天大楼梯盘上去，本地人干脆叫它小白宫。楼里的房间如今展着玉雕、绒绣这些手上功夫。",
+  "landmark_feature": "正立面带弧形大楼梯、通体灰白色的一座法式小楼。",
+  "has_ticket": true,
+  "public": true,
+  "verifiable_features": [
+   {
+    "key": "sh-hengfu-craft-museum-f1",
+    "kind": "count",
+    "desc": "建成年份（4 位数字）",
+    "value": "1905",
+    "stable": true
+   },
+   {
+    "key": "sh-hengfu-craft-museum-f2",
+    "kind": "color",
+    "desc": "这栋楼外墙的主色调（一个字）",
+    "value": "白",
+    "stable": true
+   },
+   {
+    "key": "sh-hengfu-craft-museum-f3",
+    "kind": "shape",
+    "desc": "正立面两侧上下楼所走的那道楼梯形态（两个字）",
+    "value": "弧形",
+    "stable": true
+   }
+  ],
+  "source": "curated",
+  "open_hours": "09:00-17:00"
+ },
+ {
+  "id": "sh-hengfu-shanghai-library",
+  "name": "上海图书馆",
+  "city": "上海",
+  "region": "衡复·武康路",
+  "lng": 121.444267,
+  "lat": 31.208136,
+  "tags": [
+   "公共建筑",
+   "图书馆",
+   "淮海中路"
+  ],
+  "introduction": "淮海中路上的老牌图书馆，主体是两座方形塔楼往中间收拢，中段做成通透的玻璃，远看像一本被立起来摊开的书。门前广场比路面高一层，台阶上总坐着人。进去要过安检，但台阶和广场是随便坐的。",
+  "landmark_feature": "两座塔楼向中间收拢、中段通透的图书馆主楼。",
+  "has_ticket": false,
+  "public": true,
+  "verifiable_features": [
+   {
+    "key": "sh-hengfu-shanghai-library-f1",
+    "kind": "count",
+    "desc": "临街一侧可见的塔楼数量（阿拉伯数字）",
+    "value": "2",
+    "stable": true
+   },
+   {
+    "key": "sh-hengfu-shanghai-library-f2",
+    "kind": "shape",
+    "desc": "整栋楼从侧面看被比喻成的物件形态（两个字）",
+    "value": "书本",
+    "stable": false
+   },
+   {
+    "key": "sh-hengfu-shanghai-library-f3",
+    "kind": "color",
+    "desc": "外墙面的主色调（一个字）",
+    "value": "灰",
+    "stable": true
+   }
+  ],
+  "source": "curated"
+ },
+ {
+  "id": "sh-hengfu-anfu-road",
+  "name": "安福路",
+  "city": "上海",
+  "region": "衡复·武康路",
+  "lng": 121.442651,
+  "lat": 31.213747,
+  "tags": [
+   "街道",
+   "小店",
+   "戏剧"
+  ],
+  "introduction": "夹在武康路与乌鲁木齐中路之间的一段短街，白天是咖啡和买手店，晚上全交给剧场。沿街的招牌换得比梧桐落叶还快，唯一没变的是那家开了很多年的话剧艺术中心，门口常年贴着新戏的海报。",
+  "landmark_feature": "一段以剧场和沿街小店出名的短街。",
+  "has_ticket": false,
+  "public": true,
+  "verifiable_features": [
+   {
+    "key": "sh-hengfu-anfu-road-f1",
+    "kind": "text",
+    "desc": "这条街上那家剧院所属机构的名字里含的艺术门类（两个字）",
+    "value": "话剧",
+    "stable": true
+   },
+   {
+    "key": "sh-hengfu-anfu-road-f2",
+    "kind": "sound",
+    "desc": "傍晚沿街最常听到的声音（两个字）",
+    "value": "聊天",
+    "stable": false
+   },
+   {
+    "key": "sh-hengfu-anfu-road-f3",
+    "kind": "shape",
+    "desc": "沿街店铺门面的立面高度特征（两个字）",
+    "value": "低矮",
+    "stable": true
+   }
+  ],
+  "source": "curated"
+ },
+ {
+  "id": "sh-hengfu-symphony-hall",
+  "name": "上海交响乐团音乐厅",
+  "city": "上海",
+  "region": "衡复·武康路",
+  "lng": 121.451681,
+  "lat": 31.211543,
+  "tags": [
+   "音乐厅",
+   "演出",
+   "复兴中路"
+  ],
+  "introduction": "复兴中路上的音乐厅，2014 年启用，外覆一层起伏的白色格栅，整栋建筑像被揉过再摊平。它是国内第一个把演奏厅搁在弹簧隔振器上的音乐厅，地铁从下面过，台上不受影响。白天外墙上满是路人的影子。",
+  "landmark_feature": "外覆起伏白色格栅、造型柔软的一座音乐厅。",
+  "has_ticket": false,
+  "public": true,
+  "verifiable_features": [
+   {
+    "key": "sh-hengfu-symphony-hall-f1",
+    "kind": "count",
+    "desc": "启用年份（4 位数字）",
+    "value": "2014",
+    "stable": true
+   },
+   {
+    "key": "sh-hengfu-symphony-hall-f2",
+    "kind": "shape",
+    "desc": "外墙覆面的观感形态（两个字）",
+    "value": "起伏",
+    "stable": true
+   },
+   {
+    "key": "sh-hengfu-symphony-hall-f3",
+    "kind": "color",
+    "desc": "外墙的主色调（一个字）",
+    "value": "白",
+    "stable": true
+   }
+  ],
+  "source": "curated"
+ },
+ {
+  "id": "sh-hengfu-drama-center",
+  "name": "上海话剧艺术中心",
+  "city": "上海",
+  "region": "衡复·武康路",
+  "lng": 121.44119,
+  "lat": 31.21387,
+  "tags": [
+   "剧院",
+   "演出",
+   "安福路"
+  ],
+  "introduction": "安福路上的老剧场，门脸不大，票厅挤在街边。这里从上世纪九十年代起就是上海小剧场话剧的主场，散场时半条街都是拿着票根聊天的人。外墙除了海报，几乎没别的装饰。",
+  "landmark_feature": "沿街门脸不大、外墙贴满演出海报的剧场。",
+  "has_ticket": false,
+  "public": true,
+  "verifiable_features": [
+   {
+    "key": "sh-hengfu-drama-center-f1",
+    "kind": "shape",
+    "desc": "外墙上数量最多的贴纸物料（两个字）",
+    "value": "海报",
+    "stable": true
+   },
+   {
+    "key": "sh-hengfu-drama-center-f2",
+    "kind": "sound",
+    "desc": "散场前后门口最集中的声音（两个字）",
+    "value": "聊天",
+    "stable": false
+   },
+   {
+    "key": "sh-hengfu-drama-center-f3",
+    "kind": "color",
+    "desc": "外墙面的主色调（一个字）",
+    "value": "灰",
+    "stable": true
+   }
+  ],
+  "source": "curated"
+ },
+ {
+  "id": "sh-lcx-yuyuan-garden",
+  "name": "豫园",
+  "city": "上海",
+  "region": "老城厢·豫园",
+  "lng": 121.492449,
+  "lat": 31.226944,
+  "tags": [
+   "园林",
+   "历史建筑",
+   "明代"
+  ],
+  "introduction": "明代嘉靖年间动工的一座私家园林，前后造了将近二十年，绕着水叠山、架廊、起堂。园子不大，转折却多，走几步就换一种景。南门进去的第一个院子和园子深处完全两种气质，前者开阔，后者越走越窄。",
+  "landmark_feature": "明代私家园林，全园以水为中心、转折极多。",
+  "has_ticket": true,
+  "public": true,
+  "verifiable_features": [
+   {
+    "key": "sh-lcx-yuyuan-garden-f1",
+    "kind": "count",
+    "desc": "始建年份（4 位数字）",
+    "value": "1559",
+    "stable": true
+   },
+   {
+    "key": "sh-lcx-yuyuan-garden-f2",
+    "kind": "shape",
+    "desc": "园中那座带屋顶、跨水而建的桥的形态（两个字）",
+    "value": "廊桥",
+    "stable": true
+   },
+   {
+    "key": "sh-lcx-yuyuan-garden-f3",
+    "kind": "text",
+    "desc": "园内最著名的那块太湖石的名字（三个字）",
+    "value": "玉玲珑",
+    "stable": true
+   }
+  ],
+  "source": "curated",
+  "open_hours": "09:00-16:30"
+ },
+ {
+  "id": "sh-lcx-chenghuang-temple",
+  "name": "上海城隍庙",
+  "city": "上海",
+  "region": "老城厢·豫园",
+  "lng": 121.492665,
+  "lat": 31.225894,
+  "tags": [
+   "庙宇",
+   "道教",
+   "老城厢"
+  ],
+  "introduction": "方浜中路上的一座道观，供奉本地的城隍老爷。山门与大殿之间挤着香炉和烛台，正午也有人在殿前排队上香。墙和柱是朱红的，梁上有彩绘，殿前的匾额一层叠一层。庙外的商业街比庙里热闹得多。",
+  "landmark_feature": "朱红墙柱、香火不断的一座道教庙宇。",
+  "has_ticket": false,
+  "public": true,
+  "verifiable_features": [
+   {
+    "key": "sh-lcx-chenghuang-temple-f1",
+    "kind": "color",
+    "desc": "殿宇柱子与门窗框的主色调（两个字）",
+    "value": "朱红",
+    "stable": true
+   },
+   {
+    "key": "sh-lcx-chenghuang-temple-f2",
+    "kind": "shape",
+    "desc": "正殿屋顶两端瓦脊的走向（两个字）",
+    "value": "起翘",
+    "stable": true
+   },
+   {
+    "key": "sh-lcx-chenghuang-temple-f3",
+    "kind": "sound",
+    "desc": "殿外最常听见的声音（两个字）",
+    "value": "人声",
+    "stable": false
+   }
+  ],
+  "source": "curated"
+ },
+ {
+  "id": "sh-lcx-jiuqu-bridge",
+  "name": "九曲桥",
+  "city": "上海",
+  "region": "老城厢·豫园",
+  "lng": 121.491876,
+  "lat": 31.226732,
+  "tags": [
+   "桥",
+   "园林",
+   "茶楼"
+  ],
+  "introduction": "跨过荷花池的一条折来折去的石桥，走一段拐一个弯，据说拐弯是为了让人慢下来。桥的正中顶着一座两层的老茶楼，屋檐压在桥面上，从桥头望过去，整座茶楼像浮在水上。",
+  "landmark_feature": "一段折来折去、正中托着一座两层茶楼的石桥。",
+  "has_ticket": false,
+  "public": true,
+  "verifiable_features": [
+   {
+    "key": "sh-lcx-jiuqu-bridge-f1",
+    "kind": "shape",
+    "desc": "桥中央那座建筑的使用功能（两个字）",
+    "value": "茶楼",
+    "stable": true
+   },
+   {
+    "key": "sh-lcx-jiuqu-bridge-f2",
+    "kind": "shape",
+    "desc": "桥面通行的路线形态（两个字）",
+    "value": "曲折",
+    "stable": true
+   },
+   {
+    "key": "sh-lcx-jiuqu-bridge-f3",
+    "kind": "color",
+    "desc": "桥栏石材的主色调（一个字）",
+    "value": "灰",
+    "stable": true
+   }
+  ],
+  "source": "curated"
+ },
+ {
+  "id": "sh-lcx-old-street",
+  "name": "上海老街",
+  "city": "上海",
+  "region": "老城厢·豫园",
+  "lng": 121.486271,
+  "lat": 31.223109,
+  "tags": [
+   "街道",
+   "仿古",
+   "商业"
+  ],
+  "introduction": "方浜中路上最热闹的一段，两侧店铺顶着飞檐和幌子，卖字画、扇子、小吃，招牌一路挂到街心。傍晚灯笼亮起来，路面被染成暖色。街不长，走快点五分钟就到底了。",
+  "landmark_feature": "两侧顶飞檐、挂满幌子的仿古商业街。",
+  "has_ticket": false,
+  "public": true,
+  "verifiable_features": [
+   {
+    "key": "sh-lcx-old-street-f1",
+    "kind": "shape",
+    "desc": "沿街商铺屋顶外侧伸出的木构形态（两个字）",
+    "value": "飞檐",
+    "stable": true
+   },
+   {
+    "key": "sh-lcx-old-street-f2",
+    "kind": "color",
+    "desc": "傍晚亮起后灯笼给路面染上的色系（一个字）",
+    "value": "红",
+    "stable": false
+   },
+   {
+    "key": "sh-lcx-old-street-f3",
+    "kind": "sound",
+    "desc": "街上最常反复听到的招徕方式（两个字）",
+    "value": "叫卖",
+    "stable": false
+   }
+  ],
+  "source": "curated"
+ },
+ {
+  "id": "sh-lcx-dajing-pavilion",
+  "name": "大境阁",
+  "city": "上海",
+  "region": "老城厢·豫园",
+  "lng": 121.483362,
+  "lat": 31.224594,
+  "tags": [
+   "古城墙",
+   "古迹",
+   "楼阁"
+  ],
+  "introduction": "大境路上的一段明代城墙遗址，城墙上面起了一座楼阁，红柱灰墙，嵌在居民楼之间。这是老城厢仅存的一小截城墙，砖面上的铭文还看得见。从街上抬头，城墙的高度差不多就是两层楼。",
+  "landmark_feature": "建在一小段明代城墙之上的楼阁。",
+  "has_ticket": true,
+  "public": true,
+  "verifiable_features": [
+   {
+    "key": "sh-lcx-dajing-pavilion-f1",
+    "kind": "shape",
+    "desc": "这座楼阁依附的主体构筑物（两个字）",
+    "value": "城墙",
+    "stable": true
+   },
+   {
+    "key": "sh-lcx-dajing-pavilion-f2",
+    "kind": "color",
+    "desc": "城墙上旧砖的主色调（一个字）",
+    "value": "灰",
+    "stable": true
+   },
+   {
+    "key": "sh-lcx-dajing-pavilion-f3",
+    "kind": "color",
+    "desc": "楼阁廊柱的主色调（一个字）",
+    "value": "红",
+    "stable": true
+   }
+  ],
+  "source": "curated"
+ },
+ {
+  "id": "sh-lcx-baiyun-temple",
+  "name": "海上白云观",
+  "city": "上海",
+  "region": "老城厢·豫园",
+  "lng": 121.483788,
+  "lat": 31.224999,
+  "tags": [
+   "道观",
+   "宗教",
+   "大境路"
+  ],
+  "introduction": "大境路上的一座道观，山门临街，进门是一个不大的院子。院里供着道教的神像，廊下挂着铜铃，风一过就响；门口摆着香烛摊，卖香的老太太坐一下午。它和大境阁只隔几十米，一墙之隔全是住家，香火味和饭菜味混在一起。",
+  "landmark_feature": "临街开山门、院内供道教神像的一座小观。",
+  "has_ticket": false,
+  "public": true,
+  "verifiable_features": [
+   {
+    "key": "sh-lcx-baiyun-temple-f1",
+    "kind": "count",
+    "desc": "门前成对石雕的数量（阿拉伯数字）",
+    "value": "2",
+    "stable": false
+   },
+   {
+    "key": "sh-lcx-baiyun-temple-f2",
+    "kind": "color",
+    "desc": "山门门扇的主色调（一个字）",
+    "value": "红",
+    "stable": true
+   },
+   {
+    "key": "sh-lcx-baiyun-temple-f3",
+    "kind": "sound",
+    "desc": "院内最常听到的声音（两个字）",
+    "value": "风铃",
+    "stable": false
+   }
+  ],
+  "source": "curated"
+ },
+ {
+  "id": "sh-lcx-wenmiao",
+  "name": "上海文庙",
+  "city": "上海",
+  "region": "老城厢·豫园",
+  "lng": 121.487855,
+  "lat": 31.218172,
+  "tags": [
+   "文庙",
+   "古迹",
+   "老西门"
+  ],
+  "introduction": "文庙路上的一组儒庙建筑，中轴线上依次是大门、庭院和大殿，旁边还立着魁星阁。院里种着老树，围墙把街市的喧闹挡在外面。这一带的旧书摊曾是有名的去处，如今安静了许多。",
+  "landmark_feature": "中轴布局的一组儒庙建筑，旁有魁星阁。",
+  "has_ticket": true,
+  "public": true,
+  "verifiable_features": [
+   {
+    "key": "sh-lcx-wenmiao-f1",
+    "kind": "text",
+    "desc": "正殿内供奉的先贤（两个字）",
+    "value": "孔子",
+    "stable": true
+   },
+   {
+    "key": "sh-lcx-wenmiao-f2",
+    "kind": "shape",
+    "desc": "院中轴线尽头主体殿宇的屋顶等级（两个字）",
+    "value": "歇山",
+    "stable": false
+   },
+   {
+    "key": "sh-lcx-wenmiao-f3",
+    "kind": "color",
+    "desc": "殿宇廊柱的主色调（一个字）",
+    "value": "红",
+    "stable": true
+   }
+  ],
+  "source": "curated"
+ },
+ {
+  "id": "sh-xtd-xintiandi",
+  "name": "新天地",
+  "city": "上海",
+  "region": "新天地·思南",
+  "lng": 121.475235,
+  "lat": 31.217389,
+  "tags": [
+   "街区",
+   "石库门",
+   "商业"
+  ],
+  "introduction": "把成片石库门里弄改成的步行街区，青砖墙面、黑漆木门、石框门楣都留在原处，门里换成了餐厅和店铺。南北两片之间隔着一条马路，白天是游客，晚上是满街的外语和杯子的响声。",
+  "landmark_feature": "由成片石库门里弄改成的步行商业街区。",
+  "has_ticket": false,
+  "public": true,
+  "verifiable_features": [
+   {
+    "key": "sh-xtd-xintiandi-f1",
+    "kind": "shape",
+    "desc": "沿街建筑门洞外框的样式（两个字）",
+    "value": "石框",
+    "stable": true
+   },
+   {
+    "key": "sh-xtd-xintiandi-f2",
+    "kind": "color",
+    "desc": "临街墙面砖的主色调（一个字）",
+    "value": "青",
+    "stable": true
+   },
+   {
+    "key": "sh-xtd-xintiandi-f3",
+    "kind": "sound",
+    "desc": "入夜后街区里最集中的声音（两个字）",
+    "value": "谈笑",
+    "stable": false
+   }
+  ],
+  "source": "curated"
+ },
+ {
+  "id": "sh-xtd-cpc-first-congress",
+  "name": "中共一大会址",
+  "city": "上海",
+  "region": "新天地·思南",
+  "lng": 121.475225,
+  "lat": 31.220125,
+  "tags": [
+   "红色地标",
+   "纪念馆",
+   "石库门"
+  ],
+  "introduction": "兴业路上的一栋石库门民居，外墙青红砖相间，黑漆木门上一个铜环。1921 年的那次会议在这里召开。现在整条街的老房子都按原样保留，门前的马路比馆内安静。",
+  "landmark_feature": "青红砖相间、带黑漆木门的石库门民居。",
+  "has_ticket": false,
+  "public": true,
+  "verifiable_features": [
+   {
+    "key": "sh-xtd-cpc-first-congress-f1",
+    "kind": "color",
+    "desc": "外墙青砖之外，另一种砖的颜色（一个字）",
+    "value": "红",
+    "stable": true
+   },
+   {
+    "key": "sh-xtd-cpc-first-congress-f2",
+    "kind": "color",
+    "desc": "正门所用门扇的颜色（一个字）",
+    "value": "黑",
+    "stable": true
+   },
+   {
+    "key": "sh-xtd-cpc-first-congress-f3",
+    "kind": "count",
+    "desc": "该会议召开的年份（4 位数字）",
+    "value": "1921",
+    "stable": true
+   }
+  ],
+  "source": "curated",
+  "open_hours": "09:00-17:00"
+ },
+ {
+  "id": "sh-xtd-sinan-mansions",
+  "name": "思南公馆",
+  "city": "上海",
+  "region": "新天地·思南",
+  "lng": 121.468982,
+  "lat": 31.214137,
+  "tags": [
+   "历史建筑",
+   "街区",
+   "洋房"
+  ],
+  "introduction": "思南路上一片上世纪二十年代的花园住宅，外墙是浅色的清水砖，阳台带铁艺栏杆，房子之间留着小院和梧桐。这片街区被整体保留下来，如今底楼开着书店和餐厅，巷子可以随便走。",
+  "landmark_feature": "成片浅色清水砖、带铁艺阳台的花园住宅群。",
+  "has_ticket": false,
+  "public": true,
+  "verifiable_features": [
+   {
+    "key": "sh-xtd-sinan-mansions-f1",
+    "kind": "color",
+    "desc": "外墙砖的主色调（两个字）",
+    "value": "浅黄",
+    "stable": true
+   },
+   {
+    "key": "sh-xtd-sinan-mansions-f2",
+    "kind": "shape",
+    "desc": "阳台上栏杆的材质（两个字）",
+    "value": "铁艺",
+    "stable": true
+   },
+   {
+    "key": "sh-xtd-sinan-mansions-f3",
+    "kind": "shape",
+    "desc": "房屋之间夹道的树木种类（两个字）",
+    "value": "梧桐",
+    "stable": true
+   }
+  ],
+  "source": "curated"
+ },
+ {
+  "id": "sh-xtd-zhougongguan",
+  "name": "中国共产党代表团驻沪办事处纪念馆",
+  "city": "上海",
+  "region": "新天地·思南",
+  "lng": 121.4682,
+  "lat": 31.2146,
+  "tags": [
+   "名人故居",
+   "纪念馆",
+   "思南路"
+  ],
+  "introduction": "思南路上的一栋三层花园洋房，深色砖墙，门前一小方院子。1946 年这里曾是中共代表团在沪的办公处，楼下会客、楼上办公。如今室内陈设按当年的样子摆着，门口常常没什么人。",
+  "landmark_feature": "深色砖墙、带小院的三层花园洋房。",
+  "has_ticket": false,
+  "public": true,
+  "verifiable_features": [
+   {
+    "key": "sh-xtd-zhougongguan-f1",
+    "kind": "count",
+    "desc": "门牌号（阿拉伯数字）",
+    "value": "73",
+    "stable": true
+   },
+   {
+    "key": "sh-xtd-zhougongguan-f2",
+    "kind": "shape",
+    "desc": "这栋洋房的层数（阿拉伯数字）",
+    "value": "3",
+    "stable": true
+   },
+   {
+    "key": "sh-xtd-zhougongguan-f3",
+    "kind": "color",
+    "desc": "外墙砖的主色调（一个字）",
+    "value": "灰",
+    "stable": true
+   }
+  ],
+  "source": "curated",
+  "open_hours": "09:00-16:30"
+ },
+ {
+  "id": "sh-xtd-sinan-books",
+  "name": "思南书局",
+  "city": "上海",
+  "region": "新天地·思南",
+  "lng": 121.4695,
+  "lat": 31.2132,
+  "tags": [
+   "书店",
+   "历史建筑",
+   "复兴中路"
+  ],
+  "introduction": "复兴中路上的一栋小洋楼改成的书店，门脸只有一间，里面顺着木质楼梯上到三层。墙上的书从地板堆到天花板，二层有一间只放诗的屋子。门口台阶上常有人捧着书坐着不走。",
+  "landmark_feature": "临街门脸只有一间、里头顺着木楼梯上到三层的小书店。",
+  "has_ticket": false,
+  "public": true,
+  "verifiable_features": [
+   {
+    "key": "sh-xtd-sinan-books-f1",
+    "kind": "shape",
+    "desc": "楼内上下通行所依靠的构件材质（两个字）",
+    "value": "木质",
+    "stable": true
+   },
+   {
+    "key": "sh-xtd-sinan-books-f2",
+    "kind": "shape",
+    "desc": "书店门面的宽度特征（两个字）",
+    "value": "狭窄",
+    "stable": true
+   },
+   {
+    "key": "sh-xtd-sinan-books-f3",
+    "kind": "sound",
+    "desc": "店内最持续的声音（两个字）",
+    "value": "人声",
+    "stable": false
+   }
+  ],
+  "source": "curated"
+ },
+ {
+  "id": "sh-xtd-fuxing-park",
+  "name": "复兴公园",
+  "city": "上海",
+  "region": "新天地·思南",
+  "lng": 121.469199,
+  "lat": 31.216738,
+  "tags": [
+   "公园",
+   "法式园林",
+   "免费"
+  ],
+  "introduction": "上海最早的一批公园之一，中间是一条笔直的中轴对称大道，两侧是修剪整齐的沉床花坛，法国味很足。清晨全是打太极和跳交谊舞的人，梧桐树下摆着一张张石凳。",
+  "landmark_feature": "中轴对称、带沉床花坛的法式园林。",
+  "has_ticket": false,
+  "public": true,
+  "verifiable_features": [
+   {
+    "key": "sh-xtd-fuxing-park-f1",
+    "kind": "shape",
+    "desc": "园内主轴线的布局特征（两个字）",
+    "value": "对称",
+    "stable": true
+   },
+   {
+    "key": "sh-xtd-fuxing-park-f2",
+    "kind": "sound",
+    "desc": "清晨园内最常听到的集体活动声（两个字）",
+    "value": "音乐",
+    "stable": false
+   },
+   {
+    "key": "sh-xtd-fuxing-park-f3",
+    "kind": "color",
+    "desc": "园内主要铺装的主色调（一个字）",
+    "value": "灰",
+    "stable": true
+   }
+  ],
+  "source": "curated"
+ },
+ {
+  "id": "sh-xtd-culture-square",
+  "name": "上海文化广场",
+  "city": "上海",
+  "region": "新天地·思南",
+  "lng": 121.462301,
+  "lat": 31.211904,
+  "tags": [
+   "剧院",
+   "演出",
+   "茂名南路"
+  ],
+  "introduction": "茂名南路上的剧场，前身是老跑狗场，后来重建为一组下沉式的白色建筑，屋面整片向地面铺开，像一块被翻起来的草坪。夜里散场时，门口等车的人会一直站到马路对面。",
+  "landmark_feature": "屋面整片向地面铺开的白色下沉式剧场。",
+  "has_ticket": false,
+  "public": true,
+  "verifiable_features": [
+   {
+    "key": "sh-xtd-culture-square-f1",
+    "kind": "shape",
+    "desc": "主体建筑的屋面处理方式（两个字）",
+    "value": "下沉",
+    "stable": true
+   },
+   {
+    "key": "sh-xtd-culture-square-f2",
+    "kind": "color",
+    "desc": "建筑外墙的主色调（一个字）",
+    "value": "白",
+    "stable": true
+   },
+   {
+    "key": "sh-xtd-culture-square-f3",
+    "kind": "sound",
+    "desc": "散场前后门外最集中的声音（两个字）",
+    "value": "谈笑",
+    "stable": false
+   }
+  ],
+  "source": "curated"
+ },
+ {
+  "id": "sh-xtd-tianzifang",
+  "name": "田子坊",
+  "city": "上海",
+  "region": "新天地·思南",
+  "lng": 121.468655,
+  "lat": 31.208413,
+  "tags": [
+   "弄堂",
+   "创意",
+   "小店"
+  ],
+  "introduction": "泰康路上一片老弄堂，窄巷两侧全是前店后宅的小铺，头顶晾着衣服，脚下是踩着咯吱响的木楼梯。巷子最窄处只够两个人侧身过。这里是上海最早一批把弄堂改成创意市集的地方。",
+  "landmark_feature": "晾衣架与店铺混在一条窄巷里的老弄堂。",
+  "has_ticket": false,
+  "public": true,
+  "verifiable_features": [
+   {
+    "key": "sh-xtd-tianzifang-f1",
+    "kind": "shape",
+    "desc": "巷道的宽度特征（两个字）",
+    "value": "狭窄",
+    "stable": true
+   },
+   {
+    "key": "sh-xtd-tianzifang-f2",
+    "kind": "color",
+    "desc": "老弄堂墙面砖的主色调（一个字）",
+    "value": "红",
+    "stable": true
+   },
+   {
+    "key": "sh-xtd-tianzifang-f3",
+    "kind": "sound",
+    "desc": "巷内最常听到的声音（两个字）",
+    "value": "人声",
+    "stable": false
+   }
+  ],
+  "source": "curated"
+ },
+ {
+  "id": "sh-bwt-waibaidu-bridge",
+  "name": "外白渡桥",
+  "city": "上海",
+  "region": "北外滩·苏州河",
+  "lng": 121.490228,
+  "lat": 31.243338,
+  "tags": [
+   "桥梁",
+   "工业遗产",
+   "地标"
+  ],
+  "introduction": "1907 年建成的钢桁架桥，横跨苏州河口，是中国第一座全钢结构铆接桥梁。桥面分车行与人行两侧，钢梁的格构在头顶拼成菱形。站在桥中央，左脚在东岸、右脚在西岸，苏州河在身后汇进黄浦江。",
+  "landmark_feature": "两跨钢桁架、浑身铆钉的跨河老桥。",
+  "has_ticket": false,
+  "public": true,
+  "verifiable_features": [
+   {
+    "key": "sh-bwt-waibaidu-bridge-f1",
+    "kind": "count",
+    "desc": "建成通车的年份（4 位数字）",
+    "value": "1907",
+    "stable": true
+   },
+   {
+    "key": "sh-bwt-waibaidu-bridge-f2",
+    "kind": "shape",
+    "desc": "桥身主体结构的材料与形式（两个字）",
+    "value": "钢桁",
+    "stable": true
+   },
+   {
+    "key": "sh-bwt-waibaidu-bridge-f3",
+    "kind": "sound",
+    "desc": "桥面上最持续的声音（两个字）",
+    "value": "车流",
+    "stable": false
+   },
+   {
+    "key": "sh-bwt-waibaidu-bridge-f4",
+    "kind": "color",
+    "desc": "桥体钢构涂装的色系（一个字）",
+    "value": "灰",
+    "stable": true
+   }
+  ],
+  "source": "curated"
+ },
+ {
+  "id": "sh-bwt-zhapu-bridge",
+  "name": "乍浦路桥",
+  "city": "上海",
+  "region": "北外滩·苏州河",
+  "lng": 121.487784,
+  "lat": 31.244184,
+  "tags": [
+   "桥梁",
+   "苏州河",
+   "免费"
+  ],
+  "introduction": "苏州河上的一座混凝土桥，1927 年建成时叫里摆渡桥。桥不长，两边人行道很窄，桥栏杆外侧一直贴着沿河的建筑。从桥北往南看，正对着一整排外滩的老立面。",
+  "landmark_feature": "苏州河上一座正对外滩老立面的混凝土桥。",
+  "has_ticket": false,
+  "public": true,
+  "verifiable_features": [
+   {
+    "key": "sh-bwt-zhapu-bridge-f1",
+    "kind": "shape",
+    "desc": "桥体主要结构材料（两个字）",
+    "value": "混凝土",
+    "stable": true
+   },
+   {
+    "key": "sh-bwt-zhapu-bridge-f2",
+    "kind": "color",
+    "desc": "桥栏杆的主色调（一个字）",
+    "value": "灰",
+    "stable": true
+   },
+   {
+    "key": "sh-bwt-zhapu-bridge-f3",
+    "kind": "count",
+    "desc": "从这座桥朝南望，正对的老建筑成一排的数量级（阿拉伯数字，按十计）",
+    "value": "10",
+    "stable": false
+   }
+  ],
+  "source": "curated"
+ },
+ {
+  "id": "sh-bwt-hebin-building",
+  "name": "河滨大楼",
+  "city": "上海",
+  "region": "北外滩·苏州河",
+  "lng": 121.483972,
+  "lat": 31.243629,
+  "tags": [
+   "历史建筑",
+   "公寓",
+   "苏州河"
+  ],
+  "introduction": "北苏州路上贴河而建的一栋长条公寓，1935 年竣工，形体沿苏州河连续折了三个弯，是上海最早一批带电梯的公寓大楼。楼道很长，站在楼前抬头，阳台像一层层叠上去的抽屉。",
+  "landmark_feature": "沿苏州河连续折了几个弯的长条形老公寓。",
+  "has_ticket": false,
+  "public": true,
+  "verifiable_features": [
+   {
+    "key": "sh-bwt-hebin-building-f1",
+    "kind": "count",
+    "desc": "竣工年份（4 位数字）",
+    "value": "1935",
+    "stable": true
+   },
+   {
+    "key": "sh-bwt-hebin-building-f2",
+    "kind": "shape",
+    "desc": "这栋楼沿河的平面走向（两个字）",
+    "value": "折线",
+    "stable": true
+   },
+   {
+    "key": "sh-bwt-hebin-building-f3",
+    "kind": "shape",
+    "desc": "楼体在外立面上排布成排的元素（两个字）",
+    "value": "阳台",
+    "stable": true
+   }
+  ],
+  "source": "curated"
+ },
+ {
+  "id": "sh-bwt-shanghai-mansion",
+  "name": "上海大厦",
+  "city": "上海",
+  "region": "北外滩·苏州河",
+  "lng": 121.489975,
+  "lat": 31.244355,
+  "tags": [
+   "历史建筑",
+   "酒店",
+   "地标"
+  ],
+  "introduction": "苏州河与黄浦江交汇口北侧的高层建筑，1934 年建成时叫百老汇大厦，褐色面砖、阶梯式收分，远看像一块立起来的碑。它的十八层平台曾是俯瞰外滩最好的位置。",
+  "landmark_feature": "褐色面砖、阶梯收分的方形高楼。",
+  "has_ticket": false,
+  "public": true,
+  "verifiable_features": [
+   {
+    "key": "sh-bwt-shanghai-mansion-f1",
+    "kind": "count",
+    "desc": "建成年份（4 位数字）",
+    "value": "1934",
+    "stable": true
+   },
+   {
+    "key": "sh-bwt-shanghai-mansion-f2",
+    "kind": "shape",
+    "desc": "楼体自下而上的轮廓处理（两个字）",
+    "value": "收分",
+    "stable": true
+   },
+   {
+    "key": "sh-bwt-shanghai-mansion-f3",
+    "kind": "color",
+    "desc": "外墙砖的主色调（一个字）",
+    "value": "褐",
+    "stable": true
+   }
+  ],
+  "source": "curated"
+ },
+ {
+  "id": "sh-bwt-post-museum",
+  "name": "上海邮政博物馆",
+  "city": "上海",
+  "region": "北外滩·苏州河",
+  "lng": 121.485256,
+  "lat": 31.244452,
+  "tags": [
+   "历史建筑",
+   "博物馆",
+   "邮政"
+  ],
+  "introduction": "北苏州路上的一座邮局大楼，1924 年竣工，正立面立着通高的科林斯柱廊，四角各有一座钟塔状的塔楼。走进大厅能看见旧时的邮政柜台和分行图，屋顶还留着当年的钢桁架。",
+  "landmark_feature": "正立面一排通高巨柱、四角立着塔楼的邮局大楼。",
+  "has_ticket": true,
+  "public": true,
+  "verifiable_features": [
+   {
+    "key": "sh-bwt-post-museum-f1",
+    "kind": "count",
+    "desc": "竣工年份（4 位数字）",
+    "value": "1924",
+    "stable": true
+   },
+   {
+    "key": "sh-bwt-post-museum-f2",
+    "kind": "shape",
+    "desc": "正立面柱廊的形式（两个字）",
+    "value": "巨柱",
+    "stable": true
+   },
+   {
+    "key": "sh-bwt-post-museum-f3",
+    "kind": "shape",
+    "desc": "建筑四角塔楼的顶部形态（两个字）",
+    "value": "塔楼",
+    "stable": true
+   }
+  ],
+  "source": "curated",
+  "open_hours": "09:00-17:00"
+ },
+ {
+  "id": "sh-bwt-sihang-warehouse",
+  "name": "四行仓库",
+  "city": "上海",
+  "region": "北外滩·苏州河",
+  "lng": 121.471032,
+  "lat": 31.240259,
+  "tags": [
+   "历史建筑",
+   "纪念地",
+   "苏州河"
+  ],
+  "introduction": "苏州河北岸的一栋仓库建筑，1937 年淞沪会战期间，一支中国军队在这里坚守了四天。西墙至今留着密集的弹孔与炮击痕迹，墙体被整体保留下来，旁边是一条贴河的步道。",
+  "landmark_feature": "西墙上密布弹孔与炮击痕迹的仓库外墙。",
+  "has_ticket": false,
+  "public": true,
+  "verifiable_features": [
+   {
+    "key": "sh-bwt-sihang-warehouse-f1",
+    "kind": "shape",
+    "desc": "这栋建筑最著名的那面墙上最密集的痕迹（两个字）",
+    "value": "弹孔",
+    "stable": true
+   },
+   {
+    "key": "sh-bwt-sihang-warehouse-f2",
+    "kind": "color",
+    "desc": "该面墙体的主色调（一个字）",
+    "value": "灰",
+    "stable": true
+   },
+   {
+    "key": "sh-bwt-sihang-warehouse-f3",
+    "kind": "count",
+    "desc": "那支守军坚守的天数（阿拉伯数字）",
+    "value": "4",
+    "stable": true
+   }
+  ],
+  "source": "curated"
+ },
+ {
+  "id": "sh-bwt-1933",
+  "name": "1933老场坊",
+  "city": "上海",
+  "region": "北外滩·苏州河",
+  "lng": 121.4928,
+  "lat": 31.2537,
+  "tags": [
+   "历史建筑",
+   "创意园区",
+   "工业遗产"
+  ],
+  "introduction": "由上世纪三十年代的宰牲场改造而成的一组混凝土建筑，内部由三十多座廊桥和无梁楼盖交错连通，走在里面像进了迷宫。外墙是向里收的外伞柱，光影从顶部天窗漏下来，一格一格铺在地上。",
+  "landmark_feature": "内部由几十座廊桥交错的混凝土老厂房。",
+  "has_ticket": false,
+  "public": true,
+  "verifiable_features": [
+   {
+    "key": "sh-bwt-1933-f1",
+    "kind": "shape",
+    "desc": "楼内上下左右连通各处的构筑物（两个字）",
+    "value": "廊桥",
+    "stable": true
+   },
+   {
+    "key": "sh-bwt-1933-f2",
+    "kind": "shape",
+    "desc": "外墙柱体自下而上的轮廓处理（两个字）",
+    "value": "收分",
+    "stable": true
+   },
+   {
+    "key": "sh-bwt-1933-f3",
+    "kind": "sound",
+    "desc": "楼内回廊里的声音特征（两个字）",
+    "value": "回声",
+    "stable": false
+   }
+  ],
+  "source": "curated"
+ },
+ {
+  "id": "su-pj-beisi-pagoda",
+  "name": "北寺塔",
+  "city": "苏州",
+  "region": "平江路·姑苏",
+  "lng": 120.619823,
+  "lat": 31.319739,
+  "tags": [
+   "古塔",
+   "寺院",
+   "地标"
+  ],
+  "introduction": "人民路上的一座砖木古塔，九层八角，通高七十多米，是苏州古城里最高的一处轮廓。塔身自下而上逐层收小，檐角微微翘起，夜里檐下会亮灯，从几条街外就能看见塔尖。塔下有寺，寺门对着马路，塔影落在街面上很长。",
+  "landmark_feature": "九层八角、夜里檐下亮灯的一座古塔。",
+  "has_ticket": false,
+  "public": true,
+  "verifiable_features": [
+   {
+    "key": "su-pj-beisi-pagoda-f1",
+    "kind": "count",
+    "desc": "这座塔的层数（阿拉伯数字）",
+    "value": "9",
+    "stable": true
+   },
+   {
+    "key": "su-pj-beisi-pagoda-f2",
+    "kind": "shape",
+    "desc": "这座塔在平面上的形状（两个字）",
+    "value": "八角",
+    "stable": true
+   },
+   {
+    "key": "su-pj-beisi-pagoda-f3",
+    "kind": "count",
+    "desc": "塔的总高度（阿拉伯数字，单位米，取整）",
+    "value": "76",
+    "stable": false
+   }
+  ],
+  "source": "curated"
+ },
+ {
+  "id": "su-pj-pingjiang-road",
+  "name": "平江路",
+  "city": "苏州",
+  "region": "平江路·姑苏",
+  "lng": 120.63388,
+  "lat": 31.312768,
+  "tags": [
+   "历史街区",
+   "水巷",
+   "苏州"
+  ],
+  "introduction": "苏州古城里保存最完整的一条水巷，河与街平行，青石板铺面，两侧是低矮的粉墙黛瓦民居。河上每隔一段横着一座小石桥，桥下摇过手摇船。整条街几乎没有机动车，走起来只有脚步声和水声。",
+  "landmark_feature": "一条河一条街平行、隔一段就有一座小石桥的水巷。",
+  "has_ticket": false,
+  "public": true,
+  "verifiable_features": [
+   {
+    "key": "su-pj-pingjiang-road-f1",
+    "kind": "shape",
+    "desc": "这条街与河道的位置关系（两个字）",
+    "value": "平行",
+    "stable": true
+   },
+   {
+    "key": "su-pj-pingjiang-road-f2",
+    "kind": "count",
+    "desc": "这条街的大致长度（一位小数，单位公里）",
+    "value": "1.6",
+    "stable": false
+   },
+   {
+    "key": "su-pj-pingjiang-road-f3",
+    "kind": "sound",
+    "desc": "街边最常听到的地方曲艺（两个字）",
+    "value": "评弹",
+    "stable": true
+   }
+  ],
+  "source": "curated"
+ },
+ {
+  "id": "su-pj-humble-administrator",
+  "name": "拙政园",
+  "city": "苏州",
+  "region": "平江路·姑苏",
+  "lng": 120.628896,
+  "lat": 31.32419,
+  "tags": [
+   "园林",
+   "世界遗产",
+   "明代"
+  ],
+  "introduction": "苏州最大的古典园林，明代正德年间始建，全园以水为中心，亭榭沿水展开，走在里面几步就换一次景。园中那座朱红栏杆的小廊桥倒映在水里，是被人拍得最多的一处。",
+  "landmark_feature": "以水为中心、沿水铺开亭榭的明代大园林。",
+  "has_ticket": true,
+  "public": true,
+  "verifiable_features": [
+   {
+    "key": "su-pj-humble-administrator-f1",
+    "kind": "count",
+    "desc": "被列入世界文化遗产名录的年份（4 位数字）",
+    "value": "1997",
+    "stable": true
+   },
+   {
+    "key": "su-pj-humble-administrator-f2",
+    "kind": "color",
+    "desc": "园中那座跨水小廊桥栏杆的主色调（一个字）",
+    "value": "红",
+    "stable": true
+   },
+   {
+    "key": "su-pj-humble-administrator-f3",
+    "kind": "shape",
+    "desc": "园中那座著名小桥的形态（两个字）",
+    "value": "廊桥",
+    "stable": true
+   }
+  ],
+  "source": "curated",
+  "open_hours": "07:30-17:30"
+ },
+ {
+  "id": "su-pj-suzhou-museum",
+  "name": "苏州博物馆",
+  "city": "苏州",
+  "region": "平江路·姑苏",
+  "lng": 120.627751,
+  "lat": 31.323085,
+  "tags": [
+   "博物馆",
+   "现代建筑",
+   "苏州"
+  ],
+  "introduction": "紧挨着拙政园的一座博物馆，2006 年开馆，由华人建筑师贝聿铭设计。屋面用的是深灰色石材，墙面雪白，几何形的屋顶高低错落，把江南民居的线条拆成了最简单的形状。主庭院的片石假山隔着水池看过去，像一幅裁下来的水墨。",
+  "landmark_feature": "白墙深灰屋顶、几何造型高低错落的一座现代馆舍。",
+  "has_ticket": true,
+  "public": true,
+  "verifiable_features": [
+   {
+    "key": "su-pj-suzhou-museum-f1",
+    "kind": "count",
+    "desc": "开馆年份（4 位数字）",
+    "value": "2006",
+    "stable": true
+   },
+   {
+    "key": "su-pj-suzhou-museum-f2",
+    "kind": "color",
+    "desc": "建筑墙面的主色调（一个字）",
+    "value": "白",
+    "stable": true
+   },
+   {
+    "key": "su-pj-suzhou-museum-f3",
+    "kind": "color",
+    "desc": "建筑屋面的主色调（一个字）",
+    "value": "灰",
+    "stable": true
+   },
+   {
+    "key": "su-pj-suzhou-museum-f4",
+    "kind": "shape",
+    "desc": "主庭院中隔着水池堆叠的假山所用材料的形态（两个字）",
+    "value": "片石",
+    "stable": true
+   }
+  ],
+  "source": "curated",
+  "open_hours": "09:00-17:00"
+ },
+ {
+  "id": "su-pj-lion-grove",
+  "name": "狮子林",
+  "city": "苏州",
+  "region": "平江路·姑苏",
+  "lng": 120.629061,
+  "lat": 31.320964,
+  "tags": [
+   "园林",
+   "世界遗产",
+   "元代"
+  ],
+  "introduction": "元代至正年间建成的一座园林，以假山群闻名。太湖石堆叠成的石峰洞壑连成一片，钻进去要转很久才能出来，石径忽高忽低，抬头只看见石与天。园中建筑多沿水而设，池边的廊子一直绕到后山。",
+  "landmark_feature": "太湖石堆叠成一片洞壑相连的假山群。",
+  "has_ticket": true,
+  "public": true,
+  "verifiable_features": [
+   {
+    "key": "su-pj-lion-grove-f1",
+    "kind": "shape",
+    "desc": "园中假山所用石料的产地（两个字）",
+    "value": "太湖",
+    "stable": true
+   },
+   {
+    "key": "su-pj-lion-grove-f2",
+    "kind": "shape",
+    "desc": "假山群在平面上最常被比作的动物（两个字）",
+    "value": "狮子",
+    "stable": true
+   },
+   {
+    "key": "su-pj-lion-grove-f3",
+    "kind": "color",
+    "desc": "园内主要建筑屋面瓦的主色调（一个字）",
+    "value": "灰",
+    "stable": true
+   }
+  ],
+  "source": "curated",
+  "open_hours": "07:30-17:30"
+ },
+ {
+  "id": "su-pj-ouyuan",
+  "name": "耦园",
+  "city": "苏州",
+  "region": "平江路·姑苏",
+  "lng": 120.638296,
+  "lat": 31.316211,
+  "tags": [
+   "园林",
+   "世界遗产",
+   "清代"
+  ],
+  "introduction": "平江路东侧小巷深处的一座园林，三面环水，宅与园分列东西两侧，中间由走马楼连通。园子比拙政园小得多，游人常只遇到三两个。坐在东园的曲廊里，能听见墙外摇橹的水声。",
+  "landmark_feature": "三面环水、宅园分列东西两侧的一座小园林。",
+  "has_ticket": true,
+  "public": true,
+  "verifiable_features": [
+   {
+    "key": "su-pj-ouyuan-f1",
+    "kind": "count",
+    "desc": "被列入世界文化遗产名录的年份（4 位数字）",
+    "value": "2000",
+    "stable": true
+   },
+   {
+    "key": "su-pj-ouyuan-f2",
+    "kind": "shape",
+    "desc": "这座园林三面所临的自然水体（两个字）",
+    "value": "水道",
+    "stable": true
+   },
+   {
+    "key": "su-pj-ouyuan-f3",
+    "kind": "sound",
+    "desc": "坐在园中廊下最常听到的园外声音（两个字）",
+    "value": "水声",
+    "stable": false
+   }
+  ],
+  "source": "curated",
+  "open_hours": "07:30-17:00"
+ },
+ {
+  "id": "su-pj-kunqu-museum",
+  "name": "中国昆曲博物馆",
+  "city": "苏州",
+  "region": "平江路·姑苏",
+  "lng": 120.635703,
+  "lat": 31.313038,
+  "tags": [
+   "博物馆",
+   "戏曲",
+   "会馆"
+  ],
+  "introduction": "设在一座清代会馆旧址里的专题博物馆，进门就是一座带藻井的戏台，木构上的雕花密得看不清层次。馆里陈列着昆曲的行头、曲谱和戏箱，偶尔有折子戏在戏台上响起来。",
+  "landmark_feature": "会馆旧址里那座带藻井的木构戏台。",
+  "has_ticket": false,
+  "public": true,
+  "verifiable_features": [
+   {
+    "key": "su-pj-kunqu-museum-f1",
+    "kind": "shape",
+    "desc": "馆内最醒目的木构设施形态（两个字）",
+    "value": "戏台",
+    "stable": true
+   },
+   {
+    "key": "su-pj-kunqu-museum-f2",
+    "kind": "sound",
+    "desc": "馆内播放或表演的地方戏曲（两个字）",
+    "value": "昆曲",
+    "stable": true
+   },
+   {
+    "key": "su-pj-kunqu-museum-f3",
+    "kind": "color",
+    "desc": "戏台木作藻井的主色调（一个字）",
+    "value": "红",
+    "stable": false
+   }
+  ],
+  "source": "curated"
+ },
+ {
+  "id": "su-pj-guanqian-street",
+  "name": "观前街",
+  "city": "苏州",
+  "region": "平江路·姑苏",
+  "lng": 120.628557,
+  "lat": 31.31154,
+  "tags": [
+   "商业街",
+   "老字号",
+   "苏州"
+  ],
+  "introduction": "苏州古城最热闹的一条步行街，街西头是一座始建于西晋的道教宫观，整条街因它得名。两侧是老字号与商场混排，糕点的甜香从铺子里飘到街上。夜里灯笼亮起，人流一直走到街尾。",
+  "landmark_feature": "街端有一座道教宫观、两侧是老字号的步行街。",
+  "has_ticket": false,
+  "public": true,
+  "verifiable_features": [
+   {
+    "key": "su-pj-guanqian-street-f1",
+    "kind": "shape",
+    "desc": "这条街尽头的道教宫观（两个字）",
+    "value": "玄妙观",
+    "stable": true
+   },
+   {
+    "key": "su-pj-guanqian-street-f2",
+    "kind": "color",
+    "desc": "夜里沿街灯笼的主色调（一个字）",
+    "value": "红",
+    "stable": false
+   },
+   {
+    "key": "su-pj-guanqian-street-f3",
+    "kind": "sound",
+    "desc": "街上最常听到的招徕方式（两个字）",
+    "value": "叫卖",
+    "stable": false
+   }
+  ],
+  "source": "curated"
+ },
+ {
+  "id": "su-pj-shantang-street",
+  "name": "山塘街",
+  "city": "苏州",
+  "region": "平江路·姑苏",
+  "lng": 120.601956,
+  "lat": 31.319625,
+  "tags": [
+   "历史街区",
+   "水街",
+   "苏州"
+  ],
+  "introduction": "从阊门通向虎丘的一条沿河水街，因全长七里俗称七里山塘。河道两侧是鳞次栉比的临水民居，石阶一直下到水面，夜里沿河的灯笼连成一串。街面比平江路宽，人也更杂。",
+  "landmark_feature": "贴河而建、沿河灯笼连成一串的水街。",
+  "has_ticket": false,
+  "public": true,
+  "verifiable_features": [
+   {
+    "key": "su-pj-shantang-street-f1",
+    "kind": "shape",
+    "desc": "这条街的俗称中包含的数字（两个字）",
+    "value": "七里",
+    "stable": true
+   },
+   {
+    "key": "su-pj-shantang-street-f2",
+    "kind": "shape",
+    "desc": "沿河民居临水一侧下到水面的构件（两个字）",
+    "value": "石阶",
+    "stable": true
+   },
+   {
+    "key": "su-pj-shantang-street-f3",
+    "kind": "color",
+    "desc": "夜里沿河灯笼的主色调（一个字）",
+    "value": "红",
+    "stable": false
+   }
+  ],
+  "source": "curated"
+ }
+]

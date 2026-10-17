@@ -3,3 +3,14 @@ docs/MCP-usage.md
 .tmp/*
 data/PolisSH-fudan-5
 docs/trip-hackson-mcp-report.md
+
+node_modules/
+.env
+apps/server/internal/webui/dist/*
+!apps/server/internal/webui/dist/.keep
+apps/server/var/
+bin/
+*.db
+*.db-*
+*.tsbuildinfo
+var/

@@ -1,0 +1,3979 @@
+[
+  {
+    "id": "seed-bund-001",
+    "token": "seed-c4nmptms7p3f",
+    "adventure_id": "bund-architecture-code",
+    "team_name": "外滩夜猫子",
+    "team_size": 2,
+    "unlocked_nodes": [
+      "bund-n1-road",
+      "bund-n2-church",
+      "bund-n3-vertical",
+      "bund-n4-green",
+      "bund-n5-clock",
+      "bund-n6-dome",
+      "bund-n7-minute",
+      "bund-n8-bridge",
+      "bund-n9-post"
+    ],
+    "solved_nodes": [
+      "bund-n1-road",
+      "bund-n2-church",
+      "bund-n3-vertical",
+      "bund-n4-green",
+      "bund-n5-clock",
+      "bund-n6-dome",
+      "bund-n7-minute",
+      "bund-n8-bridge",
+      "bund-n9-post"
+    ],
+    "arrived_nodes": [
+      "bund-n1-road",
+      "bund-n2-church",
+      "bund-n3-vertical",
+      "bund-n4-green",
+      "bund-n5-clock",
+      "bund-n6-dome",
+      "bund-n7-minute",
+      "bund-n8-bridge"
+    ],
+    "hints_used": {
+      "bund-n3-vertical": 3,
+      "bund-n7-minute": 3,
+      "bund-n8-bridge": 3
+    },
+    "attempts": {
+      "bund-n1-road": 1,
+      "bund-n2-church": 1,
+      "bund-n3-vertical": 1,
+      "bund-n4-green": 2,
+      "bund-n5-clock": 2,
+      "bund-n8-bridge": 2,
+      "bund-n9-post": 3
+    },
+    "score": 103,
+    "started_at": "2026-10-16T17:10:42+08:00",
+    "finished_at": "2026-10-16T19:19:39+08:00",
+    "elapsed_sec": 7737,
+    "photos": [
+      {
+        "node_id": "bund-n2-church",
+        "url": "seed://photos/bund-architecture-code-bund-n2-church.jpg",
+        "at": "2026-10-16T19:17:42+08:00"
+      },
+      {
+        "node_id": "bund-n6-dome",
+        "url": "seed://photos/bund-architecture-code-bund-n6-dome.jpg",
+        "at": "2026-10-16T17:36:42+08:00"
+      },
+      {
+        "node_id": "bund-n9-post",
+        "url": "seed://photos/bund-architecture-code-bund-n9-post.jpg",
+        "at": "2026-10-16T18:46:42+08:00"
+      }
+    ],
+    "rating": 4,
+    "finale_done": true
+  },
+  {
+    "id": "seed-bund-002",
+    "token": "seed-tcdh356wk4tu",
+    "adventure_id": "bund-architecture-code",
+    "team_name": "三个臭皮匠",
+    "team_size": 2,
+    "unlocked_nodes": [
+      "bund-n1-road",
+      "bund-n2-church",
+      "bund-n3-vertical",
+      "bund-n4-green",
+      "bund-n5-clock",
+      "bund-n6-dome",
+      "bund-n7-minute",
+      "bund-n8-bridge",
+      "bund-n9-post"
+    ],
+    "solved_nodes": [
+      "bund-n1-road",
+      "bund-n2-church",
+      "bund-n3-vertical",
+      "bund-n4-green",
+      "bund-n5-clock",
+      "bund-n6-dome",
+      "bund-n7-minute",
+      "bund-n8-bridge",
+      "bund-n9-post"
+    ],
+    "arrived_nodes": [
+      "bund-n1-road",
+      "bund-n2-church",
+      "bund-n3-vertical",
+      "bund-n6-dome",
+      "bund-n7-minute",
+      "bund-n8-bridge",
+      "bund-n9-post"
+    ],
+    "hints_used": {
+      "bund-n1-road": 4,
+      "bund-n2-church": 2,
+      "bund-n3-vertical": 2,
+      "bund-n6-dome": 1,
+      "bund-n7-minute": 2,
+      "bund-n8-bridge": 2
+    },
+    "attempts": {
+      "bund-n3-vertical": 1,
+      "bund-n4-green": 2,
+      "bund-n6-dome": 2,
+      "bund-n7-minute": 1,
+      "bund-n8-bridge": 2,
+      "bund-n9-post": 2
+    },
+    "score": 95,
+    "started_at": "2026-10-11T14:45:49+08:00",
+    "finished_at": "2026-10-11T17:40:18+08:00",
+    "elapsed_sec": 10469,
+    "photos": [
+      {
+        "node_id": "bund-n2-church",
+        "url": "seed://photos/bund-architecture-code-bund-n2-church.jpg",
+        "at": "2026-10-11T15:55:49+08:00"
+      },
+      {
+        "node_id": "bund-n6-dome",
+        "url": "seed://photos/bund-architecture-code-bund-n6-dome.jpg",
+        "at": "2026-10-11T17:05:49+08:00"
+      },
+      {
+        "node_id": "bund-n9-post",
+        "url": "seed://photos/bund-architecture-code-bund-n9-post.jpg",
+        "at": "2026-10-11T16:51:49+08:00"
+      }
+    ],
+    "rating": 3,
+    "finale_done": true
+  },
+  {
+    "id": "seed-bund-003",
+    "token": "seed-gstd39n6tnqr",
+    "adventure_id": "bund-architecture-code",
+    "team_name": "梧桐区迷路团",
+    "team_size": 4,
+    "unlocked_nodes": [
+      "bund-n1-road",
+      "bund-n2-church",
+      "bund-n3-vertical",
+      "bund-n4-green",
+      "bund-n5-clock",
+      "bund-n6-dome",
+      "bund-n7-minute",
+      "bund-n8-bridge",
+      "bund-n9-post"
+    ],
+    "solved_nodes": [
+      "bund-n1-road",
+      "bund-n2-church",
+      "bund-n3-vertical",
+      "bund-n4-green",
+      "bund-n5-clock",
+      "bund-n6-dome",
+      "bund-n7-minute",
+      "bund-n8-bridge",
+      "bund-n9-post"
+    ],
+    "arrived_nodes": [
+      "bund-n1-road",
+      "bund-n2-church",
+      "bund-n3-vertical",
+      "bund-n4-green",
+      "bund-n5-clock",
+      "bund-n6-dome",
+      "bund-n7-minute",
+      "bund-n8-bridge",
+      "bund-n9-post"
+    ],
+    "hints_used": {
+      "bund-n2-church": 2,
+      "bund-n4-green": 3,
+      "bund-n6-dome": 2,
+      "bund-n7-minute": 3,
+      "bund-n8-bridge": 4
+    },
+    "attempts": {
+      "bund-n1-road": 1,
+      "bund-n2-church": 2,
+      "bund-n5-clock": 2,
+      "bund-n6-dome": 2,
+      "bund-n7-minute": 1,
+      "bund-n8-bridge": 1,
+      "bund-n9-post": 1
+    },
+    "score": 93,
+    "started_at": "2026-09-24T17:40:26+08:00",
+    "finished_at": "2026-09-24T20:59:45+08:00",
+    "elapsed_sec": 11959,
+    "photos": [
+      {
+        "node_id": "bund-n2-church",
+        "url": "seed://photos/bund-architecture-code-bund-n2-church.jpg",
+        "at": "2026-09-24T20:06:26+08:00"
+      },
+      {
+        "node_id": "bund-n6-dome",
+        "url": "seed://photos/bund-architecture-code-bund-n6-dome.jpg",
+        "at": "2026-09-24T19:04:26+08:00"
+      },
+      {
+        "node_id": "bund-n9-post",
+        "url": "seed://photos/bund-architecture-code-bund-n9-post.jpg",
+        "at": "2026-09-24T20:32:26+08:00"
+      }
+    ],
+    "rating": 5,
+    "finale_done": true
+  },
+  {
+    "id": "seed-bund-004",
+    "token": "seed-sj57qfqhd6mh",
+    "adventure_id": "bund-architecture-code",
+    "team_name": "梧桐下的小分队",
+    "team_size": 4,
+    "unlocked_nodes": [
+      "bund-n1-road",
+      "bund-n2-church",
+      "bund-n3-vertical",
+      "bund-n4-green",
+      "bund-n5-clock",
+      "bund-n6-dome",
+      "bund-n7-minute",
+      "bund-n8-bridge",
+      "bund-n9-post"
+    ],
+    "solved_nodes": [
+      "bund-n1-road",
+      "bund-n2-church",
+      "bund-n3-vertical",
+      "bund-n4-green",
+      "bund-n5-clock",
+      "bund-n6-dome",
+      "bund-n7-minute",
+      "bund-n8-bridge",
+      "bund-n9-post"
+    ],
+    "arrived_nodes": [
+      "bund-n1-road",
+      "bund-n2-church",
+      "bund-n3-vertical",
+      "bund-n4-green",
+      "bund-n5-clock",
+      "bund-n6-dome",
+      "bund-n7-minute",
+      "bund-n8-bridge",
+      "bund-n9-post"
+    ],
+    "hints_used": {
+      "bund-n1-road": 2,
+      "bund-n4-green": 1,
+      "bund-n7-minute": 3,
+      "bund-n8-bridge": 3
+    },
+    "attempts": {
+      "bund-n1-road": 2,
+      "bund-n3-vertical": 2,
+      "bund-n4-green": 1,
+      "bund-n6-dome": 3
+    },
+    "score": 103,
+    "started_at": "2026-10-01T15:30:22+08:00",
+    "finished_at": "2026-10-01T18:29:13+08:00",
+    "elapsed_sec": 10731,
+    "photos": [
+      {
+        "node_id": "bund-n2-church",
+        "url": "seed://photos/bund-architecture-code-bund-n2-church.jpg",
+        "at": "2026-10-01T17:35:22+08:00"
+      },
+      {
+        "node_id": "bund-n6-dome",
+        "url": "seed://photos/bund-architecture-code-bund-n6-dome.jpg",
+        "at": "2026-10-01T17:37:22+08:00"
+      },
+      {
+        "node_id": "bund-n9-post",
+        "url": "seed://photos/bund-architecture-code-bund-n9-post.jpg",
+        "at": "2026-10-01T18:28:22+08:00"
+      }
+    ],
+    "rating": 4,
+    "finale_done": true
+  },
+  {
+    "id": "seed-bund-005",
+    "token": "seed-dqtdfh455qym",
+    "adventure_id": "bund-architecture-code",
+    "team_name": "石库门拆迁队",
+    "team_size": 3,
+    "unlocked_nodes": [
+      "bund-n1-road",
+      "bund-n2-church",
+      "bund-n3-vertical",
+      "bund-n4-green",
+      "bund-n5-clock",
+      "bund-n6-dome",
+      "bund-n7-minute",
+      "bund-n8-bridge",
+      "bund-n9-post"
+    ],
+    "solved_nodes": [
+      "bund-n1-road",
+      "bund-n2-church",
+      "bund-n3-vertical",
+      "bund-n4-green",
+      "bund-n5-clock",
+      "bund-n6-dome",
+      "bund-n7-minute",
+      "bund-n8-bridge",
+      "bund-n9-post"
+    ],
+    "arrived_nodes": [
+      "bund-n1-road",
+      "bund-n2-church",
+      "bund-n3-vertical",
+      "bund-n4-green",
+      "bund-n5-clock",
+      "bund-n6-dome",
+      "bund-n8-bridge",
+      "bund-n9-post"
+    ],
+    "hints_used": {
+      "bund-n1-road": 2,
+      "bund-n4-green": 3,
+      "bund-n5-clock": 2,
+      "bund-n6-dome": 2,
+      "bund-n8-bridge": 2
+    },
+    "attempts": {
+      "bund-n1-road": 1,
+      "bund-n2-church": 2,
+      "bund-n3-vertical": 1,
+      "bund-n4-green": 1,
+      "bund-n5-clock": 2,
+      "bund-n6-dome": 1,
+      "bund-n8-bridge": 3,
+      "bund-n9-post": 2
+    },
+    "score": 99,
+    "started_at": "2026-10-03T16:20:27+08:00",
+    "finished_at": "2026-10-03T18:50:01+08:00",
+    "elapsed_sec": 8974,
+    "photos": [
+      {
+        "node_id": "bund-n2-church",
+        "url": "seed://photos/bund-architecture-code-bund-n2-church.jpg",
+        "at": "2026-10-03T18:05:27+08:00"
+      },
+      {
+        "node_id": "bund-n6-dome",
+        "url": "seed://photos/bund-architecture-code-bund-n6-dome.jpg",
+        "at": "2026-10-03T18:38:27+08:00"
+      },
+      {
+        "node_id": "bund-n9-post",
+        "url": "seed://photos/bund-architecture-code-bund-n9-post.jpg",
+        "at": "2026-10-03T17:39:27+08:00"
+      }
+    ],
+    "rating": 3,
+    "finale_done": true
+  },
+  {
+    "id": "seed-bund-006",
+    "token": "seed-ggq5pqx7nuf8",
+    "adventure_id": "bund-architecture-code",
+    "team_name": "陆家嘴打工人",
+    "team_size": 5,
+    "unlocked_nodes": [
+      "bund-n1-road",
+      "bund-n2-church",
+      "bund-n3-vertical",
+      "bund-n4-green",
+      "bund-n5-clock",
+      "bund-n6-dome",
+      "bund-n7-minute",
+      "bund-n8-bridge",
+      "bund-n9-post"
+    ],
+    "solved_nodes": [
+      "bund-n1-road",
+      "bund-n2-church",
+      "bund-n3-vertical",
+      "bund-n4-green",
+      "bund-n5-clock",
+      "bund-n6-dome",
+      "bund-n7-minute",
+      "bund-n8-bridge",
+      "bund-n9-post"
+    ],
+    "arrived_nodes": [
+      "bund-n1-road",
+      "bund-n2-church",
+      "bund-n4-green",
+      "bund-n5-clock",
+      "bund-n6-dome",
+      "bund-n7-minute",
+      "bund-n8-bridge",
+      "bund-n9-post"
+    ],
+    "hints_used": {
+      "bund-n3-vertical": 4,
+      "bund-n4-green": 1,
+      "bund-n6-dome": 2,
+      "bund-n7-minute": 2
+    },
+    "attempts": {
+      "bund-n2-church": 1,
+      "bund-n5-clock": 1,
+      "bund-n7-minute": 2,
+      "bund-n8-bridge": 2
+    },
+    "score": 103,
+    "started_at": "2026-09-20T17:40:26+08:00",
+    "finished_at": "2026-09-20T19:57:00+08:00",
+    "elapsed_sec": 8194,
+    "photos": [
+      {
+        "node_id": "bund-n2-church",
+        "url": "seed://photos/bund-architecture-code-bund-n2-church.jpg",
+        "at": "2026-09-20T18:58:26+08:00"
+      },
+      {
+        "node_id": "bund-n6-dome",
+        "url": "seed://photos/bund-architecture-code-bund-n6-dome.jpg",
+        "at": "2026-09-20T18:16:26+08:00"
+      },
+      {
+        "node_id": "bund-n9-post",
+        "url": "seed://photos/bund-architecture-code-bund-n9-post.jpg",
+        "at": "2026-09-20T18:30:26+08:00"
+      }
+    ],
+    "rating": 5,
+    "finale_done": true
+  },
+  {
+    "id": "seed-bund-007",
+    "token": "seed-bsx7uk5wb3nn",
+    "adventure_id": "bund-architecture-code",
+    "team_name": "东方明珠小分队",
+    "team_size": 3,
+    "unlocked_nodes": [
+      "bund-n1-road",
+      "bund-n2-church",
+      "bund-n3-vertical",
+      "bund-n4-green",
+      "bund-n5-clock",
+      "bund-n6-dome",
+      "bund-n7-minute",
+      "bund-n8-bridge",
+      "bund-n9-post"
+    ],
+    "solved_nodes": [
+      "bund-n1-road",
+      "bund-n2-church",
+      "bund-n3-vertical",
+      "bund-n4-green",
+      "bund-n5-clock",
+      "bund-n6-dome",
+      "bund-n7-minute",
+      "bund-n8-bridge",
+      "bund-n9-post"
+    ],
+    "arrived_nodes": [
+      "bund-n1-road",
+      "bund-n2-church",
+      "bund-n3-vertical",
+      "bund-n4-green",
+      "bund-n5-clock",
+      "bund-n6-dome",
+      "bund-n7-minute",
+      "bund-n8-bridge",
+      "bund-n9-post"
+    ],
+    "hints_used": {
+      "bund-n1-road": 2,
+      "bund-n2-church": 2,
+      "bund-n3-vertical": 4,
+      "bund-n4-green": 3,
+      "bund-n5-clock": 1,
+      "bund-n7-minute": 2
+    },
+    "attempts": {
+      "bund-n1-road": 1,
+      "bund-n2-church": 3,
+      "bund-n3-vertical": 2,
+      "bund-n4-green": 2,
+      "bund-n5-clock": 2,
+      "bund-n6-dome": 3,
+      "bund-n7-minute": 1,
+      "bund-n9-post": 2
+    },
+    "score": 93,
+    "started_at": "2026-09-30T13:40:25+08:00",
+    "finished_at": "2026-09-30T16:42:43+08:00",
+    "elapsed_sec": 10938,
+    "photos": [
+      {
+        "node_id": "bund-n2-church",
+        "url": "seed://photos/bund-architecture-code-bund-n2-church.jpg",
+        "at": "2026-09-30T15:30:25+08:00"
+      },
+      {
+        "node_id": "bund-n6-dome",
+        "url": "seed://photos/bund-architecture-code-bund-n6-dome.jpg",
+        "at": "2026-09-30T14:26:25+08:00"
+      },
+      {
+        "node_id": "bund-n9-post",
+        "url": "seed://photos/bund-architecture-code-bund-n9-post.jpg",
+        "at": "2026-09-30T14:37:25+08:00"
+      }
+    ],
+    "rating": 4,
+    "finale_done": true
+  },
+  {
+    "id": "seed-bund-008",
+    "token": "seed-xrxrypr5papf",
+    "adventure_id": "bund-architecture-code",
+    "team_name": "两杯美式",
+    "team_size": 5,
+    "unlocked_nodes": [
+      "bund-n1-road",
+      "bund-n2-church",
+      "bund-n3-vertical",
+      "bund-n4-green",
+      "bund-n5-clock",
+      "bund-n6-dome",
+      "bund-n7-minute",
+      "bund-n8-bridge",
+      "bund-n9-post"
+    ],
+    "solved_nodes": [
+      "bund-n1-road",
+      "bund-n2-church",
+      "bund-n3-vertical",
+      "bund-n4-green",
+      "bund-n5-clock",
+      "bund-n6-dome",
+      "bund-n7-minute",
+      "bund-n8-bridge",
+      "bund-n9-post"
+    ],
+    "arrived_nodes": [
+      "bund-n1-road",
+      "bund-n2-church",
+      "bund-n3-vertical",
+      "bund-n4-green",
+      "bund-n5-clock",
+      "bund-n6-dome",
+      "bund-n7-minute",
+      "bund-n9-post"
+    ],
+    "hints_used": {
+      "bund-n1-road": 1,
+      "bund-n3-vertical": 1,
+      "bund-n8-bridge": 2
+    },
+    "attempts": {
+      "bund-n1-road": 1,
+      "bund-n4-green": 1,
+      "bund-n5-clock": 2,
+      "bund-n7-minute": 2,
+      "bund-n8-bridge": 1,
+      "bund-n9-post": 1
+    },
+    "score": 113,
+    "started_at": "2026-10-13T18:00:02+08:00",
+    "finished_at": "2026-10-13T20:10:15+08:00",
+    "elapsed_sec": 7813,
+    "photos": [
+      {
+        "node_id": "bund-n2-church",
+        "url": "seed://photos/bund-architecture-code-bund-n2-church.jpg",
+        "at": "2026-10-13T20:00:02+08:00"
+      },
+      {
+        "node_id": "bund-n6-dome",
+        "url": "seed://photos/bund-architecture-code-bund-n6-dome.jpg",
+        "at": "2026-10-13T19:38:02+08:00"
+      },
+      {
+        "node_id": "bund-n9-post",
+        "url": "seed://photos/bund-architecture-code-bund-n9-post.jpg",
+        "at": "2026-10-13T19:37:02+08:00"
+      }
+    ],
+    "rating": 4,
+    "finale_done": true
+  },
+  {
+    "id": "seed-bund-009",
+    "token": "seed-5fpuq42dws4r",
+    "adventure_id": "bund-architecture-code",
+    "team_name": "阿姨我不想努力了",
+    "team_size": 1,
+    "unlocked_nodes": [
+      "bund-n1-road",
+      "bund-n2-church",
+      "bund-n3-vertical",
+      "bund-n4-green",
+      "bund-n5-clock",
+      "bund-n6-dome",
+      "bund-n7-minute",
+      "bund-n8-bridge",
+      "bund-n9-post"
+    ],
+    "solved_nodes": [
+      "bund-n1-road",
+      "bund-n2-church",
+      "bund-n3-vertical",
+      "bund-n4-green",
+      "bund-n5-clock",
+      "bund-n6-dome",
+      "bund-n7-minute",
+      "bund-n8-bridge",
+      "bund-n9-post"
+    ],
+    "arrived_nodes": [
+      "bund-n1-road",
+      "bund-n2-church",
+      "bund-n3-vertical",
+      "bund-n4-green",
+      "bund-n5-clock",
+      "bund-n6-dome",
+      "bund-n7-minute",
+      "bund-n8-bridge",
+      "bund-n9-post"
+    ],
+    "hints_used": {
+      "bund-n4-green": 1,
+      "bund-n7-minute": 2,
+      "bund-n8-bridge": 1
+    },
+    "attempts": {
+      "bund-n1-road": 1,
+      "bund-n4-green": 3,
+      "bund-n5-clock": 2,
+      "bund-n6-dome": 1,
+      "bund-n7-minute": 1,
+      "bund-n8-bridge": 1,
+      "bund-n9-post": 2
+    },
+    "score": 113,
+    "started_at": "2026-10-09T21:20:18+08:00",
+    "finished_at": "2026-10-10T00:12:50+08:00",
+    "elapsed_sec": 10352,
+    "photos": [
+      {
+        "node_id": "bund-n2-church",
+        "url": "seed://photos/bund-architecture-code-bund-n2-church.jpg",
+        "at": "2026-10-09T22:28:18+08:00"
+      },
+      {
+        "node_id": "bund-n6-dome",
+        "url": "seed://photos/bund-architecture-code-bund-n6-dome.jpg",
+        "at": "2026-10-09T23:01:18+08:00"
+      },
+      {
+        "node_id": "bund-n9-post",
+        "url": "seed://photos/bund-architecture-code-bund-n9-post.jpg",
+        "at": "2026-10-09T21:55:18+08:00"
+      }
+    ],
+    "rating": 5,
+    "finale_done": true
+  },
+  {
+    "id": "seed-bund-010",
+    "token": "seed-5dm3smrcjj9q",
+    "adventure_id": "bund-architecture-code",
+    "team_name": "苏河湾散步组",
+    "team_size": 5,
+    "unlocked_nodes": [
+      "bund-n1-road",
+      "bund-n2-church",
+      "bund-n3-vertical",
+      "bund-n4-green",
+      "bund-n5-clock",
+      "bund-n6-dome",
+      "bund-n7-minute",
+      "bund-n8-bridge",
+      "bund-n9-post"
+    ],
+    "solved_nodes": [
+      "bund-n1-road",
+      "bund-n2-church",
+      "bund-n3-vertical",
+      "bund-n4-green",
+      "bund-n5-clock",
+      "bund-n6-dome",
+      "bund-n7-minute",
+      "bund-n8-bridge",
+      "bund-n9-post"
+    ],
+    "arrived_nodes": [
+      "bund-n2-church",
+      "bund-n4-green",
+      "bund-n5-clock",
+      "bund-n6-dome",
+      "bund-n8-bridge",
+      "bund-n9-post"
+    ],
+    "hints_used": {
+      "bund-n1-road": 2,
+      "bund-n5-clock": 1,
+      "bund-n8-bridge": 2
+    },
+    "attempts": {
+      "bund-n2-church": 2,
+      "bund-n3-vertical": 2,
+      "bund-n5-clock": 3,
+      "bund-n7-minute": 1,
+      "bund-n8-bridge": 1,
+      "bund-n9-post": 2
+    },
+    "score": 111,
+    "started_at": "2026-10-01T17:20:44+08:00",
+    "finished_at": "2026-10-01T20:03:42+08:00",
+    "elapsed_sec": 9778,
+    "photos": [
+      {
+        "node_id": "bund-n2-church",
+        "url": "seed://photos/bund-architecture-code-bund-n2-church.jpg",
+        "at": "2026-10-01T19:50:44+08:00"
+      },
+      {
+        "node_id": "bund-n6-dome",
+        "url": "seed://photos/bund-architecture-code-bund-n6-dome.jpg",
+        "at": "2026-10-01T17:48:44+08:00"
+      },
+      {
+        "node_id": "bund-n9-post",
+        "url": "seed://photos/bund-architecture-code-bund-n9-post.jpg",
+        "at": "2026-10-01T19:12:44+08:00"
+      }
+    ],
+    "rating": 5,
+    "finale_done": true
+  },
+  {
+    "id": "seed-bund-011",
+    "token": "seed-4dqacb3x4d9w",
+    "adventure_id": "bund-architecture-code",
+    "team_name": "南京西路走九遍",
+    "team_size": 1,
+    "unlocked_nodes": [
+      "bund-n1-road",
+      "bund-n2-church",
+      "bund-n3-vertical",
+      "bund-n4-green",
+      "bund-n5-clock",
+      "bund-n6-dome",
+      "bund-n7-minute",
+      "bund-n8-bridge",
+      "bund-n9-post"
+    ],
+    "solved_nodes": [
+      "bund-n1-road",
+      "bund-n2-church",
+      "bund-n3-vertical",
+      "bund-n4-green",
+      "bund-n5-clock",
+      "bund-n6-dome",
+      "bund-n7-minute",
+      "bund-n8-bridge",
+      "bund-n9-post"
+    ],
+    "arrived_nodes": [
+      "bund-n1-road",
+      "bund-n2-church",
+      "bund-n3-vertical",
+      "bund-n4-green",
+      "bund-n5-clock",
+      "bund-n6-dome",
+      "bund-n7-minute",
+      "bund-n8-bridge"
+    ],
+    "hints_used": {
+      "bund-n8-bridge": 2
+    },
+    "attempts": {
+      "bund-n1-road": 1,
+      "bund-n2-church": 3,
+      "bund-n3-vertical": 1,
+      "bund-n4-green": 1,
+      "bund-n5-clock": 1,
+      "bund-n6-dome": 2,
+      "bund-n7-minute": 2,
+      "bund-n9-post": 2
+    },
+    "score": 117,
+    "started_at": "2026-09-23T11:20:59+08:00",
+    "finished_at": "2026-09-23T13:50:00+08:00",
+    "elapsed_sec": 8941,
+    "photos": [
+      {
+        "node_id": "bund-n2-church",
+        "url": "seed://photos/bund-architecture-code-bund-n2-church.jpg",
+        "at": "2026-09-23T12:52:59+08:00"
+      },
+      {
+        "node_id": "bund-n6-dome",
+        "url": "seed://photos/bund-architecture-code-bund-n6-dome.jpg",
+        "at": "2026-09-23T12:54:59+08:00"
+      },
+      {
+        "node_id": "bund-n9-post",
+        "url": "seed://photos/bund-architecture-code-bund-n9-post.jpg",
+        "at": "2026-09-23T12:56:59+08:00"
+      }
+    ],
+    "rating": 5,
+    "finale_done": true
+  },
+  {
+    "id": "seed-bund-012",
+    "token": "seed-d7m37t6x4sw3",
+    "adventure_id": "bund-architecture-code",
+    "team_name": "月亮与六便士",
+    "team_size": 3,
+    "unlocked_nodes": [
+      "bund-n1-road",
+      "bund-n2-church",
+      "bund-n3-vertical",
+      "bund-n4-green",
+      "bund-n5-clock",
+      "bund-n6-dome",
+      "bund-n7-minute",
+      "bund-n8-bridge",
+      "bund-n9-post"
+    ],
+    "solved_nodes": [
+      "bund-n1-road",
+      "bund-n2-church",
+      "bund-n3-vertical",
+      "bund-n4-green",
+      "bund-n5-clock",
+      "bund-n6-dome",
+      "bund-n7-minute",
+      "bund-n8-bridge",
+      "bund-n9-post"
+    ],
+    "arrived_nodes": [
+      "bund-n1-road",
+      "bund-n2-church",
+      "bund-n3-vertical",
+      "bund-n4-green",
+      "bund-n5-clock",
+      "bund-n6-dome",
+      "bund-n7-minute",
+      "bund-n8-bridge",
+      "bund-n9-post"
+    ],
+    "hints_used": {
+      "bund-n1-road": 2,
+      "bund-n2-church": 4,
+      "bund-n4-green": 3,
+      "bund-n5-clock": 1,
+      "bund-n7-minute": 1,
+      "bund-n8-bridge": 3
+    },
+    "attempts": {
+      "bund-n3-vertical": 2,
+      "bund-n4-green": 1,
+      "bund-n5-clock": 1,
+      "bund-n6-dome": 1,
+      "bund-n9-post": 1
+    },
+    "score": 93,
+    "started_at": "2026-10-08T18:40:09+08:00",
+    "finished_at": "2026-10-08T21:32:19+08:00",
+    "elapsed_sec": 10330,
+    "photos": [
+      {
+        "node_id": "bund-n2-church",
+        "url": "seed://photos/bund-architecture-code-bund-n2-church.jpg",
+        "at": "2026-10-08T20:11:09+08:00"
+      },
+      {
+        "node_id": "bund-n6-dome",
+        "url": "seed://photos/bund-architecture-code-bund-n6-dome.jpg",
+        "at": "2026-10-08T20:22:09+08:00"
+      },
+      {
+        "node_id": "bund-n9-post",
+        "url": "seed://photos/bund-architecture-code-bund-n9-post.jpg",
+        "at": "2026-10-08T19:08:09+08:00"
+      }
+    ],
+    "rating": 5,
+    "finale_done": true
+  },
+  {
+    "id": "seed-ljz-001",
+    "token": "seed-tva64csha6du",
+    "adventure_id": "lujiazui-finance",
+    "team_name": "不会看地图的人",
+    "team_size": 4,
+    "unlocked_nodes": [
+      "ljz-n1-bridge",
+      "ljz-n2-pearl",
+      "ljz-n3-jinmao",
+      "ljz-n4-swfc",
+      "ljz-n5-shanghai-tower",
+      "ljz-n6-green",
+      "ljz-n7-binjiang",
+      "ljz-n8-final"
+    ],
+    "solved_nodes": [
+      "ljz-n1-bridge",
+      "ljz-n2-pearl",
+      "ljz-n3-jinmao",
+      "ljz-n4-swfc",
+      "ljz-n5-shanghai-tower",
+      "ljz-n6-green",
+      "ljz-n7-binjiang",
+      "ljz-n8-final"
+    ],
+    "arrived_nodes": [
+      "ljz-n1-bridge",
+      "ljz-n2-pearl",
+      "ljz-n3-jinmao",
+      "ljz-n4-swfc",
+      "ljz-n5-shanghai-tower",
+      "ljz-n6-green",
+      "ljz-n7-binjiang",
+      "ljz-n8-final"
+    ],
+    "hints_used": {
+      "ljz-n1-bridge": 3
+    },
+    "attempts": {
+      "ljz-n2-pearl": 1,
+      "ljz-n4-swfc": 1,
+      "ljz-n5-shanghai-tower": 3
+    },
+    "score": 102,
+    "started_at": "2026-10-03T09:05:38+08:00",
+    "finished_at": "2026-10-03T10:48:53+08:00",
+    "elapsed_sec": 6195,
+    "photos": [
+      {
+        "node_id": "ljz-n7-binjiang",
+        "url": "seed://photos/lujiazui-finance-ljz-n7-binjiang.jpg",
+        "at": "2026-10-03T10:30:38+08:00"
+      }
+    ],
+    "rating": 3,
+    "finale_done": true
+  },
+  {
+    "id": "seed-ljz-002",
+    "token": "seed-e3e7xybbv6uv",
+    "adventure_id": "lujiazui-finance",
+    "team_name": "上海阿姨夜巡队",
+    "team_size": 2,
+    "unlocked_nodes": [
+      "ljz-n1-bridge",
+      "ljz-n2-pearl",
+      "ljz-n3-jinmao",
+      "ljz-n4-swfc",
+      "ljz-n5-shanghai-tower",
+      "ljz-n6-green",
+      "ljz-n7-binjiang",
+      "ljz-n8-final"
+    ],
+    "solved_nodes": [
+      "ljz-n1-bridge",
+      "ljz-n2-pearl",
+      "ljz-n3-jinmao",
+      "ljz-n4-swfc",
+      "ljz-n5-shanghai-tower",
+      "ljz-n6-green",
+      "ljz-n7-binjiang",
+      "ljz-n8-final"
+    ],
+    "arrived_nodes": [
+      "ljz-n1-bridge",
+      "ljz-n2-pearl",
+      "ljz-n3-jinmao",
+      "ljz-n4-swfc",
+      "ljz-n5-shanghai-tower",
+      "ljz-n6-green",
+      "ljz-n7-binjiang",
+      "ljz-n8-final"
+    ],
+    "hints_used": {
+      "ljz-n5-shanghai-tower": 2,
+      "ljz-n6-green": 1
+    },
+    "attempts": {
+      "ljz-n1-bridge": 2,
+      "ljz-n4-swfc": 3,
+      "ljz-n5-shanghai-tower": 1,
+      "ljz-n6-green": 1
+    },
+    "score": 102,
+    "started_at": "2026-10-04T18:30:02+08:00",
+    "finished_at": "2026-10-04T20:38:48+08:00",
+    "elapsed_sec": 7726,
+    "photos": [
+      {
+        "node_id": "ljz-n7-binjiang",
+        "url": "seed://photos/lujiazui-finance-ljz-n7-binjiang.jpg",
+        "at": "2026-10-04T19:25:02+08:00"
+      }
+    ],
+    "rating": 5,
+    "finale_done": true
+  },
+  {
+    "id": "seed-ljz-003",
+    "token": "seed-7k47xqqzwtuu",
+    "adventure_id": "lujiazui-finance",
+    "team_name": "苏州河畔路人甲",
+    "team_size": 2,
+    "unlocked_nodes": [
+      "ljz-n1-bridge",
+      "ljz-n2-pearl",
+      "ljz-n3-jinmao",
+      "ljz-n4-swfc",
+      "ljz-n5-shanghai-tower",
+      "ljz-n6-green",
+      "ljz-n7-binjiang",
+      "ljz-n8-final"
+    ],
+    "solved_nodes": [
+      "ljz-n1-bridge",
+      "ljz-n2-pearl",
+      "ljz-n3-jinmao",
+      "ljz-n4-swfc",
+      "ljz-n5-shanghai-tower",
+      "ljz-n6-green",
+      "ljz-n7-binjiang",
+      "ljz-n8-final"
+    ],
+    "arrived_nodes": [
+      "ljz-n1-bridge",
+      "ljz-n2-pearl",
+      "ljz-n3-jinmao",
+      "ljz-n4-swfc",
+      "ljz-n5-shanghai-tower",
+      "ljz-n6-green",
+      "ljz-n8-final"
+    ],
+    "hints_used": {
+      "ljz-n1-bridge": 3,
+      "ljz-n6-green": 1
+    },
+    "attempts": {
+      "ljz-n2-pearl": 3,
+      "ljz-n4-swfc": 1,
+      "ljz-n5-shanghai-tower": 1,
+      "ljz-n7-binjiang": 1,
+      "ljz-n8-final": 1
+    },
+    "score": 100,
+    "started_at": "2026-09-23T13:20:46+08:00",
+    "finished_at": "2026-09-23T15:13:26+08:00",
+    "elapsed_sec": 6760,
+    "photos": [
+      {
+        "node_id": "ljz-n7-binjiang",
+        "url": "seed://photos/lujiazui-finance-ljz-n7-binjiang.jpg",
+        "at": "2026-09-23T13:52:46+08:00"
+      }
+    ],
+    "rating": 5,
+    "finale_done": true
+  },
+  {
+    "id": "seed-ljz-004",
+    "token": "seed-vykw3xekn8wb",
+    "adventure_id": "lujiazui-finance",
+    "team_name": "带娃出征",
+    "team_size": 4,
+    "unlocked_nodes": [
+      "ljz-n1-bridge",
+      "ljz-n2-pearl",
+      "ljz-n3-jinmao",
+      "ljz-n4-swfc",
+      "ljz-n5-shanghai-tower",
+      "ljz-n6-green",
+      "ljz-n7-binjiang",
+      "ljz-n8-final"
+    ],
+    "solved_nodes": [
+      "ljz-n1-bridge",
+      "ljz-n2-pearl",
+      "ljz-n3-jinmao",
+      "ljz-n4-swfc",
+      "ljz-n5-shanghai-tower",
+      "ljz-n6-green",
+      "ljz-n7-binjiang",
+      "ljz-n8-final"
+    ],
+    "arrived_nodes": [
+      "ljz-n1-bridge",
+      "ljz-n2-pearl",
+      "ljz-n3-jinmao",
+      "ljz-n4-swfc",
+      "ljz-n5-shanghai-tower",
+      "ljz-n6-green",
+      "ljz-n7-binjiang",
+      "ljz-n8-final"
+    ],
+    "hints_used": {
+      "ljz-n1-bridge": 3,
+      "ljz-n2-pearl": 1,
+      "ljz-n4-swfc": 2,
+      "ljz-n5-shanghai-tower": 2,
+      "ljz-n6-green": 2
+    },
+    "attempts": {
+      "ljz-n2-pearl": 1,
+      "ljz-n3-jinmao": 2,
+      "ljz-n4-swfc": 1,
+      "ljz-n6-green": 2,
+      "ljz-n7-binjiang": 1,
+      "ljz-n8-final": 1
+    },
+    "score": 88,
+    "started_at": "2026-10-05T10:50:56+08:00",
+    "finished_at": "2026-10-05T13:13:05+08:00",
+    "elapsed_sec": 8529,
+    "photos": [
+      {
+        "node_id": "ljz-n7-binjiang",
+        "url": "seed://photos/lujiazui-finance-ljz-n7-binjiang.jpg",
+        "at": "2026-10-05T12:33:56+08:00"
+      }
+    ],
+    "rating": 5,
+    "finale_done": true
+  },
+  {
+    "id": "seed-ljz-005",
+    "token": "seed-5v8tw4uczmvc",
+    "adventure_id": "lujiazui-finance",
+    "team_name": "周五下班不回家",
+    "team_size": 4,
+    "unlocked_nodes": [
+      "ljz-n1-bridge",
+      "ljz-n2-pearl",
+      "ljz-n3-jinmao",
+      "ljz-n4-swfc",
+      "ljz-n5-shanghai-tower",
+      "ljz-n6-green",
+      "ljz-n7-binjiang",
+      "ljz-n8-final"
+    ],
+    "solved_nodes": [
+      "ljz-n1-bridge",
+      "ljz-n2-pearl",
+      "ljz-n3-jinmao",
+      "ljz-n4-swfc",
+      "ljz-n5-shanghai-tower",
+      "ljz-n6-green",
+      "ljz-n7-binjiang",
+      "ljz-n8-final"
+    ],
+    "arrived_nodes": [
+      "ljz-n1-bridge",
+      "ljz-n2-pearl",
+      "ljz-n3-jinmao",
+      "ljz-n4-swfc",
+      "ljz-n5-shanghai-tower",
+      "ljz-n6-green",
+      "ljz-n7-binjiang",
+      "ljz-n8-final"
+    ],
+    "hints_used": {
+      "ljz-n1-bridge": 4,
+      "ljz-n2-pearl": 4,
+      "ljz-n4-swfc": 2,
+      "ljz-n5-shanghai-tower": 4
+    },
+    "attempts": {
+      "ljz-n2-pearl": 2,
+      "ljz-n3-jinmao": 2,
+      "ljz-n4-swfc": 2,
+      "ljz-n5-shanghai-tower": 1,
+      "ljz-n6-green": 1,
+      "ljz-n7-binjiang": 1,
+      "ljz-n8-final": 2
+    },
+    "score": 80,
+    "started_at": "2026-10-06T15:00:42+08:00",
+    "finished_at": "2026-10-06T17:13:42+08:00",
+    "elapsed_sec": 7980,
+    "photos": [
+      {
+        "node_id": "ljz-n7-binjiang",
+        "url": "seed://photos/lujiazui-finance-ljz-n7-binjiang.jpg",
+        "at": "2026-10-06T15:47:42+08:00"
+      }
+    ],
+    "rating": 5,
+    "finale_done": true
+  },
+  {
+    "id": "seed-ljz-006",
+    "token": "seed-bcam5rzb6hhr",
+    "adventure_id": "lujiazui-finance",
+    "team_name": "梧桐落叶观察组",
+    "team_size": 4,
+    "unlocked_nodes": [
+      "ljz-n1-bridge",
+      "ljz-n2-pearl",
+      "ljz-n3-jinmao",
+      "ljz-n4-swfc",
+      "ljz-n5-shanghai-tower",
+      "ljz-n6-green",
+      "ljz-n7-binjiang",
+      "ljz-n8-final"
+    ],
+    "solved_nodes": [
+      "ljz-n1-bridge",
+      "ljz-n2-pearl",
+      "ljz-n3-jinmao",
+      "ljz-n4-swfc",
+      "ljz-n5-shanghai-tower",
+      "ljz-n6-green",
+      "ljz-n7-binjiang",
+      "ljz-n8-final"
+    ],
+    "arrived_nodes": [
+      "ljz-n2-pearl",
+      "ljz-n3-jinmao",
+      "ljz-n5-shanghai-tower",
+      "ljz-n6-green",
+      "ljz-n8-final"
+    ],
+    "hints_used": {
+      "ljz-n5-shanghai-tower": 2,
+      "ljz-n7-binjiang": 2
+    },
+    "attempts": {
+      "ljz-n2-pearl": 1,
+      "ljz-n3-jinmao": 3,
+      "ljz-n5-shanghai-tower": 1,
+      "ljz-n7-binjiang": 2
+    },
+    "score": 100,
+    "started_at": "2026-10-01T21:05:21+08:00",
+    "finished_at": "2026-10-01T23:19:15+08:00",
+    "elapsed_sec": 8034,
+    "photos": [
+      {
+        "node_id": "ljz-n7-binjiang",
+        "url": "seed://photos/lujiazui-finance-ljz-n7-binjiang.jpg",
+        "at": "2026-10-01T21:46:21+08:00"
+      }
+    ],
+    "rating": 5,
+    "finale_done": true
+  },
+  {
+    "id": "seed-ljz-007",
+    "token": "seed-3whjhd8ag443",
+    "adventure_id": "lujiazui-finance",
+    "team_name": "今晚谁付钱",
+    "team_size": 4,
+    "unlocked_nodes": [
+      "ljz-n1-bridge",
+      "ljz-n2-pearl",
+      "ljz-n3-jinmao",
+      "ljz-n4-swfc",
+      "ljz-n5-shanghai-tower",
+      "ljz-n6-green",
+      "ljz-n7-binjiang",
+      "ljz-n8-final"
+    ],
+    "solved_nodes": [
+      "ljz-n1-bridge",
+      "ljz-n2-pearl",
+      "ljz-n3-jinmao",
+      "ljz-n4-swfc",
+      "ljz-n5-shanghai-tower",
+      "ljz-n6-green",
+      "ljz-n7-binjiang",
+      "ljz-n8-final"
+    ],
+    "arrived_nodes": [
+      "ljz-n1-bridge",
+      "ljz-n2-pearl",
+      "ljz-n3-jinmao",
+      "ljz-n4-swfc",
+      "ljz-n5-shanghai-tower",
+      "ljz-n6-green",
+      "ljz-n7-binjiang",
+      "ljz-n8-final"
+    ],
+    "hints_used": {
+      "ljz-n2-pearl": 2,
+      "ljz-n5-shanghai-tower": 3
+    },
+    "attempts": {
+      "ljz-n1-bridge": 2,
+      "ljz-n3-jinmao": 3,
+      "ljz-n5-shanghai-tower": 2,
+      "ljz-n7-binjiang": 3,
+      "ljz-n8-final": 1
+    },
+    "score": 98,
+    "started_at": "2026-09-28T11:30:41+08:00",
+    "finished_at": "2026-09-28T13:12:14+08:00",
+    "elapsed_sec": 6093,
+    "photos": [
+      {
+        "node_id": "ljz-n7-binjiang",
+        "url": "seed://photos/lujiazui-finance-ljz-n7-binjiang.jpg",
+        "at": "2026-09-28T12:31:41+08:00"
+      }
+    ],
+    "rating": 5,
+    "finale_done": true
+  },
+  {
+    "id": "seed-ljz-008",
+    "token": "seed-5kngrgq9t9e5",
+    "adventure_id": "lujiazui-finance",
+    "team_name": "老城厢吃货团",
+    "team_size": 2,
+    "unlocked_nodes": [
+      "ljz-n1-bridge",
+      "ljz-n2-pearl",
+      "ljz-n3-jinmao",
+      "ljz-n4-swfc",
+      "ljz-n5-shanghai-tower",
+      "ljz-n6-green",
+      "ljz-n7-binjiang",
+      "ljz-n8-final"
+    ],
+    "solved_nodes": [
+      "ljz-n1-bridge",
+      "ljz-n2-pearl",
+      "ljz-n3-jinmao",
+      "ljz-n4-swfc",
+      "ljz-n5-shanghai-tower",
+      "ljz-n6-green",
+      "ljz-n7-binjiang",
+      "ljz-n8-final"
+    ],
+    "arrived_nodes": [
+      "ljz-n1-bridge",
+      "ljz-n2-pearl",
+      "ljz-n3-jinmao",
+      "ljz-n4-swfc",
+      "ljz-n5-shanghai-tower",
+      "ljz-n7-binjiang",
+      "ljz-n8-final"
+    ],
+    "hints_used": {
+      "ljz-n1-bridge": 3,
+      "ljz-n2-pearl": 4,
+      "ljz-n6-green": 2,
+      "ljz-n7-binjiang": 1
+    },
+    "attempts": {
+      "ljz-n1-bridge": 1,
+      "ljz-n3-jinmao": 1,
+      "ljz-n4-swfc": 1,
+      "ljz-n5-shanghai-tower": 2,
+      "ljz-n6-green": 1,
+      "ljz-n7-binjiang": 2,
+      "ljz-n8-final": 1
+    },
+    "score": 88,
+    "started_at": "2026-10-10T19:10:39+08:00",
+    "finished_at": "2026-10-10T21:05:41+08:00",
+    "elapsed_sec": 6902,
+    "photos": [
+      {
+        "node_id": "ljz-n7-binjiang",
+        "url": "seed://photos/lujiazui-finance-ljz-n7-binjiang.jpg",
+        "at": "2026-10-10T20:21:39+08:00"
+      }
+    ],
+    "rating": 5,
+    "finale_done": true
+  },
+  {
+    "id": "seed-ljz-009",
+    "token": "seed-2jxcy4gcw2at",
+    "adventure_id": "lujiazui-finance",
+    "team_name": "两个律师一个会计",
+    "team_size": 1,
+    "unlocked_nodes": [
+      "ljz-n1-bridge",
+      "ljz-n2-pearl",
+      "ljz-n3-jinmao",
+      "ljz-n4-swfc",
+      "ljz-n5-shanghai-tower",
+      "ljz-n6-green",
+      "ljz-n7-binjiang",
+      "ljz-n8-final"
+    ],
+    "solved_nodes": [
+      "ljz-n1-bridge",
+      "ljz-n2-pearl",
+      "ljz-n3-jinmao",
+      "ljz-n4-swfc",
+      "ljz-n5-shanghai-tower",
+      "ljz-n6-green",
+      "ljz-n7-binjiang",
+      "ljz-n8-final"
+    ],
+    "arrived_nodes": [
+      "ljz-n1-bridge",
+      "ljz-n2-pearl",
+      "ljz-n3-jinmao",
+      "ljz-n4-swfc",
+      "ljz-n6-green",
+      "ljz-n7-binjiang",
+      "ljz-n8-final"
+    ],
+    "hints_used": {},
+    "attempts": {
+      "ljz-n2-pearl": 2,
+      "ljz-n5-shanghai-tower": 1,
+      "ljz-n6-green": 1,
+      "ljz-n7-binjiang": 1,
+      "ljz-n8-final": 1
+    },
+    "score": 108,
+    "started_at": "2026-09-25T15:50:06+08:00",
+    "finished_at": "2026-09-25T17:45:16+08:00",
+    "elapsed_sec": 6910,
+    "photos": [
+      {
+        "node_id": "ljz-n7-binjiang",
+        "url": "seed://photos/lujiazui-finance-ljz-n7-binjiang.jpg",
+        "at": "2026-09-25T17:03:06+08:00"
+      }
+    ],
+    "rating": 5,
+    "finale_done": true
+  },
+  {
+    "id": "seed-ljz-010",
+    "token": "seed-cdhypf5wtmge",
+    "adventure_id": "lujiazui-finance",
+    "team_name": "黄浦江的风",
+    "team_size": 4,
+    "unlocked_nodes": [
+      "ljz-n1-bridge",
+      "ljz-n2-pearl",
+      "ljz-n3-jinmao",
+      "ljz-n4-swfc",
+      "ljz-n5-shanghai-tower",
+      "ljz-n6-green",
+      "ljz-n7-binjiang",
+      "ljz-n8-final"
+    ],
+    "solved_nodes": [
+      "ljz-n1-bridge",
+      "ljz-n2-pearl",
+      "ljz-n3-jinmao",
+      "ljz-n4-swfc",
+      "ljz-n5-shanghai-tower",
+      "ljz-n6-green",
+      "ljz-n7-binjiang",
+      "ljz-n8-final"
+    ],
+    "arrived_nodes": [
+      "ljz-n1-bridge",
+      "ljz-n2-pearl",
+      "ljz-n3-jinmao",
+      "ljz-n4-swfc",
+      "ljz-n6-green",
+      "ljz-n7-binjiang",
+      "ljz-n8-final"
+    ],
+    "hints_used": {
+      "ljz-n2-pearl": 3,
+      "ljz-n3-jinmao": 4,
+      "ljz-n4-swfc": 3,
+      "ljz-n5-shanghai-tower": 2,
+      "ljz-n6-green": 2
+    },
+    "attempts": {
+      "ljz-n1-bridge": 3,
+      "ljz-n2-pearl": 2,
+      "ljz-n3-jinmao": 1,
+      "ljz-n5-shanghai-tower": 1,
+      "ljz-n8-final": 2
+    },
+    "score": 80,
+    "started_at": "2026-09-24T14:45:10+08:00",
+    "finished_at": "2026-09-24T16:44:18+08:00",
+    "elapsed_sec": 7148,
+    "photos": [
+      {
+        "node_id": "ljz-n7-binjiang",
+        "url": "seed://photos/lujiazui-finance-ljz-n7-binjiang.jpg",
+        "at": "2026-09-24T15:48:10+08:00"
+      }
+    ],
+    "rating": 5,
+    "finale_done": true
+  },
+  {
+    "id": "seed-ljz-011",
+    "token": "seed-ywu4j6jeug6g",
+    "adventure_id": "lujiazui-finance",
+    "team_name": "地铁十号线迷航",
+    "team_size": 1,
+    "unlocked_nodes": [
+      "ljz-n1-bridge",
+      "ljz-n2-pearl",
+      "ljz-n3-jinmao",
+      "ljz-n4-swfc",
+      "ljz-n5-shanghai-tower",
+      "ljz-n6-green",
+      "ljz-n7-binjiang",
+      "ljz-n8-final"
+    ],
+    "solved_nodes": [
+      "ljz-n1-bridge",
+      "ljz-n2-pearl",
+      "ljz-n3-jinmao",
+      "ljz-n4-swfc",
+      "ljz-n5-shanghai-tower",
+      "ljz-n6-green",
+      "ljz-n7-binjiang",
+      "ljz-n8-final"
+    ],
+    "arrived_nodes": [
+      "ljz-n1-bridge",
+      "ljz-n3-jinmao",
+      "ljz-n5-shanghai-tower",
+      "ljz-n6-green",
+      "ljz-n7-binjiang",
+      "ljz-n8-final"
+    ],
+    "hints_used": {
+      "ljz-n1-bridge": 1,
+      "ljz-n3-jinmao": 2,
+      "ljz-n4-swfc": 1
+    },
+    "attempts": {
+      "ljz-n1-bridge": 2,
+      "ljz-n5-shanghai-tower": 1,
+      "ljz-n6-green": 2,
+      "ljz-n7-binjiang": 1,
+      "ljz-n8-final": 1
+    },
+    "score": 100,
+    "started_at": "2026-10-05T16:45:34+08:00",
+    "finished_at": "2026-10-05T18:55:00+08:00",
+    "elapsed_sec": 7766,
+    "photos": [
+      {
+        "node_id": "ljz-n7-binjiang",
+        "url": "seed://photos/lujiazui-finance-ljz-n7-binjiang.jpg",
+        "at": "2026-10-05T18:03:34+08:00"
+      }
+    ],
+    "rating": 4,
+    "finale_done": true
+  },
+  {
+    "id": "seed-ljz-012",
+    "token": "seed-5tf56fj93fh5",
+    "adventure_id": "lujiazui-finance",
+    "team_name": "会迷路的建筑系",
+    "team_size": 1,
+    "unlocked_nodes": [
+      "ljz-n1-bridge",
+      "ljz-n2-pearl",
+      "ljz-n3-jinmao",
+      "ljz-n4-swfc",
+      "ljz-n5-shanghai-tower",
+      "ljz-n6-green",
+      "ljz-n7-binjiang",
+      "ljz-n8-final"
+    ],
+    "solved_nodes": [
+      "ljz-n1-bridge",
+      "ljz-n2-pearl",
+      "ljz-n3-jinmao",
+      "ljz-n4-swfc",
+      "ljz-n5-shanghai-tower",
+      "ljz-n6-green",
+      "ljz-n7-binjiang",
+      "ljz-n8-final"
+    ],
+    "arrived_nodes": [
+      "ljz-n1-bridge",
+      "ljz-n2-pearl",
+      "ljz-n3-jinmao",
+      "ljz-n4-swfc",
+      "ljz-n5-shanghai-tower",
+      "ljz-n6-green",
+      "ljz-n7-binjiang",
+      "ljz-n8-final"
+    ],
+    "hints_used": {
+      "ljz-n2-pearl": 2,
+      "ljz-n4-swfc": 1,
+      "ljz-n6-green": 4,
+      "ljz-n7-binjiang": 2
+    },
+    "attempts": {
+      "ljz-n1-bridge": 1,
+      "ljz-n2-pearl": 2,
+      "ljz-n4-swfc": 2,
+      "ljz-n5-shanghai-tower": 1,
+      "ljz-n6-green": 2,
+      "ljz-n7-binjiang": 1,
+      "ljz-n8-final": 2
+    },
+    "score": 90,
+    "started_at": "2026-10-05T20:40:04+08:00",
+    "finished_at": "2026-10-05T22:29:36+08:00",
+    "elapsed_sec": 6572,
+    "photos": [
+      {
+        "node_id": "ljz-n7-binjiang",
+        "url": "seed://photos/lujiazui-finance-ljz-n7-binjiang.jpg",
+        "at": "2026-10-05T21:28:04+08:00"
+      }
+    ],
+    "rating": 5,
+    "finale_done": true
+  },
+  {
+    "id": "seed-ljz-013",
+    "token": "seed-5wk38fd7basx",
+    "adventure_id": "lujiazui-finance",
+    "team_name": "带狗出征",
+    "team_size": 2,
+    "unlocked_nodes": [
+      "ljz-n1-bridge",
+      "ljz-n2-pearl",
+      "ljz-n3-jinmao",
+      "ljz-n4-swfc",
+      "ljz-n5-shanghai-tower",
+      "ljz-n6-green",
+      "ljz-n7-binjiang",
+      "ljz-n8-final"
+    ],
+    "solved_nodes": [
+      "ljz-n1-bridge",
+      "ljz-n2-pearl",
+      "ljz-n3-jinmao",
+      "ljz-n4-swfc",
+      "ljz-n5-shanghai-tower",
+      "ljz-n6-green",
+      "ljz-n7-binjiang",
+      "ljz-n8-final"
+    ],
+    "arrived_nodes": [
+      "ljz-n1-bridge",
+      "ljz-n2-pearl",
+      "ljz-n3-jinmao",
+      "ljz-n4-swfc",
+      "ljz-n5-shanghai-tower",
+      "ljz-n6-green",
+      "ljz-n7-binjiang",
+      "ljz-n8-final"
+    ],
+    "hints_used": {
+      "ljz-n1-bridge": 1,
+      "ljz-n2-pearl": 4,
+      "ljz-n3-jinmao": 3,
+      "ljz-n4-swfc": 1,
+      "ljz-n5-shanghai-tower": 1,
+      "ljz-n6-green": 1,
+      "ljz-n7-binjiang": 2
+    },
+    "attempts": {
+      "ljz-n1-bridge": 2,
+      "ljz-n3-jinmao": 1,
+      "ljz-n4-swfc": 1,
+      "ljz-n5-shanghai-tower": 1,
+      "ljz-n6-green": 3,
+      "ljz-n7-binjiang": 1
+    },
+    "score": 82,
+    "started_at": "2026-10-02T18:40:22+08:00",
+    "finished_at": "2026-10-02T20:50:28+08:00",
+    "elapsed_sec": 7806,
+    "photos": [
+      {
+        "node_id": "ljz-n7-binjiang",
+        "url": "seed://photos/lujiazui-finance-ljz-n7-binjiang.jpg",
+        "at": "2026-10-02T19:18:22+08:00"
+      }
+    ],
+    "rating": 5,
+    "finale_done": true
+  },
+  {
+    "id": "seed-ljz-014",
+    "token": "seed-xj379cj2mfca",
+    "adventure_id": "lujiazui-finance",
+    "team_name": "小笼包突击队",
+    "team_size": 2,
+    "unlocked_nodes": [
+      "ljz-n1-bridge",
+      "ljz-n2-pearl",
+      "ljz-n3-jinmao",
+      "ljz-n4-swfc",
+      "ljz-n5-shanghai-tower",
+      "ljz-n6-green",
+      "ljz-n7-binjiang",
+      "ljz-n8-final"
+    ],
+    "solved_nodes": [
+      "ljz-n1-bridge",
+      "ljz-n2-pearl",
+      "ljz-n3-jinmao",
+      "ljz-n4-swfc",
+      "ljz-n5-shanghai-tower",
+      "ljz-n6-green",
+      "ljz-n7-binjiang",
+      "ljz-n8-final"
+    ],
+    "arrived_nodes": [
+      "ljz-n2-pearl",
+      "ljz-n3-jinmao",
+      "ljz-n4-swfc",
+      "ljz-n5-shanghai-tower",
+      "ljz-n6-green",
+      "ljz-n8-final"
+    ],
+    "hints_used": {
+      "ljz-n1-bridge": 4,
+      "ljz-n2-pearl": 2,
+      "ljz-n3-jinmao": 3,
+      "ljz-n5-shanghai-tower": 2,
+      "ljz-n7-binjiang": 2
+    },
+    "attempts": {
+      "ljz-n1-bridge": 1,
+      "ljz-n2-pearl": 1,
+      "ljz-n3-jinmao": 3,
+      "ljz-n5-shanghai-tower": 2,
+      "ljz-n6-green": 3,
+      "ljz-n7-binjiang": 2,
+      "ljz-n8-final": 2
+    },
+    "score": 82,
+    "started_at": "2026-09-26T20:20:42+08:00",
+    "finished_at": "2026-09-26T22:46:27+08:00",
+    "elapsed_sec": 8745,
+    "photos": [
+      {
+        "node_id": "ljz-n7-binjiang",
+        "url": "seed://photos/lujiazui-finance-ljz-n7-binjiang.jpg",
+        "at": "2026-09-26T21:04:42+08:00"
+      }
+    ],
+    "rating": 5,
+    "finale_done": true
+  },
+  {
+    "id": "seed-ljz-015",
+    "token": "seed-7xp754jj7rg9",
+    "adventure_id": "lujiazui-finance",
+    "team_name": "陆家嘴三缺一",
+    "team_size": 4,
+    "unlocked_nodes": [
+      "ljz-n1-bridge",
+      "ljz-n2-pearl",
+      "ljz-n3-jinmao",
+      "ljz-n4-swfc",
+      "ljz-n5-shanghai-tower",
+      "ljz-n6-green",
+      "ljz-n7-binjiang",
+      "ljz-n8-final"
+    ],
+    "solved_nodes": [
+      "ljz-n1-bridge",
+      "ljz-n2-pearl",
+      "ljz-n3-jinmao",
+      "ljz-n4-swfc",
+      "ljz-n5-shanghai-tower",
+      "ljz-n6-green",
+      "ljz-n7-binjiang",
+      "ljz-n8-final"
+    ],
+    "arrived_nodes": [
+      "ljz-n2-pearl",
+      "ljz-n3-jinmao",
+      "ljz-n4-swfc",
+      "ljz-n5-shanghai-tower",
+      "ljz-n7-binjiang",
+      "ljz-n8-final"
+    ],
+    "hints_used": {
+      "ljz-n1-bridge": 2,
+      "ljz-n2-pearl": 1,
+      "ljz-n4-swfc": 4,
+      "ljz-n5-shanghai-tower": 1
+    },
+    "attempts": {
+      "ljz-n1-bridge": 2,
+      "ljz-n2-pearl": 1,
+      "ljz-n3-jinmao": 2,
+      "ljz-n4-swfc": 1
+    },
+    "score": 92,
+    "started_at": "2026-09-22T18:30:08+08:00",
+    "finished_at": "2026-09-22T21:04:40+08:00",
+    "elapsed_sec": 9272,
+    "photos": [
+      {
+        "node_id": "ljz-n7-binjiang",
+        "url": "seed://photos/lujiazui-finance-ljz-n7-binjiang.jpg",
+        "at": "2026-09-22T19:18:08+08:00"
+      }
+    ],
+    "rating": 5,
+    "finale_done": true
+  },
+  {
+    "id": "seed-ljz-016",
+    "token": "seed-7sfbet64d2a4",
+    "adventure_id": "lujiazui-finance",
+    "team_name": "钟声同步失败",
+    "team_size": 4,
+    "unlocked_nodes": [
+      "ljz-n1-bridge",
+      "ljz-n2-pearl",
+      "ljz-n3-jinmao",
+      "ljz-n4-swfc",
+      "ljz-n5-shanghai-tower",
+      "ljz-n6-green",
+      "ljz-n7-binjiang",
+      "ljz-n8-final"
+    ],
+    "solved_nodes": [
+      "ljz-n1-bridge",
+      "ljz-n2-pearl",
+      "ljz-n3-jinmao",
+      "ljz-n4-swfc",
+      "ljz-n5-shanghai-tower",
+      "ljz-n6-green",
+      "ljz-n7-binjiang",
+      "ljz-n8-final"
+    ],
+    "arrived_nodes": [
+      "ljz-n1-bridge",
+      "ljz-n2-pearl",
+      "ljz-n3-jinmao",
+      "ljz-n4-swfc",
+      "ljz-n5-shanghai-tower",
+      "ljz-n6-green",
+      "ljz-n7-binjiang",
+      "ljz-n8-final"
+    ],
+    "hints_used": {
+      "ljz-n2-pearl": 2,
+      "ljz-n3-jinmao": 4,
+      "ljz-n4-swfc": 3,
+      "ljz-n5-shanghai-tower": 1,
+      "ljz-n7-binjiang": 1
+    },
+    "attempts": {
+      "ljz-n1-bridge": 1,
+      "ljz-n2-pearl": 3,
+      "ljz-n3-jinmao": 1,
+      "ljz-n5-shanghai-tower": 1,
+      "ljz-n7-binjiang": 1,
+      "ljz-n8-final": 2
+    },
+    "score": 86,
+    "started_at": "2026-09-28T18:45:05+08:00",
+    "finished_at": "2026-09-28T20:28:41+08:00",
+    "elapsed_sec": 6216,
+    "photos": [
+      {
+        "node_id": "ljz-n7-binjiang",
+        "url": "seed://photos/lujiazui-finance-ljz-n7-binjiang.jpg",
+        "at": "2026-09-28T20:19:05+08:00"
+      }
+    ],
+    "rating": 5,
+    "finale_done": true
+  },
+  {
+    "id": "seed-hfg-001",
+    "token": "seed-3nfhaucxzj4t",
+    "adventure_id": "hengfu-wutong",
+    "team_name": "挤不进外滩的人",
+    "team_size": 1,
+    "unlocked_nodes": [
+      "hfg-a1",
+      "hfg-a2",
+      "hfg-a3",
+      "hfg-b1",
+      "hfg-b2",
+      "hfg-b3",
+      "hfg-x1",
+      "hfg-x2",
+      "hfg-final"
+    ],
+    "solved_nodes": [
+      "hfg-a1",
+      "hfg-a2",
+      "hfg-a3",
+      "hfg-b1",
+      "hfg-b2",
+      "hfg-b3",
+      "hfg-x1",
+      "hfg-x2",
+      "hfg-final"
+    ],
+    "arrived_nodes": [
+      "hfg-a1",
+      "hfg-a2",
+      "hfg-a3",
+      "hfg-b1",
+      "hfg-b2",
+      "hfg-x1",
+      "hfg-x2",
+      "hfg-final"
+    ],
+    "hints_used": {
+      "hfg-a1": 2,
+      "hfg-a2": 1,
+      "hfg-b2": 2,
+      "hfg-b3": 1,
+      "hfg-x1": 4
+    },
+    "attempts": {
+      "hfg-a1": 3,
+      "hfg-a2": 1,
+      "hfg-a3": 1,
+      "hfg-b1": 2,
+      "hfg-b2": 3,
+      "hfg-b3": 1,
+      "hfg-x1": 1,
+      "hfg-x2": 2,
+      "hfg-final": 2
+    },
+    "score": 100,
+    "started_at": "2026-10-02T09:05:57+08:00",
+    "finished_at": "2026-10-02T11:13:38+08:00",
+    "elapsed_sec": 7661,
+    "photos": [
+      {
+        "node_id": "hfg-b3",
+        "url": "seed://photos/hengfu-wutong-hfg-b3.jpg",
+        "at": "2026-10-02T09:39:57+08:00"
+      }
+    ],
+    "rating": 4,
+    "finale_done": true
+  },
+  {
+    "id": "seed-hfg-002",
+    "token": "seed-hc8h25apktsh",
+    "adventure_id": "hengfu-wutong",
+    "team_name": "夜里两点半",
+    "team_size": 3,
+    "unlocked_nodes": [
+      "hfg-a1",
+      "hfg-a2",
+      "hfg-a3",
+      "hfg-b1",
+      "hfg-b2",
+      "hfg-b3",
+      "hfg-x1",
+      "hfg-x2",
+      "hfg-final"
+    ],
+    "solved_nodes": [
+      "hfg-a1",
+      "hfg-a2",
+      "hfg-a3",
+      "hfg-b1",
+      "hfg-b2",
+      "hfg-b3",
+      "hfg-x1",
+      "hfg-x2",
+      "hfg-final"
+    ],
+    "arrived_nodes": [
+      "hfg-a1",
+      "hfg-a2",
+      "hfg-a3",
+      "hfg-b1",
+      "hfg-b2",
+      "hfg-b3",
+      "hfg-x1",
+      "hfg-x2"
+    ],
+    "hints_used": {
+      "hfg-a3": 1,
+      "hfg-b1": 3,
+      "hfg-x1": 4
+    },
+    "attempts": {
+      "hfg-a1": 1,
+      "hfg-a2": 1,
+      "hfg-a3": 2,
+      "hfg-b2": 1,
+      "hfg-b3": 1,
+      "hfg-x1": 1,
+      "hfg-x2": 1,
+      "hfg-final": 1
+    },
+    "score": 104,
+    "started_at": "2026-09-30T11:50:23+08:00",
+    "finished_at": "2026-09-30T15:16:08+08:00",
+    "elapsed_sec": 12345,
+    "photos": [
+      {
+        "node_id": "hfg-b3",
+        "url": "seed://photos/hengfu-wutong-hfg-b3.jpg",
+        "at": "2026-09-30T14:17:23+08:00"
+      }
+    ],
+    "rating": 4,
+    "finale_done": true
+  },
+  {
+    "id": "seed-hfg-003",
+    "token": "seed-t485f9c62w54",
+    "adventure_id": "hengfu-wutong",
+    "team_name": "程先生和朋友们",
+    "team_size": 2,
+    "unlocked_nodes": [
+      "hfg-a1",
+      "hfg-a2",
+      "hfg-a3",
+      "hfg-b1",
+      "hfg-b2",
+      "hfg-b3",
+      "hfg-x1",
+      "hfg-x2",
+      "hfg-final"
+    ],
+    "solved_nodes": [
+      "hfg-a1",
+      "hfg-a2",
+      "hfg-a3",
+      "hfg-b1",
+      "hfg-b2",
+      "hfg-b3",
+      "hfg-x1",
+      "hfg-x2",
+      "hfg-final"
+    ],
+    "arrived_nodes": [
+      "hfg-a1",
+      "hfg-a2",
+      "hfg-a3",
+      "hfg-b1",
+      "hfg-b2",
+      "hfg-x1",
+      "hfg-x2",
+      "hfg-final"
+    ],
+    "hints_used": {
+      "hfg-a1": 2,
+      "hfg-a2": 2,
+      "hfg-b1": 3
+    },
+    "attempts": {
+      "hfg-a1": 1,
+      "hfg-a3": 1,
+      "hfg-b2": 1,
+      "hfg-b3": 1,
+      "hfg-x2": 1
+    },
+    "score": 106,
+    "started_at": "2026-10-02T09:30:32+08:00",
+    "finished_at": "2026-10-02T12:48:01+08:00",
+    "elapsed_sec": 11849,
+    "photos": [
+      {
+        "node_id": "hfg-b3",
+        "url": "seed://photos/hengfu-wutong-hfg-b3.jpg",
+        "at": "2026-10-02T12:47:32+08:00"
+      }
+    ],
+    "rating": 4,
+    "finale_done": true
+  },
+  {
+    "id": "seed-hfg-004",
+    "token": "seed-dgbu9basgbvr",
+    "adventure_id": "hengfu-wutong",
+    "team_name": "海上旧梦",
+    "team_size": 3,
+    "unlocked_nodes": [
+      "hfg-a1",
+      "hfg-a2",
+      "hfg-a3",
+      "hfg-b1",
+      "hfg-b2",
+      "hfg-b3",
+      "hfg-x1",
+      "hfg-x2",
+      "hfg-final"
+    ],
+    "solved_nodes": [
+      "hfg-a1",
+      "hfg-a2",
+      "hfg-a3",
+      "hfg-b1",
+      "hfg-b2",
+      "hfg-b3",
+      "hfg-x1",
+      "hfg-x2",
+      "hfg-final"
+    ],
+    "arrived_nodes": [
+      "hfg-a1",
+      "hfg-a2",
+      "hfg-a3",
+      "hfg-b1",
+      "hfg-b2",
+      "hfg-b3",
+      "hfg-x1",
+      "hfg-x2",
+      "hfg-final"
+    ],
+    "hints_used": {
+      "hfg-a2": 2,
+      "hfg-a3": 1,
+      "hfg-b2": 3,
+      "hfg-x1": 1
+    },
+    "attempts": {
+      "hfg-a2": 1,
+      "hfg-b1": 2,
+      "hfg-b2": 2,
+      "hfg-b3": 2,
+      "hfg-x1": 2,
+      "hfg-x2": 1,
+      "hfg-final": 1
+    },
+    "score": 106,
+    "started_at": "2026-09-27T20:45:21+08:00",
+    "finished_at": "2026-09-27T23:37:04+08:00",
+    "elapsed_sec": 10303,
+    "photos": [
+      {
+        "node_id": "hfg-b3",
+        "url": "seed://photos/hengfu-wutong-hfg-b3.jpg",
+        "at": "2026-09-27T21:28:21+08:00"
+      }
+    ],
+    "rating": 5,
+    "finale_done": true
+  },
+  {
+    "id": "seed-hfg-005",
+    "token": "seed-g3azbx5c6w4t",
+    "adventure_id": "hengfu-wutong",
+    "team_name": "五点下班俱乐部",
+    "team_size": 2,
+    "unlocked_nodes": [
+      "hfg-a1",
+      "hfg-a2",
+      "hfg-a3",
+      "hfg-b1",
+      "hfg-b2",
+      "hfg-b3",
+      "hfg-x1",
+      "hfg-x2",
+      "hfg-final"
+    ],
+    "solved_nodes": [
+      "hfg-a1",
+      "hfg-a2",
+      "hfg-a3",
+      "hfg-b1",
+      "hfg-b2",
+      "hfg-b3",
+      "hfg-x1",
+      "hfg-x2",
+      "hfg-final"
+    ],
+    "arrived_nodes": [
+      "hfg-a1",
+      "hfg-a2",
+      "hfg-a3",
+      "hfg-b1",
+      "hfg-x1",
+      "hfg-x2",
+      "hfg-final"
+    ],
+    "hints_used": {
+      "hfg-a2": 4,
+      "hfg-b1": 1,
+      "hfg-b2": 1,
+      "hfg-x1": 4
+    },
+    "attempts": {
+      "hfg-a1": 2,
+      "hfg-a3": 2,
+      "hfg-b1": 2,
+      "hfg-b2": 1,
+      "hfg-x1": 1,
+      "hfg-x2": 2
+    },
+    "score": 100,
+    "started_at": "2026-10-04T18:40:47+08:00",
+    "finished_at": "2026-10-04T21:49:39+08:00",
+    "elapsed_sec": 11332,
+    "photos": [
+      {
+        "node_id": "hfg-b3",
+        "url": "seed://photos/hengfu-wutong-hfg-b3.jpg",
+        "at": "2026-10-04T19:44:47+08:00"
+      }
+    ],
+    "rating": 4,
+    "finale_done": true
+  },
+  {
+    "id": "seed-hfg-006",
+    "token": "seed-w9h37phtxcge",
+    "adventure_id": "hengfu-wutong",
+    "team_name": "武康路晒太阳组",
+    "team_size": 1,
+    "unlocked_nodes": [
+      "hfg-a1",
+      "hfg-a2",
+      "hfg-a3",
+      "hfg-b1",
+      "hfg-b2",
+      "hfg-b3",
+      "hfg-x1",
+      "hfg-x2",
+      "hfg-final"
+    ],
+    "solved_nodes": [
+      "hfg-a1",
+      "hfg-a2",
+      "hfg-a3",
+      "hfg-b1",
+      "hfg-b2",
+      "hfg-b3",
+      "hfg-x1",
+      "hfg-x2",
+      "hfg-final"
+    ],
+    "arrived_nodes": [
+      "hfg-a1",
+      "hfg-a2",
+      "hfg-a3",
+      "hfg-b1",
+      "hfg-b2",
+      "hfg-b3",
+      "hfg-x1",
+      "hfg-x2",
+      "hfg-final"
+    ],
+    "hints_used": {
+      "hfg-a1": 2,
+      "hfg-a2": 2,
+      "hfg-b2": 1,
+      "hfg-x1": 3
+    },
+    "attempts": {
+      "hfg-a1": 1,
+      "hfg-a2": 1,
+      "hfg-b3": 1,
+      "hfg-x2": 1
+    },
+    "score": 104,
+    "started_at": "2026-09-22T14:30:07+08:00",
+    "finished_at": "2026-09-22T17:45:11+08:00",
+    "elapsed_sec": 11704,
+    "photos": [
+      {
+        "node_id": "hfg-b3",
+        "url": "seed://photos/hengfu-wutong-hfg-b3.jpg",
+        "at": "2026-09-22T17:45:07+08:00"
+      }
+    ],
+    "rating": 5,
+    "finale_done": true
+  },
+  {
+    "id": "seed-hfg-007",
+    "token": "seed-4xpmp97hv29b",
+    "adventure_id": "hengfu-wutong",
+    "team_name": "安福路排队王",
+    "team_size": 1,
+    "unlocked_nodes": [
+      "hfg-a1",
+      "hfg-a2",
+      "hfg-a3",
+      "hfg-b1",
+      "hfg-b2",
+      "hfg-b3",
+      "hfg-x1",
+      "hfg-x2",
+      "hfg-final"
+    ],
+    "solved_nodes": [
+      "hfg-a1",
+      "hfg-a2",
+      "hfg-a3",
+      "hfg-b1",
+      "hfg-b2",
+      "hfg-b3",
+      "hfg-x1",
+      "hfg-x2",
+      "hfg-final"
+    ],
+    "arrived_nodes": [
+      "hfg-a2",
+      "hfg-a3",
+      "hfg-b1",
+      "hfg-b2",
+      "hfg-b3",
+      "hfg-x1",
+      "hfg-x2",
+      "hfg-final"
+    ],
+    "hints_used": {
+      "hfg-a2": 2,
+      "hfg-b1": 4,
+      "hfg-b2": 2,
+      "hfg-x1": 4,
+      "hfg-x2": 1
+    },
+    "attempts": {
+      "hfg-a1": 2,
+      "hfg-b2": 1,
+      "hfg-x1": 1
+    },
+    "score": 94,
+    "started_at": "2026-09-26T10:50:30+08:00",
+    "finished_at": "2026-09-26T13:14:35+08:00",
+    "elapsed_sec": 8645,
+    "photos": [
+      {
+        "node_id": "hfg-b3",
+        "url": "seed://photos/hengfu-wutong-hfg-b3.jpg",
+        "at": "2026-09-26T12:22:30+08:00"
+      }
+    ],
+    "rating": 5,
+    "finale_done": true
+  },
+  {
+    "id": "seed-hfg-008",
+    "token": "seed-3sqq8rfu55yg",
+    "adventure_id": "hengfu-wutong",
+    "team_name": "梧桐信使",
+    "team_size": 1,
+    "unlocked_nodes": [
+      "hfg-a1",
+      "hfg-a2",
+      "hfg-a3",
+      "hfg-b1",
+      "hfg-b2",
+      "hfg-b3",
+      "hfg-x1",
+      "hfg-x2",
+      "hfg-final"
+    ],
+    "solved_nodes": [
+      "hfg-a1",
+      "hfg-a2",
+      "hfg-a3",
+      "hfg-b1",
+      "hfg-b2",
+      "hfg-b3",
+      "hfg-x1",
+      "hfg-x2",
+      "hfg-final"
+    ],
+    "arrived_nodes": [
+      "hfg-a1",
+      "hfg-a2",
+      "hfg-a3",
+      "hfg-b1",
+      "hfg-b2",
+      "hfg-b3",
+      "hfg-x1",
+      "hfg-x2",
+      "hfg-final"
+    ],
+    "hints_used": {
+      "hfg-a1": 3,
+      "hfg-a2": 1,
+      "hfg-a3": 1,
+      "hfg-b3": 1,
+      "hfg-x1": 1,
+      "hfg-x2": 4
+    },
+    "attempts": {
+      "hfg-a1": 2,
+      "hfg-a2": 2,
+      "hfg-a3": 3,
+      "hfg-b1": 2,
+      "hfg-b2": 2,
+      "hfg-b3": 1,
+      "hfg-x1": 2,
+      "hfg-x2": 3
+    },
+    "score": 98,
+    "started_at": "2026-09-30T20:50:20+08:00",
+    "finished_at": "2026-09-30T23:31:59+08:00",
+    "elapsed_sec": 9699,
+    "photos": [
+      {
+        "node_id": "hfg-b3",
+        "url": "seed://photos/hengfu-wutong-hfg-b3.jpg",
+        "at": "2026-09-30T22:13:20+08:00"
+      }
+    ],
+    "rating": 5,
+    "finale_done": true
+  },
+  {
+    "id": "seed-hfg-009",
+    "token": "seed-j6q6vx3yz7wz",
+    "adventure_id": "hengfu-wutong",
+    "team_name": "衡山路夜读社",
+    "team_size": 4,
+    "unlocked_nodes": [
+      "hfg-a1",
+      "hfg-a2",
+      "hfg-a3",
+      "hfg-b1",
+      "hfg-b2",
+      "hfg-b3",
+      "hfg-x1",
+      "hfg-x2",
+      "hfg-final"
+    ],
+    "solved_nodes": [
+      "hfg-a1",
+      "hfg-a2",
+      "hfg-a3",
+      "hfg-b1",
+      "hfg-b2",
+      "hfg-b3",
+      "hfg-x1",
+      "hfg-x2",
+      "hfg-final"
+    ],
+    "arrived_nodes": [
+      "hfg-a1",
+      "hfg-a2",
+      "hfg-a3",
+      "hfg-b1",
+      "hfg-b2",
+      "hfg-b3",
+      "hfg-x1",
+      "hfg-x2",
+      "hfg-final"
+    ],
+    "hints_used": {
+      "hfg-a1": 3,
+      "hfg-a2": 1,
+      "hfg-a3": 2
+    },
+    "attempts": {
+      "hfg-a1": 2,
+      "hfg-a2": 3,
+      "hfg-a3": 3,
+      "hfg-x1": 1,
+      "hfg-final": 1
+    },
+    "score": 108,
+    "started_at": "2026-09-26T09:00:38+08:00",
+    "finished_at": "2026-09-26T11:57:55+08:00",
+    "elapsed_sec": 10637,
+    "photos": [
+      {
+        "node_id": "hfg-b3",
+        "url": "seed://photos/hengfu-wutong-hfg-b3.jpg",
+        "at": "2026-09-26T11:17:38+08:00"
+      }
+    ],
+    "rating": 3,
+    "finale_done": true
+  },
+  {
+    "id": "seed-hfg-010",
+    "token": "seed-2bjqmwg4zbx2",
+    "adventure_id": "hengfu-wutong",
+    "team_name": "普希金的读者",
+    "team_size": 1,
+    "unlocked_nodes": [
+      "hfg-a1",
+      "hfg-a2",
+      "hfg-a3",
+      "hfg-b1",
+      "hfg-b2",
+      "hfg-b3",
+      "hfg-x1",
+      "hfg-x2",
+      "hfg-final"
+    ],
+    "solved_nodes": [
+      "hfg-a1",
+      "hfg-a2",
+      "hfg-a3",
+      "hfg-b1",
+      "hfg-b2",
+      "hfg-b3",
+      "hfg-x1",
+      "hfg-x2",
+      "hfg-final"
+    ],
+    "arrived_nodes": [
+      "hfg-a1",
+      "hfg-a2",
+      "hfg-a3",
+      "hfg-b1",
+      "hfg-b2",
+      "hfg-b3",
+      "hfg-x1",
+      "hfg-x2",
+      "hfg-final"
+    ],
+    "hints_used": {
+      "hfg-a3": 4,
+      "hfg-b1": 4,
+      "hfg-x1": 3,
+      "hfg-x2": 1
+    },
+    "attempts": {
+      "hfg-a1": 2,
+      "hfg-a2": 2,
+      "hfg-a3": 1,
+      "hfg-b2": 2,
+      "hfg-b3": 1,
+      "hfg-x1": 2,
+      "hfg-x2": 1
+    },
+    "score": 96,
+    "started_at": "2026-10-06T15:45:17+08:00",
+    "finished_at": "2026-10-06T17:55:23+08:00",
+    "elapsed_sec": 7806,
+    "photos": [
+      {
+        "node_id": "hfg-b3",
+        "url": "seed://photos/hengfu-wutong-hfg-b3.jpg",
+        "at": "2026-10-06T17:52:17+08:00"
+      }
+    ],
+    "rating": 3,
+    "finale_done": true
+  },
+  {
+    "id": "seed-lcx-001",
+    "token": "seed-axhe8j9zd7wt",
+    "adventure_id": "laochengxiang-yanhuo",
+    "team_name": "夜车上的两个人",
+    "team_size": 1,
+    "unlocked_nodes": [
+      "lcx-n1-street",
+      "lcx-n2-wenmiao",
+      "lcx-n3-pavilion",
+      "lcx-n4-bridge",
+      "lcx-n5-temple",
+      "lcx-n6-teahouse",
+      "lcx-n7-final"
+    ],
+    "solved_nodes": [
+      "lcx-n1-street",
+      "lcx-n2-wenmiao",
+      "lcx-n3-pavilion",
+      "lcx-n4-bridge",
+      "lcx-n5-temple",
+      "lcx-n6-teahouse",
+      "lcx-n7-final"
+    ],
+    "arrived_nodes": [
+      "lcx-n2-wenmiao",
+      "lcx-n3-pavilion",
+      "lcx-n4-bridge",
+      "lcx-n5-temple",
+      "lcx-n7-final"
+    ],
+    "hints_used": {
+      "lcx-n5-temple": 3,
+      "lcx-n6-teahouse": 2
+    },
+    "attempts": {
+      "lcx-n2-wenmiao": 3,
+      "lcx-n4-bridge": 2,
+      "lcx-n5-temple": 2,
+      "lcx-n6-teahouse": 2,
+      "lcx-n7-final": 2
+    },
+    "score": 86,
+    "started_at": "2026-09-21T21:05:33+08:00",
+    "finished_at": "2026-09-21T23:15:58+08:00",
+    "elapsed_sec": 7825,
+    "photos": [],
+    "rating": 4,
+    "finale_done": true
+  },
+  {
+    "id": "seed-lcx-002",
+    "token": "seed-9jfxueh6xj5j",
+    "adventure_id": "laochengxiang-yanhuo",
+    "team_name": "梧桐树影摄影组",
+    "team_size": 2,
+    "unlocked_nodes": [
+      "lcx-n1-street",
+      "lcx-n2-wenmiao",
+      "lcx-n3-pavilion",
+      "lcx-n4-bridge",
+      "lcx-n5-temple",
+      "lcx-n6-teahouse",
+      "lcx-n7-final"
+    ],
+    "solved_nodes": [
+      "lcx-n1-street",
+      "lcx-n2-wenmiao",
+      "lcx-n3-pavilion",
+      "lcx-n4-bridge",
+      "lcx-n5-temple",
+      "lcx-n6-teahouse",
+      "lcx-n7-final"
+    ],
+    "arrived_nodes": [
+      "lcx-n1-street",
+      "lcx-n2-wenmiao",
+      "lcx-n3-pavilion",
+      "lcx-n4-bridge",
+      "lcx-n5-temple",
+      "lcx-n6-teahouse",
+      "lcx-n7-final"
+    ],
+    "hints_used": {
+      "lcx-n1-street": 3,
+      "lcx-n3-pavilion": 2,
+      "lcx-n5-temple": 2
+    },
+    "attempts": {
+      "lcx-n1-street": 2,
+      "lcx-n4-bridge": 1,
+      "lcx-n5-temple": 2,
+      "lcx-n7-final": 2
+    },
+    "score": 82,
+    "started_at": "2026-10-07T21:45:14+08:00",
+    "finished_at": "2026-10-08T00:45:24+08:00",
+    "elapsed_sec": 10810,
+    "photos": [],
+    "rating": 4,
+    "finale_done": true
+  },
+  {
+    "id": "seed-lcx-003",
+    "token": "seed-sfa96yf9gquz",
+    "adventure_id": "laochengxiang-yanhuo",
+    "team_name": "字都不会写了",
+    "team_size": 4,
+    "unlocked_nodes": [
+      "lcx-n1-street",
+      "lcx-n2-wenmiao",
+      "lcx-n3-pavilion",
+      "lcx-n4-bridge",
+      "lcx-n5-temple",
+      "lcx-n6-teahouse",
+      "lcx-n7-final"
+    ],
+    "solved_nodes": [
+      "lcx-n1-street",
+      "lcx-n2-wenmiao",
+      "lcx-n3-pavilion",
+      "lcx-n4-bridge",
+      "lcx-n5-temple",
+      "lcx-n6-teahouse",
+      "lcx-n7-final"
+    ],
+    "arrived_nodes": [
+      "lcx-n1-street",
+      "lcx-n2-wenmiao",
+      "lcx-n3-pavilion",
+      "lcx-n4-bridge",
+      "lcx-n5-temple",
+      "lcx-n6-teahouse",
+      "lcx-n7-final"
+    ],
+    "hints_used": {
+      "lcx-n2-wenmiao": 2,
+      "lcx-n3-pavilion": 1,
+      "lcx-n4-bridge": 4,
+      "lcx-n5-temple": 3,
+      "lcx-n6-teahouse": 1
+    },
+    "attempts": {
+      "lcx-n1-street": 1,
+      "lcx-n2-wenmiao": 3,
+      "lcx-n3-pavilion": 1,
+      "lcx-n4-bridge": 2,
+      "lcx-n5-temple": 2,
+      "lcx-n6-teahouse": 3
+    },
+    "score": 74,
+    "started_at": "2026-10-04T16:05:51+08:00",
+    "finished_at": "2026-10-04T18:33:39+08:00",
+    "elapsed_sec": 8868,
+    "photos": [],
+    "rating": 5,
+    "finale_done": true
+  },
+  {
+    "id": "seed-lcx-004",
+    "token": "seed-9zn6e2gs5wm2",
+    "adventure_id": "laochengxiang-yanhuo",
+    "team_name": "猜谜三分钟",
+    "team_size": 5,
+    "unlocked_nodes": [
+      "lcx-n1-street",
+      "lcx-n2-wenmiao",
+      "lcx-n3-pavilion",
+      "lcx-n4-bridge",
+      "lcx-n5-temple",
+      "lcx-n6-teahouse",
+      "lcx-n7-final"
+    ],
+    "solved_nodes": [
+      "lcx-n1-street",
+      "lcx-n2-wenmiao",
+      "lcx-n3-pavilion",
+      "lcx-n4-bridge",
+      "lcx-n5-temple",
+      "lcx-n6-teahouse",
+      "lcx-n7-final"
+    ],
+    "arrived_nodes": [
+      "lcx-n1-street",
+      "lcx-n2-wenmiao",
+      "lcx-n3-pavilion",
+      "lcx-n5-temple",
+      "lcx-n6-teahouse",
+      "lcx-n7-final"
+    ],
+    "hints_used": {
+      "lcx-n2-wenmiao": 1,
+      "lcx-n3-pavilion": 4,
+      "lcx-n4-bridge": 2,
+      "lcx-n5-temple": 4,
+      "lcx-n6-teahouse": 4
+    },
+    "attempts": {
+      "lcx-n2-wenmiao": 2,
+      "lcx-n3-pavilion": 1,
+      "lcx-n5-temple": 3
+    },
+    "score": 66,
+    "started_at": "2026-10-09T14:00:45+08:00",
+    "finished_at": "2026-10-09T16:14:52+08:00",
+    "elapsed_sec": 8047,
+    "photos": [],
+    "rating": 5,
+    "finale_done": true
+  },
+  {
+    "id": "seed-lcx-005",
+    "token": "seed-5f9kaa86ese2",
+    "adventure_id": "laochengxiang-yanhuo",
+    "team_name": "跑起来还是走路",
+    "team_size": 1,
+    "unlocked_nodes": [
+      "lcx-n1-street",
+      "lcx-n2-wenmiao",
+      "lcx-n3-pavilion",
+      "lcx-n4-bridge",
+      "lcx-n5-temple",
+      "lcx-n6-teahouse",
+      "lcx-n7-final"
+    ],
+    "solved_nodes": [
+      "lcx-n1-street",
+      "lcx-n2-wenmiao",
+      "lcx-n3-pavilion",
+      "lcx-n4-bridge",
+      "lcx-n5-temple",
+      "lcx-n6-teahouse",
+      "lcx-n7-final"
+    ],
+    "arrived_nodes": [
+      "lcx-n1-street",
+      "lcx-n2-wenmiao",
+      "lcx-n3-pavilion",
+      "lcx-n4-bridge",
+      "lcx-n5-temple",
+      "lcx-n6-teahouse",
+      "lcx-n7-final"
+    ],
+    "hints_used": {
+      "lcx-n1-street": 2,
+      "lcx-n3-pavilion": 2
+    },
+    "attempts": {
+      "lcx-n3-pavilion": 1,
+      "lcx-n5-temple": 1,
+      "lcx-n7-final": 2
+    },
+    "score": 88,
+    "started_at": "2026-10-16T21:20:18+08:00",
+    "finished_at": "2026-10-16T23:30:00+08:00",
+    "elapsed_sec": 7782,
+    "photos": [],
+    "rating": 5,
+    "finale_done": true
+  },
+  {
+    "id": "seed-lcx-006",
+    "token": "seed-tcxwpnj747ep",
+    "adventure_id": "laochengxiang-yanhuo",
+    "team_name": "咖啡因驱动的队",
+    "team_size": 4,
+    "unlocked_nodes": [
+      "lcx-n1-street",
+      "lcx-n2-wenmiao",
+      "lcx-n3-pavilion",
+      "lcx-n4-bridge",
+      "lcx-n5-temple",
+      "lcx-n6-teahouse",
+      "lcx-n7-final"
+    ],
+    "solved_nodes": [
+      "lcx-n1-street",
+      "lcx-n2-wenmiao",
+      "lcx-n3-pavilion",
+      "lcx-n4-bridge",
+      "lcx-n5-temple",
+      "lcx-n6-teahouse",
+      "lcx-n7-final"
+    ],
+    "arrived_nodes": [
+      "lcx-n1-street",
+      "lcx-n2-wenmiao",
+      "lcx-n3-pavilion",
+      "lcx-n4-bridge",
+      "lcx-n5-temple",
+      "lcx-n6-teahouse",
+      "lcx-n7-final"
+    ],
+    "hints_used": {
+      "lcx-n1-street": 2,
+      "lcx-n2-wenmiao": 1,
+      "lcx-n5-temple": 4,
+      "lcx-n6-teahouse": 2
+    },
+    "attempts": {
+      "lcx-n1-street": 1,
+      "lcx-n2-wenmiao": 2,
+      "lcx-n3-pavilion": 1,
+      "lcx-n4-bridge": 1,
+      "lcx-n5-temple": 2,
+      "lcx-n6-teahouse": 3,
+      "lcx-n7-final": 1
+    },
+    "score": 78,
+    "started_at": "2026-09-21T17:10:14+08:00",
+    "finished_at": "2026-09-21T19:56:41+08:00",
+    "elapsed_sec": 9987,
+    "photos": [],
+    "rating": 4,
+    "finale_done": true
+  },
+  {
+    "id": "seed-lcx-007",
+    "token": "seed-drvkqzxh4z3t",
+    "adventure_id": "laochengxiang-yanhuo",
+    "team_name": "八点前收工",
+    "team_size": 3,
+    "unlocked_nodes": [
+      "lcx-n1-street",
+      "lcx-n2-wenmiao",
+      "lcx-n3-pavilion",
+      "lcx-n4-bridge",
+      "lcx-n5-temple",
+      "lcx-n6-teahouse",
+      "lcx-n7-final"
+    ],
+    "solved_nodes": [
+      "lcx-n1-street",
+      "lcx-n2-wenmiao",
+      "lcx-n3-pavilion",
+      "lcx-n4-bridge",
+      "lcx-n5-temple",
+      "lcx-n6-teahouse",
+      "lcx-n7-final"
+    ],
+    "arrived_nodes": [
+      "lcx-n1-street",
+      "lcx-n2-wenmiao",
+      "lcx-n4-bridge",
+      "lcx-n5-temple",
+      "lcx-n6-teahouse",
+      "lcx-n7-final"
+    ],
+    "hints_used": {
+      "lcx-n2-wenmiao": 3,
+      "lcx-n5-temple": 2,
+      "lcx-n6-teahouse": 2
+    },
+    "attempts": {
+      "lcx-n1-street": 1,
+      "lcx-n2-wenmiao": 2,
+      "lcx-n3-pavilion": 1,
+      "lcx-n4-bridge": 1,
+      "lcx-n5-temple": 2,
+      "lcx-n6-teahouse": 1
+    },
+    "score": 82,
+    "started_at": "2026-09-30T11:50:21+08:00",
+    "finished_at": "2026-09-30T14:07:26+08:00",
+    "elapsed_sec": 8225,
+    "photos": [],
+    "rating": 5,
+    "finale_done": true
+  },
+  {
+    "id": "seed-lcx-008",
+    "token": "seed-n8mfpsag94cz",
+    "adventure_id": "laochengxiang-yanhuo",
+    "team_name": "答错了也算赢",
+    "team_size": 2,
+    "unlocked_nodes": [
+      "lcx-n1-street",
+      "lcx-n2-wenmiao",
+      "lcx-n3-pavilion",
+      "lcx-n4-bridge",
+      "lcx-n5-temple",
+      "lcx-n6-teahouse",
+      "lcx-n7-final"
+    ],
+    "solved_nodes": [
+      "lcx-n1-street",
+      "lcx-n2-wenmiao",
+      "lcx-n3-pavilion",
+      "lcx-n4-bridge",
+      "lcx-n5-temple",
+      "lcx-n6-teahouse",
+      "lcx-n7-final"
+    ],
+    "arrived_nodes": [
+      "lcx-n1-street",
+      "lcx-n2-wenmiao",
+      "lcx-n3-pavilion",
+      "lcx-n5-temple",
+      "lcx-n6-teahouse",
+      "lcx-n7-final"
+    ],
+    "hints_used": {
+      "lcx-n3-pavilion": 2,
+      "lcx-n4-bridge": 4,
+      "lcx-n5-temple": 1
+    },
+    "attempts": {
+      "lcx-n1-street": 2,
+      "lcx-n2-wenmiao": 1,
+      "lcx-n3-pavilion": 1,
+      "lcx-n4-bridge": 1,
+      "lcx-n5-temple": 1,
+      "lcx-n6-teahouse": 1,
+      "lcx-n7-final": 2
+    },
+    "score": 82,
+    "started_at": "2026-10-08T20:20:27+08:00",
+    "finished_at": "2026-10-08T23:46:02+08:00",
+    "elapsed_sec": 12335,
+    "photos": [],
+    "rating": 3,
+    "finale_done": true
+  },
+  {
+    "id": "seed-lcx-009",
+    "token": "seed-vzyuvnpqwfga",
+    "adventure_id": "laochengxiang-yanhuo",
+    "team_name": "摄影机位研究所",
+    "team_size": 3,
+    "unlocked_nodes": [
+      "lcx-n1-street",
+      "lcx-n2-wenmiao",
+      "lcx-n3-pavilion",
+      "lcx-n4-bridge",
+      "lcx-n5-temple",
+      "lcx-n6-teahouse",
+      "lcx-n7-final"
+    ],
+    "solved_nodes": [
+      "lcx-n1-street",
+      "lcx-n2-wenmiao",
+      "lcx-n3-pavilion",
+      "lcx-n4-bridge",
+      "lcx-n5-temple",
+      "lcx-n6-teahouse",
+      "lcx-n7-final"
+    ],
+    "arrived_nodes": [
+      "lcx-n1-street",
+      "lcx-n2-wenmiao",
+      "lcx-n3-pavilion",
+      "lcx-n4-bridge",
+      "lcx-n5-temple",
+      "lcx-n6-teahouse",
+      "lcx-n7-final"
+    ],
+    "hints_used": {
+      "lcx-n1-street": 1,
+      "lcx-n2-wenmiao": 2,
+      "lcx-n3-pavilion": 1,
+      "lcx-n5-temple": 2,
+      "lcx-n6-teahouse": 3
+    },
+    "attempts": {
+      "lcx-n2-wenmiao": 1,
+      "lcx-n4-bridge": 3,
+      "lcx-n5-temple": 2,
+      "lcx-n6-teahouse": 3,
+      "lcx-n7-final": 1
+    },
+    "score": 78,
+    "started_at": "2026-09-29T17:30:17+08:00",
+    "finished_at": "2026-09-29T20:38:07+08:00",
+    "elapsed_sec": 11270,
+    "photos": [],
+    "rating": 5,
+    "finale_done": true
+  },
+  {
+    "id": "seed-lcx-010",
+    "token": "seed-fsqbpuhmpxwp",
+    "adventure_id": "laochengxiang-yanhuo",
+    "team_name": "石板路上的脚步声",
+    "team_size": 5,
+    "unlocked_nodes": [
+      "lcx-n1-street",
+      "lcx-n2-wenmiao",
+      "lcx-n3-pavilion",
+      "lcx-n4-bridge",
+      "lcx-n5-temple",
+      "lcx-n6-teahouse",
+      "lcx-n7-final"
+    ],
+    "solved_nodes": [
+      "lcx-n1-street",
+      "lcx-n2-wenmiao",
+      "lcx-n3-pavilion",
+      "lcx-n4-bridge",
+      "lcx-n5-temple",
+      "lcx-n6-teahouse",
+      "lcx-n7-final"
+    ],
+    "arrived_nodes": [
+      "lcx-n1-street",
+      "lcx-n2-wenmiao",
+      "lcx-n3-pavilion",
+      "lcx-n4-bridge",
+      "lcx-n5-temple",
+      "lcx-n6-teahouse"
+    ],
+    "hints_used": {
+      "lcx-n5-temple": 2,
+      "lcx-n6-teahouse": 2
+    },
+    "attempts": {
+      "lcx-n1-street": 1,
+      "lcx-n2-wenmiao": 1,
+      "lcx-n3-pavilion": 3,
+      "lcx-n4-bridge": 2,
+      "lcx-n5-temple": 1,
+      "lcx-n6-teahouse": 1,
+      "lcx-n7-final": 2
+    },
+    "score": 88,
+    "started_at": "2026-10-13T15:20:20+08:00",
+    "finished_at": "2026-10-13T18:28:48+08:00",
+    "elapsed_sec": 11308,
+    "photos": [],
+    "rating": 4,
+    "finale_done": true
+  },
+  {
+    "id": "seed-lcx-011",
+    "token": "seed-7spu6bndb84y",
+    "adventure_id": "laochengxiang-yanhuo",
+    "team_name": "地图不止一个方向",
+    "team_size": 4,
+    "unlocked_nodes": [
+      "lcx-n1-street",
+      "lcx-n2-wenmiao",
+      "lcx-n3-pavilion",
+      "lcx-n4-bridge",
+      "lcx-n5-temple",
+      "lcx-n6-teahouse",
+      "lcx-n7-final"
+    ],
+    "solved_nodes": [
+      "lcx-n1-street",
+      "lcx-n2-wenmiao",
+      "lcx-n3-pavilion",
+      "lcx-n4-bridge",
+      "lcx-n5-temple",
+      "lcx-n6-teahouse",
+      "lcx-n7-final"
+    ],
+    "arrived_nodes": [
+      "lcx-n1-street",
+      "lcx-n2-wenmiao",
+      "lcx-n3-pavilion",
+      "lcx-n4-bridge",
+      "lcx-n5-temple",
+      "lcx-n6-teahouse",
+      "lcx-n7-final"
+    ],
+    "hints_used": {
+      "lcx-n1-street": 1,
+      "lcx-n2-wenmiao": 2,
+      "lcx-n4-bridge": 1,
+      "lcx-n6-teahouse": 2
+    },
+    "attempts": {
+      "lcx-n1-street": 1,
+      "lcx-n2-wenmiao": 3,
+      "lcx-n3-pavilion": 1,
+      "lcx-n4-bridge": 2,
+      "lcx-n6-teahouse": 2,
+      "lcx-n7-final": 1
+    },
+    "score": 84,
+    "started_at": "2026-09-26T10:30:40+08:00",
+    "finished_at": "2026-09-26T14:04:45+08:00",
+    "elapsed_sec": 12845,
+    "photos": [],
+    "rating": 3,
+    "finale_done": true
+  },
+  {
+    "id": "seed-pj-001",
+    "token": "seed-wwd86zyrsga3",
+    "adventure_id": "suzhou-pingjiang-night",
+    "team_name": "四十度也出门",
+    "team_size": 1,
+    "unlocked_nodes": [
+      "pj-n1-pagoda",
+      "pj-n2-guanqian",
+      "pj-n3-pingjiang",
+      "pj-n4-kunqu",
+      "pj-n5-ouyuan",
+      "pj-n6-final"
+    ],
+    "solved_nodes": [
+      "pj-n1-pagoda",
+      "pj-n2-guanqian",
+      "pj-n3-pingjiang",
+      "pj-n4-kunqu",
+      "pj-n5-ouyuan",
+      "pj-n6-final"
+    ],
+    "arrived_nodes": [
+      "pj-n1-pagoda",
+      "pj-n2-guanqian",
+      "pj-n3-pingjiang",
+      "pj-n6-final"
+    ],
+    "hints_used": {
+      "pj-n1-pagoda": 4,
+      "pj-n2-guanqian": 2,
+      "pj-n3-pingjiang": 1
+    },
+    "attempts": {
+      "pj-n1-pagoda": 1,
+      "pj-n2-guanqian": 1,
+      "pj-n3-pingjiang": 2,
+      "pj-n5-ouyuan": 3,
+      "pj-n6-final": 2
+    },
+    "score": 68,
+    "started_at": "2026-10-04T18:20:54+08:00",
+    "finished_at": "2026-10-04T22:58:54+08:00",
+    "elapsed_sec": 16680,
+    "photos": [
+      {
+        "node_id": "pj-n3-pingjiang",
+        "url": "seed://photos/suzhou-pingjiang-night-pj-n3-pingjiang.jpg",
+        "at": "2026-10-04T22:01:54+08:00"
+      }
+    ],
+    "rating": 5,
+    "finale_done": true
+  },
+  {
+    "id": "seed-pj-002",
+    "token": "seed-j4h2cmaavzp7",
+    "adventure_id": "suzhou-pingjiang-night",
+    "team_name": "雨天备选方案组",
+    "team_size": 4,
+    "unlocked_nodes": [
+      "pj-n1-pagoda",
+      "pj-n2-guanqian",
+      "pj-n3-pingjiang",
+      "pj-n4-kunqu",
+      "pj-n5-ouyuan",
+      "pj-n6-final"
+    ],
+    "solved_nodes": [
+      "pj-n1-pagoda",
+      "pj-n2-guanqian",
+      "pj-n3-pingjiang",
+      "pj-n4-kunqu",
+      "pj-n5-ouyuan",
+      "pj-n6-final"
+    ],
+    "arrived_nodes": [
+      "pj-n1-pagoda",
+      "pj-n2-guanqian",
+      "pj-n3-pingjiang",
+      "pj-n4-kunqu",
+      "pj-n5-ouyuan",
+      "pj-n6-final"
+    ],
+    "hints_used": {
+      "pj-n1-pagoda": 2,
+      "pj-n3-pingjiang": 3,
+      "pj-n4-kunqu": 2
+    },
+    "attempts": {
+      "pj-n3-pingjiang": 3,
+      "pj-n4-kunqu": 1,
+      "pj-n5-ouyuan": 1,
+      "pj-n6-final": 2
+    },
+    "score": 68,
+    "started_at": "2026-10-08T14:45:48+08:00",
+    "finished_at": "2026-10-08T18:51:21+08:00",
+    "elapsed_sec": 14733,
+    "photos": [
+      {
+        "node_id": "pj-n3-pingjiang",
+        "url": "seed://photos/suzhou-pingjiang-night-pj-n3-pingjiang.jpg",
+        "at": "2026-10-08T16:12:48+08:00"
+      }
+    ],
+    "rating": 4,
+    "finale_done": true
+  },
+  {
+    "id": "seed-pj-003",
+    "token": "seed-5cqtgb7yxxuv",
+    "adventure_id": "suzhou-pingjiang-night",
+    "team_name": "平江路摇橹队",
+    "team_size": 1,
+    "unlocked_nodes": [
+      "pj-n1-pagoda",
+      "pj-n2-guanqian",
+      "pj-n3-pingjiang",
+      "pj-n4-kunqu",
+      "pj-n5-ouyuan",
+      "pj-n6-final"
+    ],
+    "solved_nodes": [
+      "pj-n1-pagoda",
+      "pj-n2-guanqian",
+      "pj-n3-pingjiang",
+      "pj-n4-kunqu",
+      "pj-n5-ouyuan",
+      "pj-n6-final"
+    ],
+    "arrived_nodes": [
+      "pj-n1-pagoda",
+      "pj-n2-guanqian",
+      "pj-n3-pingjiang",
+      "pj-n4-kunqu",
+      "pj-n5-ouyuan",
+      "pj-n6-final"
+    ],
+    "hints_used": {
+      "pj-n1-pagoda": 1,
+      "pj-n3-pingjiang": 4,
+      "pj-n5-ouyuan": 2
+    },
+    "attempts": {
+      "pj-n1-pagoda": 1,
+      "pj-n2-guanqian": 3,
+      "pj-n3-pingjiang": 2,
+      "pj-n4-kunqu": 2,
+      "pj-n5-ouyuan": 2,
+      "pj-n6-final": 2
+    },
+    "score": 68,
+    "started_at": "2026-09-23T13:45:24+08:00",
+    "finished_at": "2026-09-23T17:56:22+08:00",
+    "elapsed_sec": 15058,
+    "photos": [
+      {
+        "node_id": "pj-n3-pingjiang",
+        "url": "seed://photos/suzhou-pingjiang-night-pj-n3-pingjiang.jpg",
+        "at": "2026-09-23T16:41:24+08:00"
+      }
+    ],
+    "rating": 5,
+    "finale_done": true
+  },
+  {
+    "id": "seed-pj-004",
+    "token": "seed-fp5aa4k4d7w7",
+    "adventure_id": "suzhou-pingjiang-night",
+    "team_name": "观前街吃饱了",
+    "team_size": 3,
+    "unlocked_nodes": [
+      "pj-n1-pagoda",
+      "pj-n2-guanqian",
+      "pj-n3-pingjiang",
+      "pj-n4-kunqu",
+      "pj-n5-ouyuan",
+      "pj-n6-final"
+    ],
+    "solved_nodes": [
+      "pj-n1-pagoda",
+      "pj-n2-guanqian",
+      "pj-n3-pingjiang",
+      "pj-n4-kunqu",
+      "pj-n5-ouyuan",
+      "pj-n6-final"
+    ],
+    "arrived_nodes": [
+      "pj-n1-pagoda",
+      "pj-n2-guanqian",
+      "pj-n3-pingjiang",
+      "pj-n4-kunqu",
+      "pj-n5-ouyuan"
+    ],
+    "hints_used": {
+      "pj-n2-guanqian": 1,
+      "pj-n3-pingjiang": 1,
+      "pj-n4-kunqu": 4
+    },
+    "attempts": {
+      "pj-n1-pagoda": 2,
+      "pj-n2-guanqian": 1,
+      "pj-n3-pingjiang": 1,
+      "pj-n4-kunqu": 1,
+      "pj-n5-ouyuan": 2
+    },
+    "score": 70,
+    "started_at": "2026-10-14T14:05:44+08:00",
+    "finished_at": "2026-10-14T18:29:50+08:00",
+    "elapsed_sec": 15846,
+    "photos": [
+      {
+        "node_id": "pj-n3-pingjiang",
+        "url": "seed://photos/suzhou-pingjiang-night-pj-n3-pingjiang.jpg",
+        "at": "2026-10-14T17:25:44+08:00"
+      }
+    ],
+    "rating": 5,
+    "finale_done": true
+  },
+  {
+    "id": "seed-pj-005",
+    "token": "seed-ncadhh5638vb",
+    "adventure_id": "suzhou-pingjiang-night",
+    "team_name": "后来才想明白",
+    "team_size": 5,
+    "unlocked_nodes": [
+      "pj-n1-pagoda",
+      "pj-n2-guanqian",
+      "pj-n3-pingjiang",
+      "pj-n4-kunqu",
+      "pj-n5-ouyuan",
+      "pj-n6-final"
+    ],
+    "solved_nodes": [
+      "pj-n1-pagoda",
+      "pj-n2-guanqian",
+      "pj-n3-pingjiang",
+      "pj-n4-kunqu",
+      "pj-n5-ouyuan",
+      "pj-n6-final"
+    ],
+    "arrived_nodes": [
+      "pj-n2-guanqian",
+      "pj-n3-pingjiang",
+      "pj-n4-kunqu",
+      "pj-n5-ouyuan",
+      "pj-n6-final"
+    ],
+    "hints_used": {
+      "pj-n4-kunqu": 4,
+      "pj-n5-ouyuan": 3
+    },
+    "attempts": {
+      "pj-n2-guanqian": 2,
+      "pj-n4-kunqu": 1,
+      "pj-n5-ouyuan": 1
+    },
+    "score": 68,
+    "started_at": "2026-09-26T17:50:46+08:00",
+    "finished_at": "2026-09-26T21:53:09+08:00",
+    "elapsed_sec": 14543,
+    "photos": [
+      {
+        "node_id": "pj-n3-pingjiang",
+        "url": "seed://photos/suzhou-pingjiang-night-pj-n3-pingjiang.jpg",
+        "at": "2026-09-26T18:24:46+08:00"
+      }
+    ],
+    "rating": 5,
+    "finale_done": true
+  },
+  {
+    "id": "seed-pj-006",
+    "token": "seed-exbndmuae9qq",
+    "adventure_id": "suzhou-pingjiang-night",
+    "team_name": "答对才给饭吃",
+    "team_size": 5,
+    "unlocked_nodes": [
+      "pj-n1-pagoda",
+      "pj-n2-guanqian",
+      "pj-n3-pingjiang",
+      "pj-n4-kunqu",
+      "pj-n5-ouyuan",
+      "pj-n6-final"
+    ],
+    "solved_nodes": [
+      "pj-n1-pagoda",
+      "pj-n2-guanqian",
+      "pj-n3-pingjiang",
+      "pj-n4-kunqu",
+      "pj-n5-ouyuan",
+      "pj-n6-final"
+    ],
+    "arrived_nodes": [
+      "pj-n1-pagoda",
+      "pj-n2-guanqian",
+      "pj-n3-pingjiang",
+      "pj-n4-kunqu",
+      "pj-n5-ouyuan",
+      "pj-n6-final"
+    ],
+    "hints_used": {
+      "pj-n2-guanqian": 4,
+      "pj-n3-pingjiang": 1,
+      "pj-n5-ouyuan": 4
+    },
+    "attempts": {
+      "pj-n2-guanqian": 1,
+      "pj-n3-pingjiang": 3,
+      "pj-n5-ouyuan": 2,
+      "pj-n6-final": 2
+    },
+    "score": 64,
+    "started_at": "2026-10-06T21:40:36+08:00",
+    "finished_at": "2026-10-07T01:31:30+08:00",
+    "elapsed_sec": 13854,
+    "photos": [
+      {
+        "node_id": "pj-n3-pingjiang",
+        "url": "seed://photos/suzhou-pingjiang-night-pj-n3-pingjiang.jpg",
+        "at": "2026-10-07T00:24:36+08:00"
+      }
+    ],
+    "rating": 3,
+    "finale_done": true
+  },
+  {
+    "id": "seed-pj-007",
+    "token": "seed-8865s659d83n",
+    "adventure_id": "suzhou-pingjiang-night",
+    "team_name": "随便走走看看",
+    "team_size": 5,
+    "unlocked_nodes": [
+      "pj-n1-pagoda",
+      "pj-n2-guanqian",
+      "pj-n3-pingjiang",
+      "pj-n4-kunqu",
+      "pj-n5-ouyuan",
+      "pj-n6-final"
+    ],
+    "solved_nodes": [
+      "pj-n1-pagoda",
+      "pj-n2-guanqian",
+      "pj-n3-pingjiang",
+      "pj-n4-kunqu",
+      "pj-n5-ouyuan",
+      "pj-n6-final"
+    ],
+    "arrived_nodes": [
+      "pj-n2-guanqian",
+      "pj-n3-pingjiang",
+      "pj-n4-kunqu",
+      "pj-n5-ouyuan"
+    ],
+    "hints_used": {
+      "pj-n1-pagoda": 1,
+      "pj-n2-guanqian": 4,
+      "pj-n4-kunqu": 2,
+      "pj-n5-ouyuan": 3
+    },
+    "attempts": {
+      "pj-n1-pagoda": 1,
+      "pj-n2-guanqian": 2,
+      "pj-n3-pingjiang": 1,
+      "pj-n4-kunqu": 1,
+      "pj-n5-ouyuan": 2,
+      "pj-n6-final": 3
+    },
+    "score": 62,
+    "started_at": "2026-09-21T20:30:03+08:00",
+    "finished_at": "2026-09-21T23:39:56+08:00",
+    "elapsed_sec": 11393,
+    "photos": [
+      {
+        "node_id": "pj-n3-pingjiang",
+        "url": "seed://photos/suzhou-pingjiang-night-pj-n3-pingjiang.jpg",
+        "at": "2026-09-21T21:13:03+08:00"
+      }
+    ],
+    "rating": 4,
+    "finale_done": true
+  },
+  {
+    "id": "seed-pj-008",
+    "token": "seed-g4feuwu8mxwj",
+    "adventure_id": "suzhou-pingjiang-night",
+    "team_name": "队名还没想好",
+    "team_size": 1,
+    "unlocked_nodes": [
+      "pj-n1-pagoda",
+      "pj-n2-guanqian",
+      "pj-n3-pingjiang",
+      "pj-n4-kunqu",
+      "pj-n5-ouyuan",
+      "pj-n6-final"
+    ],
+    "solved_nodes": [
+      "pj-n1-pagoda",
+      "pj-n2-guanqian",
+      "pj-n3-pingjiang",
+      "pj-n4-kunqu",
+      "pj-n5-ouyuan",
+      "pj-n6-final"
+    ],
+    "arrived_nodes": [
+      "pj-n1-pagoda",
+      "pj-n2-guanqian",
+      "pj-n3-pingjiang",
+      "pj-n4-kunqu",
+      "pj-n5-ouyuan",
+      "pj-n6-final"
+    ],
+    "hints_used": {
+      "pj-n2-guanqian": 4,
+      "pj-n3-pingjiang": 2,
+      "pj-n4-kunqu": 4,
+      "pj-n5-ouyuan": 1
+    },
+    "attempts": {
+      "pj-n1-pagoda": 1,
+      "pj-n2-guanqian": 2,
+      "pj-n3-pingjiang": 1,
+      "pj-n4-kunqu": 3,
+      "pj-n5-ouyuan": 1
+    },
+    "score": 60,
+    "started_at": "2026-10-08T15:05:43+08:00",
+    "finished_at": "2026-10-08T18:19:06+08:00",
+    "elapsed_sec": 11603,
+    "photos": [
+      {
+        "node_id": "pj-n3-pingjiang",
+        "url": "seed://photos/suzhou-pingjiang-night-pj-n3-pingjiang.jpg",
+        "at": "2026-10-08T16:40:43+08:00"
+      }
+    ],
+    "rating": 3,
+    "finale_done": true
+  },
+  {
+    "id": "seed-pj-009",
+    "token": "seed-tce2vtf5jeut",
+    "adventure_id": "suzhou-pingjiang-night",
+    "team_name": "高铁一夜游",
+    "team_size": 5,
+    "unlocked_nodes": [
+      "pj-n1-pagoda",
+      "pj-n2-guanqian",
+      "pj-n3-pingjiang",
+      "pj-n4-kunqu",
+      "pj-n5-ouyuan",
+      "pj-n6-final"
+    ],
+    "solved_nodes": [
+      "pj-n1-pagoda",
+      "pj-n2-guanqian",
+      "pj-n3-pingjiang",
+      "pj-n4-kunqu",
+      "pj-n5-ouyuan",
+      "pj-n6-final"
+    ],
+    "arrived_nodes": [
+      "pj-n1-pagoda",
+      "pj-n2-guanqian",
+      "pj-n3-pingjiang",
+      "pj-n4-kunqu",
+      "pj-n5-ouyuan",
+      "pj-n6-final"
+    ],
+    "hints_used": {
+      "pj-n1-pagoda": 1,
+      "pj-n2-guanqian": 1,
+      "pj-n3-pingjiang": 3
+    },
+    "attempts": {
+      "pj-n1-pagoda": 1,
+      "pj-n3-pingjiang": 2,
+      "pj-n4-kunqu": 1,
+      "pj-n5-ouyuan": 3,
+      "pj-n6-final": 2
+    },
+    "score": 72,
+    "started_at": "2026-09-25T20:20:20+08:00",
+    "finished_at": "2026-09-26T01:01:51+08:00",
+    "elapsed_sec": 16891,
+    "photos": [
+      {
+        "node_id": "pj-n3-pingjiang",
+        "url": "seed://photos/suzhou-pingjiang-night-pj-n3-pingjiang.jpg",
+        "at": "2026-09-25T23:34:20+08:00"
+      }
+    ],
+    "rating": 5,
+    "finale_done": true
+  },
+  {
+    "id": "seed-pj-010",
+    "token": "seed-x9wtz5pn54d7",
+    "adventure_id": "suzhou-pingjiang-night",
+    "team_name": "上海出发苏州到",
+    "team_size": 3,
+    "unlocked_nodes": [
+      "pj-n1-pagoda",
+      "pj-n2-guanqian",
+      "pj-n3-pingjiang",
+      "pj-n4-kunqu",
+      "pj-n5-ouyuan",
+      "pj-n6-final"
+    ],
+    "solved_nodes": [
+      "pj-n1-pagoda",
+      "pj-n2-guanqian",
+      "pj-n3-pingjiang",
+      "pj-n4-kunqu",
+      "pj-n5-ouyuan",
+      "pj-n6-final"
+    ],
+    "arrived_nodes": [
+      "pj-n1-pagoda",
+      "pj-n2-guanqian",
+      "pj-n3-pingjiang",
+      "pj-n4-kunqu",
+      "pj-n5-ouyuan"
+    ],
+    "hints_used": {
+      "pj-n1-pagoda": 1,
+      "pj-n4-kunqu": 4
+    },
+    "attempts": {
+      "pj-n1-pagoda": 1,
+      "pj-n3-pingjiang": 1,
+      "pj-n6-final": 2
+    },
+    "score": 72,
+    "started_at": "2026-10-13T17:40:13+08:00",
+    "finished_at": "2026-10-13T21:42:36+08:00",
+    "elapsed_sec": 14543,
+    "photos": [
+      {
+        "node_id": "pj-n3-pingjiang",
+        "url": "seed://photos/suzhou-pingjiang-night-pj-n3-pingjiang.jpg",
+        "at": "2026-10-13T20:09:13+08:00"
+      }
+    ],
+    "rating": 4,
+    "finale_done": true
+  },
+  {
+    "id": "seed-pj-011",
+    "token": "seed-27khx2g6g5c6",
+    "adventure_id": "suzhou-pingjiang-night",
+    "team_name": "拙政园夜游团",
+    "team_size": 4,
+    "unlocked_nodes": [
+      "pj-n1-pagoda",
+      "pj-n2-guanqian",
+      "pj-n3-pingjiang",
+      "pj-n4-kunqu",
+      "pj-n5-ouyuan",
+      "pj-n6-final"
+    ],
+    "solved_nodes": [
+      "pj-n1-pagoda",
+      "pj-n2-guanqian",
+      "pj-n3-pingjiang",
+      "pj-n4-kunqu",
+      "pj-n5-ouyuan",
+      "pj-n6-final"
+    ],
+    "arrived_nodes": [
+      "pj-n1-pagoda",
+      "pj-n2-guanqian",
+      "pj-n3-pingjiang",
+      "pj-n4-kunqu",
+      "pj-n5-ouyuan"
+    ],
+    "hints_used": {
+      "pj-n1-pagoda": 2,
+      "pj-n3-pingjiang": 2
+    },
+    "attempts": {
+      "pj-n1-pagoda": 3,
+      "pj-n2-guanqian": 1,
+      "pj-n3-pingjiang": 2,
+      "pj-n4-kunqu": 2,
+      "pj-n5-ouyuan": 2
+    },
+    "score": 74,
+    "started_at": "2026-10-12T11:10:26+08:00",
+    "finished_at": "2026-10-12T15:49:41+08:00",
+    "elapsed_sec": 16755,
+    "photos": [
+      {
+        "node_id": "pj-n3-pingjiang",
+        "url": "seed://photos/suzhou-pingjiang-night-pj-n3-pingjiang.jpg",
+        "at": "2026-10-12T14:51:26+08:00"
+      }
+    ],
+    "rating": 4,
+    "finale_done": true
+  },
+  {
+    "id": "seed-live-ljz",
+    "token": "seed-558jfzgn6hc5",
+    "adventure_id": "lujiazui-finance",
+    "team_name": "陆家嘴夜跑团",
+    "team_size": 3,
+    "unlocked_nodes": [
+      "ljz-n1-bridge",
+      "ljz-n2-pearl",
+      "ljz-n3-jinmao",
+      "ljz-n4-swfc",
+      "ljz-n5-shanghai-tower",
+      "ljz-n6-green"
+    ],
+    "solved_nodes": [
+      "ljz-n1-bridge",
+      "ljz-n2-pearl",
+      "ljz-n3-jinmao",
+      "ljz-n4-swfc",
+      "ljz-n5-shanghai-tower"
+    ],
+    "arrived_nodes": [
+      "ljz-n1-bridge",
+      "ljz-n2-pearl",
+      "ljz-n3-jinmao",
+      "ljz-n4-swfc",
+      "ljz-n5-shanghai-tower"
+    ],
+    "hints_used": {
+      "ljz-n1-bridge": 1
+    },
+    "attempts": {
+      "ljz-n1-bridge": 1,
+      "ljz-n2-pearl": 1,
+      "ljz-n3-jinmao": 1,
+      "ljz-n4-swfc": 1,
+      "ljz-n5-shanghai-tower": 1
+    },
+    "score": 64,
+    "started_at": "2026-10-16T20:05:00+08:00",
+    "elapsed_sec": 0,
+    "photos": [],
+    "finale_done": false
+  },
+  {
+    "id": "seed-live-bund",
+    "token": "seed-b9dzkaz6yspw",
+    "adventure_id": "bund-architecture-code",
+    "team_name": "外滩看灯的人",
+    "team_size": 2,
+    "unlocked_nodes": [
+      "bund-n1-road",
+      "bund-n2-church",
+      "bund-n3-vertical",
+      "bund-n4-green",
+      "bund-n5-clock",
+      "bund-n6-dome",
+      "bund-n7-minute"
+    ],
+    "solved_nodes": [
+      "bund-n1-road",
+      "bund-n2-church",
+      "bund-n3-vertical",
+      "bund-n4-green",
+      "bund-n5-clock",
+      "bund-n6-dome"
+    ],
+    "arrived_nodes": [
+      "bund-n1-road",
+      "bund-n2-church",
+      "bund-n3-vertical",
+      "bund-n4-green",
+      "bund-n5-clock",
+      "bund-n6-dome"
+    ],
+    "hints_used": {
+      "bund-n1-road": 1
+    },
+    "attempts": {
+      "bund-n1-road": 1,
+      "bund-n2-church": 1,
+      "bund-n3-vertical": 1,
+      "bund-n4-green": 1,
+      "bund-n5-clock": 1,
+      "bund-n6-dome": 1
+    },
+    "score": 78,
+    "started_at": "2026-10-16T20:20:00+08:00",
+    "elapsed_sec": 0,
+    "photos": [
+      {
+        "node_id": "bund-n2-church",
+        "url": "seed://photos/bund-architecture-code-bund-n2-church.jpg",
+        "at": "2026-10-16T20:20:00+08:00"
+      },
+      {
+        "node_id": "bund-n6-dome",
+        "url": "seed://photos/bund-architecture-code-bund-n6-dome.jpg",
+        "at": "2026-10-16T20:20:00+08:00"
+      }
+    ],
+    "finale_done": false
+  },
+  {
+    "id": "seed-live-hfg",
+    "token": "seed-bfg7cysjfw7u",
+    "adventure_id": "hengfu-wutong",
+    "team_name": "梧桐信箱",
+    "team_size": 2,
+    "unlocked_nodes": [
+      "hfg-a1",
+      "hfg-a2",
+      "hfg-a3",
+      "hfg-b1",
+      "hfg-b2"
+    ],
+    "solved_nodes": [
+      "hfg-a1",
+      "hfg-a2",
+      "hfg-a3",
+      "hfg-b1"
+    ],
+    "arrived_nodes": [
+      "hfg-a1",
+      "hfg-a2",
+      "hfg-a3",
+      "hfg-b1"
+    ],
+    "hints_used": {
+      "hfg-a1": 1
+    },
+    "attempts": {
+      "hfg-a1": 1,
+      "hfg-a2": 1,
+      "hfg-a3": 1,
+      "hfg-b1": 1
+    },
+    "score": 48,
+    "started_at": "2026-10-16T21:15:00+08:00",
+    "elapsed_sec": 0,
+    "photos": [],
+    "finale_done": false
+  },
+  {
+    "id": "seed-live-lcx",
+    "token": "seed-yqfvd4e3brdu",
+    "adventure_id": "laochengxiang-yanhuo",
+    "team_name": "夜宵记账组",
+    "team_size": 4,
+    "unlocked_nodes": [
+      "lcx-n1-street",
+      "lcx-n2-wenmiao",
+      "lcx-n3-pavilion",
+      "lcx-n4-bridge"
+    ],
+    "solved_nodes": [
+      "lcx-n1-street",
+      "lcx-n2-wenmiao",
+      "lcx-n3-pavilion"
+    ],
+    "arrived_nodes": [
+      "lcx-n1-street",
+      "lcx-n2-wenmiao",
+      "lcx-n3-pavilion"
+    ],
+    "hints_used": {
+      "lcx-n1-street": 1
+    },
+    "attempts": {
+      "lcx-n1-street": 1,
+      "lcx-n2-wenmiao": 1,
+      "lcx-n3-pavilion": 1
+    },
+    "score": 38,
+    "started_at": "2026-10-16T22:30:00+08:00",
+    "elapsed_sec": 0,
+    "photos": [],
+    "finale_done": false
+  },
+  {
+    "id": "seed-live-pj",
+    "token": "seed-nmbwc24dqh9u",
+    "adventure_id": "suzhou-pingjiang-night",
+    "team_name": "苏州末班车",
+    "team_size": 2,
+    "unlocked_nodes": [
+      "pj-n1-pagoda",
+      "pj-n2-guanqian",
+      "pj-n3-pingjiang"
+    ],
+    "solved_nodes": [
+      "pj-n1-pagoda",
+      "pj-n2-guanqian"
+    ],
+    "arrived_nodes": [
+      "pj-n1-pagoda",
+      "pj-n2-guanqian"
+    ],
+    "hints_used": {
+      "pj-n1-pagoda": 1
+    },
+    "attempts": {
+      "pj-n1-pagoda": 1,
+      "pj-n2-guanqian": 1
+    },
+    "score": 24,
+    "started_at": "2026-10-16T23:10:00+08:00",
+    "elapsed_sec": 0,
+    "photos": [],
+    "finale_done": false
+  }
+]
