@@ -1,7 +1,36 @@
+## 项目速览
+
+携程黑客松作品「都市谜境」。pnpm monorepo + Go 单体：`apps/web`（React 19 + Vite，移动端 H5）构建后由 `apps/server`（Go 1.26 + SQLite）embed 成单二进制。仓库结构、运行方式、环境变量见 `README.md`；产品与体验设计见 `docs/design/`（质量参差，不是硬约束，与代码冲突时以代码和本文件为准）。
+
 ## 开发规范
 
-- 代码注释用中文，简洁有效：写意图与约束，不复述代码。
-- 错误显式处理，输出必要日志。
+- 代码注释用中文，简洁有效：写意图与约束，不复述代码。禁止 `// ====` 之类装饰分隔符。
+- 错误显式处理，输出必要日志（Go 用 `log/slog`；HTTP 错误体统一 `{"error":"中文可读信息"}`）。
+- Go 只用标准库 + `modernc.org/sqlite`；前端新增依赖需轻量且有明确理由。
+- 不写样板测试。只给有风险的纯逻辑留测试（现有：`internal/play` 解锁/计分/终局，`internal/agent` 口令长度与 Held-Karp）。
+- 提交前跑 `pnpm check`。提交信息用中文、简短；行尾必须 LF（`.gitattributes` 已配置，新二进制扩展名要登记）。
+
+## 核心契约（改动前先读）
+
+- **API 契约**：Go `apps/server/internal/model/model.go` ↔ TS `apps/web/src/api/types.ts` / `client.ts`，字段 snake_case。改一边必须同步另一边。
+- **公开视图**（`internal/play/view.go`）：答案、提示正文、碎片、终局口令、POI 真名都不下发；节点答对后才在 `GET /api/sessions/:id` 中披露真名与 `reveals`。不要在前端绕过。
+- **解锁图**：`Unlock{From:""}` 开局解锁；`on_solve` / `on_any_k_of` / `on_arrive`。有 `finale` 的活动里，`kind=final` 节点就是终局地点，它的谜题即终局口令：只能经 `POST /finale` 解开（`/answer` 会返回 409），`AllSolved` 不计它。
+- **不点名、不泄答案**：线索标题、故事、题面不得出现 POI 名或答案；生成流水线的 S6 校验器（T3 / T9 为硬规则）会拒绝发布。
+- **坐标一律 GCJ-02**（携程 / 高德口径）。OSM 底图由 `apps/web/scripts/bake-basemap.mjs` 构建期烘焙并已转换，产物在 `apps/web/public/basemap/`，新增城市需扩 `AREAS` 后重跑。
+- **携程 MCP** 只经 `internal/mcp` 调用（带 SQLite 分级缓存与过期兜底）；`car_rental` 日价不可靠，不展示单价。
+- **种子内容** 在 `apps/server/internal/seed/data/`；种子会话 id / token 必须以 `seed-` 开头（社区统计据此区分），时间写 RFC3339 `+08:00`，加载时会整体平移到"现在"。
+
+## 部署
+
+演示环境：`http://101.200.145.184:5090`，systemd 服务 `metropuzzle-mvp`，目录 `/srv/metropuzzle`（二进制、`.env`、`var/` 数据）。凭据不入库，向队长索取。
+
+- 更新：`CGO_ENABLED=0 GOOS=linux GOARCH=amd64` 交叉编译（先 `pnpm build:web`）→ 上传为 `/srv/metropuzzle/metropuzzle` → `systemctl restart metropuzzle-mvp`。
+- 同机还有一个**无关的** `metropuzzle.service`（`/opt/metropuzzle`，Node，127.0.0.1:4173），名字相近，切勿改动其 unit、用户或目录。
+
+## 哲学
+
+我们要讲的不是"AI 做了个解谜游戏"，而是:
+    把稀缺的、手工的、三个月一季的探险活动策划能力，压缩成分钟级、人人可用的AI 原生能力，并且用携程的交易生态把它变成一门生意。
 
 ## Agent skills
 

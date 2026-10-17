@@ -2,3 +2,6 @@
 
 # Register every new binary extension here (e.g. `*.png binary`), per AGENTS.md.
 *.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
