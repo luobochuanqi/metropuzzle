@@ -198,6 +198,8 @@ export interface AnswerResult {
 export interface HintResult {
   level: number
   text: string
+  /** 该点位已领取的全部正文（含队友领取的） */
+  hints: string[]
   session: Session
 }
 

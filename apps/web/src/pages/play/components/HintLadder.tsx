@@ -54,7 +54,7 @@ export function HintLadder({ open, onClose, used, texts, maxLevel, pending, erro
                 </div>
                 {lit ? (
                   <p className="hl-rung__text" data-last={last || undefined}>
-                    {texts[i] ?? '这一级已在队友的设备上领取过，刷新页面即可看到正文。'}
+                    {texts[i] ?? '队友已领取这一级，正在同步正文…'}
                   </p>
                 ) : (
                   <>

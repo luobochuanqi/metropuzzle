@@ -30,7 +30,6 @@ export function Component() {
   const [hintOpen, setHintOpen] = useState(false)
   const [hintPending, setHintPending] = useState(false)
   const [hintError, setHintError] = useState<string>()
-  const [hintTexts, setHintTexts] = useState<string[]>([])
   const [memoryBusy, setMemoryBusy] = useState(false)
   const memoryInput = useRef<HTMLInputElement>(null)
 
@@ -58,10 +57,16 @@ export function Component() {
     setLive(undefined)
   }, [nodeId, sid])
 
-  // 队友可能已在另一台设备领过提示：进入时回显
-  useEffect(() => {
-    setHintTexts(data?.hints[nodeId] ?? [])
-  }, [data, nodeId])
+  const hintTexts = data?.hints[nodeId] ?? []
+
+  // 队友可能已在另一台设备领过提示：打开提示面板时拉一次最新状态，直接显示队友看过的正文
+  const openHints = () => {
+    setHintOpen(true)
+    api
+      .play(sid)
+      .then((fresh) => setLive(fresh))
+      .catch(() => {})
+  }
 
   // override：自我声明类任务点按钮时直接把值传进来，setState 来不及反映到闭包
   const submit = async (override?: string) => {
@@ -100,12 +105,8 @@ export function Component() {
     setHintError(undefined)
     try {
       const res = await api.hint(sid, nodeId)
-      setHintTexts((prev) => {
-        const next = [...prev]
-        next[res.level - 1] = res.text
-        return next
-      })
-      setLive({ ...data, session: res.session })
+      const texts = res.hints ?? [...hintTexts.slice(0, res.level - 1), res.text]
+      setLive({ ...data, session: res.session, hints: { ...data.hints, [nodeId]: texts } })
     } catch (e) {
       setHintError(e instanceof Error ? e.message : '网络异常')
     } finally {
@@ -264,7 +265,7 @@ export function Component() {
 
         {task && !success ? (
           <div className="tp-dock__acts">
-            <button type="button" className="tp-hint" onClick={() => setHintOpen(true)}>
+            <button type="button" className="tp-hint" onClick={openHints}>
               <Lightbulb size={18} weight="fill" />
               提示 <small>{data.session.hints_used[node.id] ?? 0}/{task.hints_count || 4}</small>
             </button>

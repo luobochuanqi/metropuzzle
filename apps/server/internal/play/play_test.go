@@ -84,3 +84,27 @@ func TestRegionUnlockFlow(t *testing.T) {
 		t.Fatalf("finale: %v %+v solved=%v", err, fr, s.Solved)
 	}
 }
+
+// 组队共用一个会话：队友领过的提示正文，另一台设备领下一级时要一并带回，进入页面时也能回显。
+func TestHintTextsSharedWithTeammates(t *testing.T) {
+	a := &model.Adventure{Nodes: []model.Node{{ID: "a1", Kind: model.KindCheckpoint, Points: 10,
+		Task: &model.Task{Answer: model.Answer{Type: "text", Value: "a1"}, Hints: []string{"h1", "h2", "h3", "h4"}}}},
+		Unlocks: []model.Unlock{{To: "a1", Condition: model.OnSolve}}}
+	s := NewSession(a, "s", "t", "队", 2, time.Now())
+
+	// 队友在自己的设备上领了第 1 级
+	if _, err := Hint(a, s, "a1"); err != nil {
+		t.Fatal(err)
+	}
+	if got := StateOf(a, s).Hints["a1"]; !slices.Equal(got, []string{"h1"}) {
+		t.Fatalf("state hints after teammate = %v", got)
+	}
+	// 我在另一台设备领第 2 级：两级正文都要回来
+	r, err := Hint(a, s, "a1")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if r.Level != 2 || r.Text != "h2" || !slices.Equal(r.Hints, []string{"h1", "h2"}) {
+		t.Fatalf("hint result = %+v", r)
+	}
+}

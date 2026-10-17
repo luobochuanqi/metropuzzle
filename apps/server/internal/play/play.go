@@ -245,8 +245,10 @@ func CheckMemory(a *model.Adventure, s *model.Session, nodeID string) error {
 }
 
 type HintResult struct {
-	Level   int            `json:"level"`
-	Text    string         `json:"text"`
+	Level int    `json:"level"`
+	Text  string `json:"text"`
+	// Hints 该点位已领取的全部正文：队友可能在别的设备上领过前几级，一并带回，客户端不必再拼
+	Hints   []string       `json:"hints"`
 	Session *model.Session `json:"session"`
 }
 
@@ -260,7 +262,7 @@ func Hint(a *model.Adventure, s *model.Session, nodeID string) (*HintResult, err
 	}
 	s.HintsUsed[nodeID]++
 	lv := s.HintsUsed[nodeID]
-	return &HintResult{Level: lv, Text: n.Task.Hints[lv-1], Session: s}, nil
+	return &HintResult{Level: lv, Text: n.Task.Hints[lv-1], Hints: n.Task.Hints[:lv], Session: s}, nil
 }
 
 type FinaleResult struct {
