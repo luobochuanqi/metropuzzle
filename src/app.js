@@ -7,8 +7,10 @@ import { enqueue, listQueue, removeQueued, savePhoto, listPhotos, deletePhoto } 
 import { unfoldMap, relativeDirection } from './map.js';
 import { streetMap, mountStreetMaps } from './street-map.js';
 import { icon } from './icons.js';
+import { placeImage, placeImageCredits, handlePlaceImageError } from './place-image.js';
 
 const app = document.querySelector('#app');
+app.addEventListener('error',handlePlaceImageError,true);
 const announcer = document.querySelector('#announcer');
 let storage;
 try { storage = localStorage; } catch { storage = { getItem: () => null, setItem() { throw new Error('浏览器存储不可用'); } }; }
@@ -148,7 +150,7 @@ function detailScreen() {
   return `<div class="detail-cover">${cover(item.themeId)}<span class="cover-caption">AI 主题意象 · 以现场景观为准</span><span class="detail-cover-tag">${icon(item.themeId)}${e(item.themeName)}</span></div><div class="detail-intro"><div class="tag-row"><span class="tag">${e(labelFormat(item.format))}</span><span>${icon('user')}单人探索</span></div>${title(item.title,item.subtitle || item.summary)}${routeFacts(item)}</div>
     <div class="detail-map"><div class="map-heading">${icon('route')}你的探索地图<span>公开地点 · 自由顺序</span></div>${streetMap(pub,{pathIds:pub.map((s) => s.id)})}</div>
     <section class="story-block"><h2>故事从这里开始</h2><p>${e(item.intro || item.summary)}</p></section>
-    <section><div class="section-heading"><h2>开始就能去的地点</h2><span>${pub.length} 处 · 顺序由你</span></div><div class="plain-list">${pub.map((s,i) => `<div class="plain-row"><span class="row-no">${i+1}</span><span><strong>${e(s.name)}</strong><small>${e(s.address || s.area)}</small></span>${s.id===item.recommendedStartId?'<span class="tag">推荐起点</span>':''}</div>`).join('')}</div><p class="quiet">其余地点按线索解锁，最终地点需要综合推理。</p></section>
+    <section><div class="section-heading"><h2>开始就能去的地点</h2><span>${pub.length} 处 · 顺序由你</span></div><div class="plain-list">${pub.map((s,i) => `<div class="plain-row">${placeImage(s)}<span><strong>${e(s.name)}</strong><small>${e(s.address || s.area)}</small></span>${s.id===item.recommendedStartId?'<span class="tag">推荐起点</span>':''}</div>`).join('')}</div>${placeImageCredits(pub)}<p class="quiet">其余地点按线索解锁，最终地点需要综合推理。</p></section>
     <details class="details-block"><summary>玩法、来源与出行说明</summary><p>仅与固定景观、人文信息和你自己的观察互动。无需询问路人、购买商品或联系工作人员。</p><p>可使用三级提示和答案解析；摄影为自主记录，也可用文字题继续。不会核验 GPS，不将答对等同于真实到访。</p><p>距离和时间为估算，不含往返起点。当前点位来自公开资料核对，开放与预约情况以现场为准。</p>${item.scopeNotice?`<p>${e(item.scopeNotice)}</p>`:''}${item.selectionNotice?`<p>${e(item.selectionNotice)}</p>`:''}<p>剧情为虚构创作。${item.source==='ai-assisted' ? '内容包含模型生成的叙事。' : '当前使用精选谜题与规则规划。'}</p></details>
     <div class="actionbar">${button('开始探索','start')}${button('演示体验','demo-start','secondary')}</div>`;
 }
@@ -200,10 +202,11 @@ function boardScreen() {
   const directionPath=[...visible].sort((a,b)=>b.coordinates.lat-a.coordinates.lat || a.coordinates.lng-b.coordinates.lng).map(s=>s.id);
   return `<div class="tag-row"><span class="tag">${e(game.route.themeName)}</span><span>${game.playMode==='demo'?'演示体验':'单人探索'}</span></div>${title(game.route.title)}<div class="progress-line"><span>${game.solved.length} / ${game.route.stops.length} 处已完成${game.route.format==='score_rogaine'?` · ${engine.calculateScore(game).total} 分`:''}</span><span>${e(labelFormat(game.route.format))}</span></div><div class="progress-track"><span style="width:${game.solved.length/game.route.stops.length*100}%"></span></div>
     <section class="board-map direction-board street-board" aria-label="探索街道地图"><div class="direction-map-heading"><span>${icon('compass')}探索地图</span><small>点选地点，自由探索</small></div>${streetMap(visible,{solvedIds:game.solved.map((s) => s.id),pathIds:directionPath,interactive:true,selectionOnly:true,selectedId:selected?.id,overlayCard:true})}
-      ${selected?`<div class="direction-place-card"><div class="direction-place-copy"><span class="direction-place-status">${solved(game,selected.id)?'已完成':'待探索'}<i></i>${direction==='参照点'?'方位参照点':e(direction)}</span><h2>${e(selected.name)}</h2><p>${direction==='参照点'?'以此为参照，查看其他地点的方位':`相对${e(reference.name)}`}</p></div><button class="direction-open" data-point="${e(selected.id)}" aria-label="查看${e(selected.name)}">${icon('arrow')}<span>查看地点</span></button></div>`:''}
+      ${selected?`<div class="direction-place-card">${placeImage(selected)}<div class="direction-place-copy"><span class="direction-place-status">${solved(game,selected.id)?'已完成':'待探索'}<i></i>${direction==='参照点'?'方位参照点':e(direction)}</span><h2>${e(selected.name)}</h2><p>${direction==='参照点'?'以此为参照，查看其他地点的方位':`相对${e(reference.name)}`}</p></div><button class="direction-open" data-point="${e(selected.id)}" aria-label="查看${e(selected.name)}">${icon('arrow')}<span>查看地点</span></button></div>`:''}
     </section>
     <div class="section-heading"><h2>选择下一处</h2><button class="text-button" data-nav="clues">${icon('book')}线索手记</button></div>
-    <div class="point-list">${visible.map((s) => `<button class="point-row ${solved(game,s.id)?'done':''}" data-point="${e(s.id)}"><span class="point-symbol">${icon(solved(game,s.id)?'check':'pin')}</span><span><strong>${e(s.name)}</strong><small>${solved(game,s.id)?'已完成 · 回看答案与原理':e(s.address)}</small></span>${s.id===game.route.recommendedStartId&&!game.solved.length?'<span class="tag">推荐</span>':icon('arrow')}</button>`).join('')}</div>
+    <div class="point-list">${visible.map((s) => `<button class="point-row ${solved(game,s.id)?'done':''}" data-point="${e(s.id)}">${placeImage(s)}<span><strong>${e(s.name)}</strong><small>${solved(game,s.id)?'已完成 · 回看答案与原理':e(s.address)}</small></span>${s.id===game.route.recommendedStartId&&!game.solved.length?'<span class="tag">推荐</span>':icon('arrow')}</button>`).join('')}</div>
+    ${placeImageCredits(visible)}
     ${canFinale(game)?`<section class="finale-entry"><span>${icon('flag')}</span><div><h2>线索已集齐</h2><p>将城市的细节拼在一起，找出最终地点。</p></div>${button('综合推理','begin-finale')}</section>`:''}
     ${locked.length?`<div class="locked-list">${locked.map((s) => `<div class="locked-row">${icon('lock')}<div><strong>${e(s.lockedLabel || '隐藏地点')}</strong><p>${e(dependencyLabel(game,s))}</p></div></div>`).join('')}</div>`:''}
     <div class="board-actions"><button class="text-button" data-nav="services">${icon('ticket')}旅途服务</button><button class="text-button" data-action="replay-map">${icon('route')}展开地图</button><button class="text-button" data-nav="photos">${icon('camera')}照片</button></div>`;
@@ -211,7 +214,7 @@ function boardScreen() {
 function storyScreen() {
   const game=active(),stop=currentStop(); if (!game||!stop) return boardScreen();
   const isDone=solved(game,stop.id);
-  return `<span class="eyebrow">${e(stop.area)} · ${isDone?'已收集线索':'地点手记'}</span>${title(stop.name)}<p class="location-line">${icon('pin')}${e(stop.address)}</p><div class="story-illustration">${icon(game.route.themeId)}<span>${e(stop.name)}</span><i></i></div><section class="story-block"><h2>${isDone?'你读懂的城市细节':'留意眼前的细节'}</h2><p>${e(stop.story || stop.description)}</p>${stop.description && stop.story!==stop.description?`<details><summary>了解这个地点</summary><p>${e(stop.description)}</p></details>`:''}</section>
+  return `<span class="eyebrow">${e(stop.area)} · ${isDone?'已收集线索':'地点手记'}</span>${title(stop.name)}<p class="location-line">${icon('pin')}${e(stop.address)}</p>${placeImage(stop,{hero:true})}<section class="story-block"><h2>${isDone?'你读懂的城市细节':'留意眼前的细节'}</h2><p>${e(stop.story || stop.description)}</p>${stop.description && stop.story!==stop.description?`<details><summary>了解这个地点</summary><p>${e(stop.description)}</p></details>`:''}</section>
     <a class="navigation-link" href="https://uri.amap.com/search?keyword=${encodeURIComponent(`${stop.name} ${stop.address}`)}&city=${encodeURIComponent('上海')}" target="_blank" rel="noopener noreferrer">${icon('pin')}打开地图导航${icon('arrow')}</a>
     <p class="quiet">在安全的公共空间观察。无需定位签到或进入收费区域。</p><div class="actionbar">${button(isDone?'查看线索':'开始观察','open-task')}${button('返回地图','back-map','secondary')}</div>`;
 }

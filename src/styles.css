@@ -1118,38 +1118,6 @@ input::placeholder {
   height:17px;
   margin-top:3px
 }
-.story-illustration {
-  height:200px;
-  border-top:1px solid var(--border);
-  border-bottom:1px solid var(--border);
-  margin:28px 0;
-  position:relative;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:32px;
-  overflow:hidden
-}
-.story-illustration>.icon {
-  width:100px;
-  height:100px;
-  stroke-width:.7;
-  color:var(--thread-color)
-}
-.story-illustration>span {
-  writing-mode:vertical-rl;
-  font:500 22px/1.5 var(--display);
-  letter-spacing:.15em
-}
-.story-illustration i {
-  position:absolute;
-  width:180%;
-  height:1px;
-  background:var(--border);
-  transform:rotate(-12deg);
-  top:55%;
-  z-index:-1
-}
 .navigation-link {
   display:flex;
   align-items:center;
