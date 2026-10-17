@@ -191,6 +191,39 @@ h1 { font-weight:700; letter-spacing:-.025em; }
 .modal { border-radius:20px; }
 :root.sunlight .city-hero::after { background:rgb(0 25 30 / .75); }
 :root.sunlight .quiet,:root.sunlight small,:root.sunlight .card-topline { color:#333; }
+/* 手绘地图保留独立纸色，插画和地点标签分别处理，文字不做噪声变形。 */
+.board-map.sketch-board { padding:0; background:#f6f0df; border-color:#dcd5bd; border-radius:20px; box-shadow:0 5px 18px rgb(104 89 60 / .05); }
+.sketch-map-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:17px 22px; background:#fbf8ee; border-bottom:1px solid #e3dcc6; }
+.sketch-map-heading>span { display:flex; align-items:center; gap:8px; color:#3d6559; font-size:15px; font-weight:650; }
+.sketch-map-heading .icon { width:19px; height:19px; }
+.sketch-map-heading small { color:#8a816b; font-size:12px; }
+.map-svg.handdrawn-map { display:block; background:#f6f0df; }
+.handdrawn-map .map-name { font-size:18px; font-weight:600; fill:#3f5548; }
+.sketch-heading text { font-size:11px; letter-spacing:1.5px; fill:#72664e; font-weight:550; }
+.sketch-compass text { font-size:12px; fill:#5b7667; }
+.sketch-caption { font-size:11px; fill:#827961; }
+.sketch-number { font-size:16px; font-family:var(--body); font-weight:650; }
+.sketch-trail { stroke-dasharray:.01 .018; }
+.sketch-legend { display:flex; gap:22px; align-items:center; justify-content:center; padding:13px 18px; border-top:1px solid #e3dcc6; background:#fbf8ee; color:#7c745f; font-size:12px; }
+.sketch-legend>span { display:flex; gap:7px; align-items:center; }
+.legend-pin { width:11px; height:11px; border:1.5px solid #567d6b; border-radius:50%; background:#fffaf0; }
+.legend-pin.done { background:#367b6b; }
+.legend-trail { width:20px; border-top:2px dashed #b0785c; }
+.handdrawn-map .map-node .map-hit { width:176px; height:140px; stroke:transparent; pointer-events:all; }
+.handdrawn-map .map-node a:focus-visible { outline:none; }
+.handdrawn-map .map-node a:focus-visible .map-hit { stroke:#216d5e; stroke-width:2; stroke-dasharray:4 4; fill:rgb(255 255 255 / .3); }
+.handdrawn-map .landmark-drawing { transition:transform .18s ease; }
+.handdrawn-map a:hover .landmark-drawing { transform:translateY(-3px); }
+.handdrawn-map a:hover .sketch-label path:last-of-type { stroke:#6e927d; stroke-width:1.8; }
+.unfold-stage { aspect-ratio:640/540; }
+.unfold-done .sketch-trail { stroke-dasharray:.01 .018; }
+.profile-map .handdrawn-map { margin-top:0; }
+:root.sunlight .sketch-map-heading small,:root.sunlight .sketch-legend { color:#3e4939; }
+:root.sunlight .sketch-caption { fill:#4a4a37; }
+@media (prefers-reduced-motion:reduce) {
+  .handdrawn-map .landmark-drawing { transition:none; }
+  .handdrawn-map a:hover .landmark-drawing { transform:none; }
+}
 @media (max-width:900px) {
   .shelf-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
   .card-cover { height:190px; }
@@ -305,4 +338,9 @@ h1 { font-weight:700; letter-spacing:-.025em; }
   .stage-list { padding:6px 18px; }
   .stage-list li { gap:14px; }
   .stage-list strong { font-size:14px; }
+  .sketch-map-heading { padding:14px 15px; gap:8px; }
+  .sketch-map-heading>span { font-size:13px; gap:6px; }
+  .sketch-map-heading small { font-size:10px; }
+  .sketch-legend { gap:18px; padding:12px; font-size:10px; }
+  .handdrawn-map .map-name { font-size:18px; }
 }
