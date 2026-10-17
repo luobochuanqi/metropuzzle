@@ -1,40 +1,50 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { layoutMapStops, mapSvg } from '../src/map.js';
+import { mapPositions, layoutMapStops, mapSvg, relativeDirection } from '../src/map.js';
 import { STOPS } from '../src/data.js';
 
-test('密集地点的插画与双行名称不重叠、不越界，排布可重复',()=>{
-  const clustered=Array.from({length:9},(_,i)=>({...STOPS.peace,id:`point-${i}`}));
-  const points=layoutMapStops(clustered);
-  assert.deepEqual(points,layoutMapStops(clustered));
-  assert.equal(new Set(points.map(p=>p.stop.id)).size,9);
-  points.forEach((a,i)=>{
-    assert.ok(a.x-88>=0 && a.x+88<=640 && a.y-76>=65 && a.y+64<515);
-    points.slice(i+1).forEach(b=>assert.ok(Math.abs(a.x-b.x)>=176 || Math.abs(a.y-b.y)>=140));
+test('地点保持真实相对方位；名称避让和紧凑模式不移动坐标',()=>{
+  const stops=[STOPS.bridge,STOPS.peace,STOPS.customs,STOPS.hsbc];
+  const raw=mapPositions(stops), labeled=layoutMapStops(stops), compact=layoutMapStops(stops,{compact:true});
+  raw.forEach((a,i)=>{
+    assert.equal(labeled[i].x,a.x);assert.equal(labeled[i].y,a.y);
+    assert.equal(compact[i].x,a.x);assert.equal(compact[i].y,a.y);
+    raw.slice(i+1).forEach(b=>{
+      assert.equal(Math.sign(a.x-b.x),Math.sign(a.stop.coordinates.lng-b.stop.coordinates.lng));
+      assert.equal(Math.sign(a.y-b.y),-Math.sign(a.stop.coordinates.lat-b.stop.coordinates.lat));
+    });
   });
-  const bund=layoutMapStops([STOPS.bridge,STOPS.peace,STOPS.customs,STOPS.hsbc]);
-  assert.ok(bund[0].y<bund[3].y,'外白渡桥仍位于南侧建筑的上方');
+  assert.deepEqual(mapPositions([]),[]);
+  assert.deepEqual(layoutMapStops(stops),labeled);
 });
 
-test('紧凑档案地图避让重叠编号，所有坐标有限且在画布内',()=>{
-  const stops=Array.from({length:22},(_,i)=>({...STOPS.peace,id:`point-${i}`}));
-  const points=layoutMapStops(stops,{compact:true});
+test('密集地点只避让名称，名称不重叠或越界，不伪造地点位置',()=>{
+  const stops=Array.from({length:9},(_,i)=>({...STOPS.peace,id:`point-${i}`,name:'上海历史建筑地点名称'}));
+  const points=layoutMapStops(stops);
   points.forEach((a,i)=>{
-    assert.ok(Number.isFinite(a.x)&&Number.isFinite(a.y));
-    assert.ok(a.x>=50&&a.x<=590&&a.y>=80&&a.y<=470);
-    points.slice(i+1).forEach(b=>assert.ok(Math.hypot(a.x-b.x,a.y-b.y)>39));
+    assert.equal(a.x,320);assert.equal(a.y,270);
+    const r=a.label;assert.ok(r.x>=20 && r.x+r.width<=620 && r.y>=82 && r.y+r.height<=492);
+    points.slice(i+1).forEach(b=>{
+      const s=b.label;assert.ok(r.x+r.width<=s.x || s.x+s.width<=r.x || r.y+r.height<=s.y || s.y+s.height<=r.y);
+    });
   });
-  assert.deepEqual(layoutMapStops([]),[]);
 });
 
-test('手绘地图仅渲染传入的公开地点，保留点击和完成状态并转义文本',()=>{
+test('方位以指定地点为参照，覆盖八方向和同一点',()=>{
+  const origin={coordinates:{lng:121,lat:31}};
+  const offsets=[[0,1,'北'],[1,1,'东北'],[1,0,'东'],[1,-1,'东南'],[0,-1,'南'],[-1,-1,'西南'],[-1,0,'西'],[-1,1,'西北']];
+  for(const [lng,lat,name] of offsets) assert.equal(relativeDirection(origin,{coordinates:{lng:121+lng*.001,lat:31+lat*.001}}),`${name}侧`);
+  assert.equal(relativeDirection(origin,origin),'参照点');
+});
+
+test('方位图只包含公开地点，并保留选择、完成状态和转义',()=>{
   const stop={...STOPS.peace,name:'<script>地点&名称</script>'};
-  const svg=mapSvg([stop],{interactive:true,solvedIds:['peace'],pathIds:['peace','secret-point']});
-  assert.match(svg,/data-point="peace"/);
+  const svg=mapSvg([stop],{interactive:true,selectionOnly:true,selectedId:'peace',solvedIds:['peace'],pathIds:['peace','secret-point']});
+  assert.match(svg,/data-map-select="peace"/);
+  assert.match(svg,/aria-pressed="true"/);
   assert.match(svg,/map-node-done/);
   assert.match(svg,/，已完成/);
   assert.match(svg,/&lt;script&gt;/);
-  assert.doesNotMatch(svg,/<script>|secret-point|NaN|Infinity/);
-  const next=mapSvg([stop]);
-  assert.notEqual(svg.match(/id="([^"]+)-grain"/)[1],next.match(/id="([^"]+)-grain"/)[1]);
+  assert.doesNotMatch(svg,/<script>|secret-point|NaN|Infinity|当前位置/);
+  assert.match(mapSvg([STOPS.peace],{interactive:true}),/data-point="peace"/);
 });

@@ -4,7 +4,7 @@ import { getOfficialAdventures, planAdventure } from './adventure.js';
 import { STORAGE_KEY, loadProgress, saveProgress } from './storage.js';
 import { request, generateStream } from './api.js';
 import { enqueue, listQueue, removeQueued, savePhoto, listPhotos, deletePhoto } from './offline.js';
-import { mapSvg, unfoldMap } from './map.js';
+import { mapSvg, unfoldMap, relativeDirection } from './map.js';
 import { icon } from './icons.js';
 
 const app = document.querySelector('#app');
@@ -44,6 +44,7 @@ let photoUrls = [];
 let rating = null;
 let serviceError = '';
 let serviceTarget = '';
+let mapSelectedId = '';
 let serviceKind = '';
 let serviceRequest = 0;
 let apiReady = false;
@@ -185,8 +186,14 @@ function boardScreen() {
   const game=active(); if (!game) return empty('还没有开始探索','选一条感兴趣的活动，从任意公开地点开始。');
   if (game.completedAt) return resultScreen(game);
   const visible=engine.availableStops(game); const locked=game.route.stops.filter((s) => !engine.isUnlocked(game,s.id));
+  const selected=visible.find(s=>s.id===mapSelectedId) || visible.find(s=>!solved(game,s.id)) || visible[0];
+  const reference=visible.find(s=>s.id===game.route.recommendedStartId) || visible[0];
+  const direction=selected&&reference?relativeDirection(reference,selected):'';
+  const directionPath=[...visible].sort((a,b)=>b.coordinates.lat-a.coordinates.lat || a.coordinates.lng-b.coordinates.lng).map(s=>s.id);
   return `<div class="tag-row"><span class="tag">${e(game.route.themeName)}</span><span>${game.playMode==='demo'?'演示体验':'单人探索'}</span></div>${title(game.route.title)}<div class="progress-line"><span>${game.solved.length} / ${game.route.stops.length} 处已完成${game.route.format==='score_rogaine'?` · ${engine.calculateScore(game).total} 分`:''}</span><span>${e(labelFormat(game.route.format))}</span></div><div class="progress-track"><span style="width:${game.solved.length/game.route.stops.length*100}%"></span></div>
-    <div class="board-map sketch-board"><div class="sketch-map-heading"><span>${icon('compass')}探索手绘图</span><small>点按地标，翻开线索</small></div>${mapSvg(visible,{solvedIds:game.solved.map((s) => s.id),pathIds:game.solved.map((s) => s.id),interactive:true})}<div class="sketch-legend"><span><i class="legend-pin"></i>待探索</span><span><i class="legend-pin done"></i>已完成</span><span><i class="legend-trail"></i>探索足迹</span></div></div>
+    <section class="board-map direction-board" aria-label="探索方位指引"><div class="direction-map-heading"><span>${icon('compass')}探索方位</span><small>点选地点，自由探索</small></div>${mapSvg(visible,{solvedIds:game.solved.map((s) => s.id),pathIds:directionPath,interactive:true,selectionOnly:true,selectedId:selected?.id})}
+      ${selected?`<div class="direction-place-card"><div class="direction-place-copy"><span class="direction-place-status">${solved(game,selected.id)?'已完成':'待探索'}<i></i>${direction==='参照点'?'方位参照点':e(direction)}</span><h2>${e(selected.name)}</h2><p>${direction==='参照点'?'以此为参照，查看其他地点的方位':`相对${e(reference.name)}`}</p></div><button class="direction-open" data-point="${e(selected.id)}" aria-label="查看${e(selected.name)}">${icon('arrow')}<span>查看地点</span></button></div>`:''}
+    </section>
     <div class="section-heading"><h2>选择下一处</h2><button class="text-button" data-nav="clues">${icon('book')}线索手记</button></div>
     <div class="point-list">${visible.map((s) => `<button class="point-row ${solved(game,s.id)?'done':''}" data-point="${e(s.id)}"><span class="point-symbol">${icon(solved(game,s.id)?'check':'pin')}</span><span><strong>${e(s.name)}</strong><small>${solved(game,s.id)?'已完成 · 回看答案与原理':e(s.address)}</small></span>${s.id===game.route.recommendedStartId&&!game.solved.length?'<span class="tag">推荐</span>':icon('arrow')}</button>`).join('')}</div>
     ${canFinale(game)?`<section class="finale-entry"><span>${icon('flag')}</span><div><h2>线索已集齐</h2><p>将城市的细节拼在一起，找出最终地点。</p></div>${button('综合推理','begin-finale')}</section>`:''}
@@ -501,8 +508,15 @@ app.addEventListener('click',async(event) => {
   if(nav){event.preventDefault();const next=nav.dataset.nav;if(screen==='generating'&&busy)generationController?.abort();go(next);if(next==='services')loadServices();if(next==='hall')loadMe();return;}
   const slice=event.target.closest('[data-time-slice]');if(slice){shelfSlice=slice.dataset.timeSlice;eventLog('time_slice_change',{sort:shelfSlice});render();return;}
   const adventure=event.target.closest('[data-adventure]');if(adventure){openAdventure(adventure.dataset.adventure);return;}
+  const selection=event.target.closest('[data-map-select]');
+  if(selection){
+    event.preventDefault();
+    const stop=active()&&engine.availableStops(active()).find(s=>s.id===selection.dataset.mapSelect);
+    if(stop){mapSelectedId=stop.id;render();[...app.querySelectorAll('[data-map-select]')].find(el=>el.dataset.mapSelect===stop.id)?.focus({preventScroll:true});announce(`已选择${stop.name}`);}
+    return;
+  }
   const point=event.target.closest('[data-point]');
-  if(point){event.preventDefault();if(active()&&engine.isUnlocked(active(),point.dataset.point)){applyGame(engine.selectStop(active(),point.dataset.point));go('story');}return;}
+  if(point){event.preventDefault();if(active()&&engine.isUnlocked(active(),point.dataset.point)){mapSelectedId=point.dataset.point;applyGame(engine.selectStop(active(),point.dataset.point));go('story');}return;}
   const record=event.target.closest('[data-record]');if(record){viewing=progress.history.find((g) => gameKey(g)===record.dataset.record);go('record');return;}
   const session=event.target.closest('[data-session]');if(session){try{const data=await request(`/api/sessions/${session.dataset.session}`);applySession(data.session);go('board');}catch(error){notice=error.message;render();}return;}
   const ratingButton=event.target.closest('[data-rating]');if(ratingButton){saveRating(Number(ratingButton.dataset.rating));return;}
@@ -540,6 +554,7 @@ app.addEventListener('click',async(event) => {
   else if(action==='confirm-photo'){dialog=null;await mutate('proof',{nodeId:pendingPhoto.nodeId,kind:'self_reported',confirmed:true,photoId:pendingPhoto.id});pendingPhoto=null;}
 });
 document.addEventListener('keydown',(event) => {
+  if(event.key===' '&&event.target.closest('[data-map-select]')){event.preventDefault();event.target.closest('[data-map-select]').dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true}));return;}
   if(screen==='unfold'&&event.key==='Escape'){animation?.skip();return;}
   if(!dialog)return;
   if(event.key==='Escape'){dialog=null;render();}
