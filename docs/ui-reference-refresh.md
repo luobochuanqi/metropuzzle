@@ -70,3 +70,16 @@ A premium editorial travel photograph of a quiet Shanghai lane with charming old
 - 验证：130 项测试通过，37 个 JavaScript 文件语法检查通过；新增真实方位不变、9 个密集地名避让、八方向判断、公开信息与状态检查。
 - 浏览器验证：1280px 桌面、390px 和 320px 手机宽度，无横向溢出；点选更新卡片，Enter/空格选择，详情跳转、返回、完成状态回看正常。没有观察到控制台警告或错误。使用独立 `localhost:4173` 测试存档，未重置用户存档。
 - 截图：[方位图预览](qa/direction-map-preview.png)、[完整桌面](qa/direction-map-desktop.png)、[手机](qa/direction-map-mobile.png)。
+
+## 首页风景杂志版更新（2026-10-17）
+- 参考用户提供的 GlobalTrails 风格截图，将首屏改为大幅上海江岸背景、左下方大标题、右侧精选活动卡片，以及下方衔接的白色圆角内容区；整体保留现有青绿体系。
+- 桌面首页导航放入顶部，手机保留底部导航。手机上精选卡片并排展示；保留定制、继续上次探索、原有活动列表和出发时间排序入口。
+- 精选卡片读取现有活动数据，点击进入活动详情；不添加虚构评分、席位、社交人数或旅游预订承诺。
+- 首页样式独立放在 `src/home.css`，地图与解谜页面不使用首页样式。离线缓存升级为 v8，并包含新样式及背景。
+- 背景采用内置 `image_gen` 生成，未使用 CLI。项目文件为 [home-riverside.jpg](../public/covers/home-riverside.jpg)，从原始 PNG 转换为 JPEG（质量 82，像素不变）。页面标注为 AI 主题意象，作为装饰，不作谜题依据。原始生成图保留在 Codex 生成目录。
+- 验证：130 项测试全部通过，37 个 JavaScript 文件语法检查通过。浏览器检查 1280px 桌面、390px 与 320px 手机宽度，图片加载正常、无横向溢出。已实测顶部精选区导航、时间排序、精选详情、定制入口、继续已有探索。未重置用户存档。
+- 截图：[首页预览](qa/editorial-home-preview.png)、[完整桌面](qa/editorial-home-desktop.png)、[手机](qa/editorial-home-mobile.png)。
+
+### 首页背景生成提示词
+
+Use case: photorealistic-natural. Asset type: wide landscape photograph for the hero background of a sophisticated Shanghai city exploration website. Create a new editorial travel photograph, not a website mockup. Scene: a tranquil Shanghai Huangpu riverside promenade with muted sage green ornamental grasses and an elegant pale stone walkway in the lower foreground, a low weathered stone parapet following the river into the distance, soft green-gray river water, distant Shanghai skyline with the Oriental Pearl Tower and slender Pudong towers emerging softly through gentle haze in the center-right. Eye level, calm lived-in city landscape. Composition: panoramic 16:9, wide generous pale warm gray sky in the upper half; foreground foliage across bottom, skyline moderately sized and positioned in middle-right, open calm visual space on the left for large website copy. Soft late afternoon light, natural muted sage, warm stone, pale ivory sky, subdued teal water, subtle fine photographic texture, understated European travel magazine mood. Keep saturation restrained and shadows soft, no orange sunset, no bright blue sky, no dramatic HDR. No text, no graphics, no logos, no frames, no website components, no people in the foreground. Decorative city mood imagery, not a precise geographic map or puzzle evidence.
