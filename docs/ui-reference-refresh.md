@@ -1,0 +1,53 @@
+# 参考图 UI 更新（2026-10-17）
+
+## 视觉依据
+- `assets/探险社区旅行应用界面展示.png`：白色卡片、深青绿、紧凑移动端、城市封面和清晰导航。
+- `assets/携程 AI 城市探险全链路海报-high.png`：城市天际线、主题图卡、地图和任务层级。
+- 保留城境探谜作为携程功能模块的定位。主题、规则、公开地点和谜题解锁关系不因装饰素材改变。
+
+## 本次落地
+- 首页城市头图、桌面四列与手机双列主题卡片、继续探索入口与简化的定制入口。
+- 活动详情统一为封面、核心信息、公开地图、故事和地点列表；来源说明保持可展开。
+- 解谜页使用浅色题目卡、独立答题区、青绿提示区。移动端输入字号为 16px。
+- 个人页统一档案、统计、徽章样式；徽章条件点按展开。
+- 共用主题覆盖定制、地图、故事、服务、榜单与完成页；保留强光模式。
+- 离线缓存包含新样式和封面；离线精选状态仍明确显示。
+
+## 资源来源与生成方式
+四张装饰封面使用内置 `image_gen` 生成，未使用 CLI 或外部图片下载。原始生成图保留于 Codex 生成目录；仓库中的副本仅转换为 JPEG（质量 80，像素尺寸不变），合计约 2.7 MB。页面标注“AI 主题意象”，不作为题目参考图或现场事实依据。
+
+| 文件 | 使用位置 |
+| --- | --- |
+| `public/covers/skyline.jpg` | 首页头图、金融都市封面 |
+| `public/covers/history.jpg` | 历史人文封面 |
+| `public/covers/red.jpg` | 红色足迹封面 |
+| `public/covers/local.jpg` | 城市烟火封面 |
+
+### 最终生成提示词
+
+#### skyline
+
+A cinematic editorial travel photograph of the Shanghai Pudong skyline seen across the Huangpu River, Oriental Pearl Tower left of center, Shanghai Tower and other skyscrapers on the right, warm sunset fading into desaturated blue sky, teal water, elegant atmospheric depth. Wide landscape 3:2 image. Skyline in lower two-thirds, open sky on top left for a web heading. Modern premium Chinese travel app cover. Entire image is a single photo, no typography, no logos, no frames, no UI. Decorative city mood artwork, not a puzzle reference.
+
+#### history
+
+A premium editorial travel photograph evoking historic Shanghai Bund architecture, one grand early twentieth-century European-style stone building with a domed corner tower, intricate warm cream facade, dark green mature trees partly framing its base, clear soft blue late-afternoon sky. Wide landscape 3:2 composition, building fills frame, sophisticated natural muted teal and warm stone palette. Entire image single scene. No text, no people posing, no signage, no graphic overlays, no border, no UI. Decorative architectural mood artwork, not evidentiary imagery.
+
+#### red
+
+A premium editorial travel photograph evoking Shanghai's historic shikumen lanes: dignified two-storey red brick building, weathered dark stone portal, classic black tiled roofs, leafy green plane tree on the left, soft warm morning sunlight, serene small lane. Wide landscape 3:2 composition, brick building centered. Natural muted red brick, deep green and cream tones, elegant realistic detail. Entire image single scene. No text, banners, flags, signs, crowds, overlays, border or UI. Decorative city-history mood artwork, not evidentiary imagery.
+
+#### local
+
+A premium editorial travel photograph of a quiet Shanghai lane with charming old residential buildings, plane-tree canopy arching above, small warm amber-lit shop windows without readable signage, a bicycle parked by a facade, lived-in atmosphere at dusk. Wide landscape 3:2 composition. Deep teal greenery, warm natural amber and muted stone, contemporary sophisticated travel-app cover. Entire image a single scene. No people posing, no readable text, logos, graphic overlays, borders, or UI. Decorative everyday-city mood artwork, not a puzzle reference.
+
+
+## 验证记录
+- 原有 126 项测试全部通过；36 个 JavaScript 文件语法检查通过。
+- 1440×1000、390×844、320×740 下检查首页；无横向溢出，全部封面加载正常。
+- 手机实测活动详情、定制表单、个人页及徽章条件展开。
+- 独立测试浏览器来源 `localhost:4173` 实测：进入演示、地图展开、任选公开地点、错误反馈、提示、正确作答、收集字卡。
+- 完成和平饭店北楼与外白渡桥后，陈毅广场和原汇丰银行大楼正确解锁。
+- 测试未覆盖真实户外行走或真实携程 App WebView。用户在 `127.0.0.1:4173` 的存档未重置。
+- 截图：[桌面](qa/reference-ui-desktop.png)、[手机](qa/reference-ui-mobile.png)。截图中的记录为本机测试数据。
+
