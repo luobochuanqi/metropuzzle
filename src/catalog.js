@@ -1,6 +1,7 @@
 import { STOPS } from './data.js';
+import { refreshStopLocation, locationCoordinates } from './locations.js';
 
-// 来源核对不等于现场踏勘。坐标仅用于街区级规划，不能替代步行导航。
+// 史料与地图分别核对；地图坐标不等于实地入口及通行认证。
 const SOURCES = {
   peace: ['上海市政府：和平饭店建筑', 'https://www.shanghai.gov.cn/nw5827/20200905/0001-5827_632318.html'],
   customs: ['上海市政府：江海关钟楼', 'https://www.shanghai.gov.cn/nw4411/20250929/222f09ea1ab4462592c433197d1d5330.html'],
@@ -27,15 +28,15 @@ const SOURCES = {
 };
 
 const EXTRA = [
-  ['museum','上海博物馆人民广场馆','人民广场','黄浦区人民大道 201 号外侧公共广场',31.2284,121.4754,'博物馆 建筑 几何 历史 人民广场','圆顶方基','shape','把屋顶与基座分别看作平面图形，按“上部／下部”写出这一组形状。',['圆方','圆形方形','上圆下方','圆顶方基','圆形正方形'],'圆形屋顶与方形基座构成对照，可从公共广场辨认外轮廓。'],
-  ['theatre','上海大剧院','人民广场','黄浦区人民大道 300 号外侧人行道',31.2313,121.4718,'剧院 音乐 艺术 建筑 人民广场','向上弯曲的弧形屋顶','shape','把屋顶轮廓想成一张纸：两端是向上翘还是向下垂？写出方向。',['向上','向上翘','上翘','上'],'屋顶的弧线和两端上扬的轮廓是建筑长期稳定的设计特征。'],
-  ['pearl','东方明珠','陆家嘴','浦东新区世纪大道 1 号外围公共步道',31.2397,121.4998,'陆家嘴 金融 天际线 建筑 摄影','球体','shape','忽略塔身直线，把上下两处主要膨大部分都归为一种立体几何形状。它是什么？',['球体','球','球形','圆球'],'这座电视塔的球体轮廓可从外围步道观察，任务无需购票登塔。'],
-  ['tower','上海中心大厦','陆家嘴','浦东新区银城中路 501 号外侧公共人行道',31.2336,121.5055,'陆家嘴 金融 天际线 建筑 现代','螺旋','shape','沿外立面轮廓从下往上追踪：连续扭转、逐级台阶、多个球体，哪一种最贴近眼前建筑？',['连续扭转','螺旋','旋转','扭转'],'设计方将外形描述为螺旋；这里只观察连续扭转，不要求判断角度。'],
-  ['jinmao','金茂大厦','陆家嘴','浦东新区世纪大道 88 号外侧公共人行道',31.2352,121.5055,'陆家嘴 金融 天际线 建筑 现代','逐级收分','shape','沿两侧外轮廓向上看：它是连续旋转，还是一节节向内收窄？用“逐级收分”或“连续旋转”作答。',['逐级收分','一节节向内收窄','台阶','层层收分'],'建筑设计参考了中国塔的层叠形式，收分节奏不同于附近连续扭转的高楼。'],
-  ['swfc','上海环球金融中心','陆家嘴','浦东新区世纪大道 100 号外侧公共人行道',31.2360,121.5077,'陆家嘴 金融 天际线 建筑 现代','贯穿开口','shape','看接近顶部的轮廓：那里是实体尖顶，还是可以透过天空的贯穿开口？',['贯穿开口','开口','孔洞','镂空'],'设计方资料确认高处留有开口；不要求辨认容易受视角影响的精确多边形。'],
-  ['lujiazui','陆家嘴中心绿地','陆家嘴','浦东新区陆家嘴东路中心绿地公共入口',31.2392,121.5067,'陆家嘴 公园 绿地 雕塑 金融','三头铜牛','sculpture','在入口寻找“犇腾”雕塑，先辨认动物再数主体，按“数量＋动物”写出观察。',['三头牛','3头牛','三头铜牛','3头铜牛','三牛'],'官方资料说明入口的“犇腾”由三头铜牛组成，任务不涉及喷泉是否开启。'],
-  ['riverside','陆家嘴滨江大道','陆家嘴','浦东新区丰和路西端滨江公共步道',31.2400,121.4949,'陆家嘴 滨江 江景 散步 摄影','黄浦江','cultural','地理卡：苏州河在外白渡桥附近汇入这条江，江水把市区分成浦西与浦东。结合你面前的江岸，写出河流名称。',['黄浦江','黃浦江'],'城市规划将外滩与陆家嘴列为黄浦江沿岸核心区，任务使用固定地理关系。'],
-  ['erda','中共二大会址纪念馆街口','静安南部','静安区老成都北路 7 弄 30 号街面公共区域',31.2290,121.4653,'红色 石库门 历史 建筑','石库门','architecture','观察街面入口，把厚实石门框与里弄住宅组合起来，对应哪一种上海建筑类型？',['石库门','石庫門'],'官方介绍将会址建筑归为石库门里弄住宅，外观任务不要求入馆。'],
+  ['museum','上海博物馆人民广场馆','人民广场','黄浦区人民大道 201 号外侧公共广场','博物馆 建筑 几何 历史 人民广场','圆顶方基','shape','把屋顶与基座分别看作平面图形，按“上部／下部”写出这一组形状。',['圆方','圆形方形','上圆下方','圆顶方基','圆形正方形'],'圆形屋顶与方形基座构成对照，可从公共广场辨认外轮廓。'],
+  ['theatre','上海大剧院','人民广场','黄浦区人民大道 300 号外侧人行道','剧院 音乐 艺术 建筑 人民广场','向上弯曲的弧形屋顶','shape','把屋顶轮廓想成一张纸：两端是向上翘还是向下垂？写出方向。',['向上','向上翘','上翘','上'],'屋顶的弧线和两端上扬的轮廓是建筑长期稳定的设计特征。'],
+  ['pearl','东方明珠','陆家嘴','浦东新区世纪大道 1 号外围公共步道','陆家嘴 金融 天际线 建筑 摄影','球体','shape','忽略塔身直线，把上下两处主要膨大部分都归为一种立体几何形状。它是什么？',['球体','球','球形','圆球'],'这座电视塔的球体轮廓可从外围步道观察，任务无需购票登塔。'],
+  ['tower','上海中心大厦','陆家嘴','浦东新区银城中路 501 号外侧公共人行道','陆家嘴 金融 天际线 建筑 现代','螺旋','shape','沿外立面轮廓从下往上追踪：连续扭转、逐级台阶、多个球体，哪一种最贴近眼前建筑？',['连续扭转','螺旋','旋转','扭转'],'设计方将外形描述为螺旋；这里只观察连续扭转，不要求判断角度。'],
+  ['jinmao','金茂大厦','陆家嘴','浦东新区世纪大道 88 号外侧公共人行道','陆家嘴 金融 天际线 建筑 现代','逐级收分','shape','沿两侧外轮廓向上看：它是连续旋转，还是一节节向内收窄？用“逐级收分”或“连续旋转”作答。',['逐级收分','一节节向内收窄','台阶','层层收分'],'建筑设计参考了中国塔的层叠形式，收分节奏不同于附近连续扭转的高楼。'],
+  ['swfc','上海环球金融中心','陆家嘴','浦东新区世纪大道 100 号外侧公共人行道','陆家嘴 金融 天际线 建筑 现代','贯穿开口','shape','看接近顶部的轮廓：那里是实体尖顶，还是可以透过天空的贯穿开口？',['贯穿开口','开口','孔洞','镂空'],'设计方资料确认高处留有开口；不要求辨认容易受视角影响的精确多边形。'],
+  ['lujiazui','陆家嘴中心绿地','陆家嘴','浦东新区陆家嘴中心绿地东北侧铜牛雕塑附近公共步道','陆家嘴 公园 绿地 雕塑 金融','三头铜牛','sculpture','在入口寻找“犇腾”雕塑，先辨认动物再数主体，按“数量＋动物”写出观察。',['三头牛','3头牛','三头铜牛','3头铜牛','三牛'],'官方资料说明入口的“犇腾”由三头铜牛组成，任务不涉及喷泉是否开启。'],
+  ['riverside','陆家嘴滨江大道','陆家嘴','浦东新区丰和路西端滨江公共步道','陆家嘴 滨江 江景 散步 摄影','黄浦江','cultural','地理卡：苏州河在外白渡桥附近汇入这条江，江水把市区分成浦西与浦东。结合你面前的江岸，写出河流名称。',['黄浦江','黃浦江'],'城市规划将外滩与陆家嘴列为黄浦江沿岸核心区，任务使用固定地理关系。'],
+  ['erda','中共二大会址纪念馆街口','静安南部','静安区老成都北路 7 弄 30 号街面公共区域','红色 石库门 历史 建筑','石库门','architecture','观察街面入口，把厚实石门框与里弄住宅组合起来，对应哪一种上海建筑类型？',['石库门','石庫門'],'官方介绍将会址建筑归为石库门里弄住宅，外观任务不要求入馆。'],
 ];
 
 function makeStop(raw, facts, source, tags, mode = 'observe', reviewStatus = 'research_verified') {
@@ -43,7 +44,7 @@ function makeStop(raw, facts, source, tags, mode = 'observe', reviewStatus = 're
   const featureId = `${raw.id}:fixed`;
   const hints = raw.hints || ['在外侧公共区域观察题目指定的主体。','先辨认整体形态，再按题目要求组织答案。',`文字备选答案是“${raw.answers[0]}”。`];
   const provenance = [{ title: source[0], url: source[1], checkedAt: '2026-10-17', supports: value }];
-  return {
+  return refreshStopLocation({
     ...raw, hasTicket: ['pearl','tower','swfc','jinmao'].includes(raw.id), hints, region: raw.area === '陆家嘴' ? 'lujiazui' : ['外滩','苏州河口','苏州河畔'].includes(raw.area) ? 'bund' : ['人民广场','静安南部'].includes(raw.area) ? 'civic' : 'south',
     tags: tags.split(' '), reviewStatus, provenance, coordinatesReviewStatus: 'approximate',
     features: [{ id: featureId, kind, value, onSiteLocator: raw.address, sourceRefs: [source[1]], reviewStatus, stability: 'fixed' }],
@@ -54,7 +55,7 @@ function makeStop(raw, facts, source, tags, mode = 'observe', reviewStatus = 're
       ...(mode === 'photo_replicate' ? { photoInstruction: '在公共步道停稳，独自拍摄包含题目指定固定轮廓的照片；不用拍摄自己或其他人。不具备拍照条件时直接完成文字备选。', verification: 'self_reported', alternative: { mode: 'observe', prompt: raw.question, answerSpec: { type: 'exact', answers: [...raw.answers] } } } : {}),
     },
     access: { scope: 'public_exterior', ticketRequired: false, currentAccessVerified: false },
-  };
+  });
 }
 
 const overrides = {
@@ -71,7 +72,7 @@ const overrides = {
 const facts = { peace:['绿色金字塔形铜顶','color_shape'], customs:['钟楼','architecture'], hsbc:['一对铜狮','cultural'], chenyi:['陈毅广场','cultural'], bridge:['钢结构','material'], postal:['1924','cultural'], congress:['石库门','architecture'], zhou:['周公馆','inscription'], sun:['7','address'], yuyang:['567','address'], sihang:['战斗痕迹','heritage'], taiping:['湖面','landscape'], fuxing:['法式园林','cultural'] };
 const pending = new Set(['sihang','taiping']);
 const existing = Object.values(STOPS).map((stop) => makeStop({ ...stop, ...overrides[stop.id], ...(overrides[stop.id] ? { hints: overrides[stop.id].hints } : {}) }, facts[stop.id], SOURCES[stop.id], ['congress','zhou','sun','yuyang','sihang'].includes(stop.id) ? '红色 历史 石库门 人文' : ['taiping','fuxing'].includes(stop.id) ? '公园 绿地 散步 人文' : '外滩 金融 历史 建筑', stop.id === 'bridge' ? 'photo_replicate' : ['hsbc','postal','chenyi','fuxing'].includes(stop.id) ? 'quiz' : ['zhou','yuyang'].includes(stop.id) ? 'text_complete' : 'observe', pending.has(stop.id) ? 'pending_field_review' : 'research_verified'));
-const added = EXTRA.map(([id,name,area,address,lat,lng,tags,value,kind,question,answers,explanation]) => makeStop({ id,name,area,address,coordinates:{lat,lng},description:explanation,question,answers,explanation },[value,kind],SOURCES[id],tags,id === 'riverside' ? 'quiz' : id === 'museum' ? 'gamified' : 'observe'));
+const added = EXTRA.map(([id,name,area,address,tags,value,kind,question,answers,explanation]) => makeStop({ id,name,area,address,coordinates:locationCoordinates(id),description:explanation,question,answers,explanation },[value,kind],SOURCES[id],tags,id === 'riverside' ? 'quiz' : id === 'museum' ? 'gamified' : 'observe'));
 const CATALOG = [...existing, ...added];
 
 export function getCatalog() { return structuredClone(CATALOG); }

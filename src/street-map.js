@@ -1,6 +1,7 @@
 import { mapSvg } from './map.js';
 import { mapConfig } from '../public/map-config.js';
 import { loadWalkingRoute, walkingRouteLabel } from './walking-route.js';
+import { refreshStopLocation } from './locations.js';
 
 const escape = (value = '') => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const views = new Map();
@@ -8,6 +9,7 @@ const defaults = { tileUrl:'https://tile.openstreetmap.org/{z}/{x}/{y}.png', max
 
 // 只传入当前公开点位；不把整条活动、题目或隐藏地点写入地图节点。
 export function streetMapData(stops, options = {}) {
+  stops = stops.map(refreshStopLocation);
   const points = stops.filter(s => Number.isFinite(s.coordinates?.lat) && Number.isFinite(s.coordinates?.lng) && Math.abs(s.coordinates.lat)<85 && Math.abs(s.coordinates.lng)<=180).map((s,i) => ({ id:String(s.id), name:String(s.name), coordinates:{lat:s.coordinates.lat,lng:s.coordinates.lng}, number:i+1, done:(options.solvedIds || []).includes(s.id) }));
   const ids = new Set(points.map(s=>s.id));
   return { points, pathIds:(options.pathIds || []).filter(id=>ids.has(id)), selectedId:ids.has(options.selectedId)?options.selectedId:'', interactive:Boolean(options.interactive), compact:Boolean(options.compact), overlayCard:Boolean(options.overlayCard) };
@@ -19,7 +21,7 @@ export function streetMap(stops, options = {}) {
 export function mountStreetMaps(root, { context = '', onSelect = () => {} } = {}) {
   const disposers=[...root.querySelectorAll('[data-street-map]')].map(host=>{
     const data=JSON.parse(host.dataset.streetMap), canvas=host.querySelector('.street-map-canvas'), fallback=host.querySelector('.street-map-fallback'), notice=host.querySelector('.street-map-notice'), modeButton=host.querySelector('[data-map-mode]'), fitButton=host.querySelector('[data-map-fit]');
-    const key=context+':'+data.points.map(p=>p.id).join('|');
+    const key=context+':'+data.points.map(p=>`${p.id}@${p.coordinates.lat},${p.coordinates.lng}`).join('|');
     const routeStatus=host.querySelector('[data-route-status]'), retryButton=host.querySelector('[data-route-retry]');
     let map, tiles, disposed=false, timer, observer, loaded=0, failed=0, warned=false, roadPath=[], routeLayers=[], interacted=false, routeState='idle';
     const message=text=>{notice.textContent=text;notice.hidden=!text;};
@@ -58,7 +60,8 @@ export function mountStreetMaps(root, { context = '', onSelect = () => {} } = {}
       if(!window.L || !data.points.length){mode(true);message(data.points.length?'街道地图暂不可用，已显示简图':'暂无公开地点');return;}
       try {
         const L=window.L;
-        map=L.map(canvas,{zoomControl:false,scrollWheelZoom:false,attributionControl:true,preferCanvas:false,zoomSnap:.25});
+        // 栅格底图停在整数级，避免文字和道路经过非整数缩放变糊。
+        map=L.map(canvas,{zoomControl:false,scrollWheelZoom:false,attributionControl:true,preferCanvas:false,zoomSnap:1,zoomDelta:1,fadeAnimation:false});
         L.control.zoom({position:'topright',zoomInTitle:'放大地图',zoomOutTitle:'缩小地图'}).addTo(map);
         L.control.scale({position:'bottomleft',imperial:false}).addTo(map);
         map.attributionControl.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noopener noreferrer">Leaflet</a>');
@@ -79,7 +82,7 @@ export function mountStreetMaps(root, { context = '', onSelect = () => {} } = {}
           element.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();event.stopPropagation();select();}});
         });
         // 仅加载用户当前可见的瓦片；遵循浏览器缓存，不预下载也不写入离线包。
-        tiles=L.tileLayer(source.tileUrl,{maxZoom:source.maxZoom,keepBuffer:0,updateWhenIdle:true,attribution:`&copy; <a href="${escape(source.attributionUrl)}" target="_blank" rel="noopener noreferrer">${escape(source.attributionName)}</a>`});
+        tiles=L.tileLayer(source.tileUrl,{maxZoom:source.maxZoom,detectRetina:source.detectRetina!==false,keepBuffer:0,updateWhenIdle:true,attribution:`&copy; <a href="${escape(source.attributionUrl)}" target="_blank" rel="noopener noreferrer">${escape(source.attributionName)}</a>`});
         tiles.on('tileload',()=>{loaded++;clearTimeout(timer);if(!host.classList.contains('street-map-simple'))message(failed?'部分底图未载入，可使用简图':'');});
         tiles.on('tileerror',()=>{failed++;if(!warned){console.warn('街道底图请求失败，可切换简图继续探索。');warned=true;}if(!host.classList.contains('street-map-simple'))message('底图暂未完整载入，可切换简图');});
         if(!navigator.onLine || views.get(key)?.simple)mode(true);else tiles.addTo(map);

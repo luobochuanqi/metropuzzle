@@ -2,6 +2,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { createHash, randomUUID } from 'node:crypto';
+import { refreshRouteLocations, refreshGameLocations } from '../src/locations.js';
 
 export const hash = (value) => createHash('sha256').update(String(value)).digest('hex');
 export const fail = (message, status = 400, details = {}) => Object.assign(new Error(message), { status, ...details });
@@ -23,7 +24,7 @@ export function createStore(filename = ':memory:') {
     CREATE INDEX IF NOT EXISTS sessions_owner ON sessions(owner);
   `);
   const statement = (sql) => db.prepare(sql);
-  const sessionFrom = (row) => row ? { id: row.id, adventureId: row.adventure_id, mode: row.mode, version: row.version, game: parse(row.game), createdAt: row.created_at, updatedAt: row.updated_at, rating: row.rating ?? null, ratedAt: row.rated_at ?? null, imported: Boolean(row.legacy_key) } : null;
+  const sessionFrom = (row) => row ? { id: row.id, adventureId: row.adventure_id, mode: row.mode, version: row.version, game: refreshGameLocations(parse(row.game)), createdAt: row.created_at, updatedAt: row.updated_at, rating: row.rating ?? null, ratedAt: row.rated_at ?? null, imported: Boolean(row.legacy_key) } : null;
   function transaction(fn) { db.exec('BEGIN IMMEDIATE'); try { const value = fn(); db.exec('COMMIT'); return value; } catch (error) { db.exec('ROLLBACK'); throw error; } }
   const store = {
     close: () => db.close(), transaction,
@@ -34,8 +35,8 @@ export function createStore(filename = ':memory:') {
       statement('INSERT INTO adventures VALUES (?,?,?,?) ON CONFLICT(id) DO UPDATE SET route=excluded.route').run(route.id, owner, JSON.stringify(route), new Date().toISOString());
       return route;
     },
-    adventure(id, owner) { const row = statement('SELECT * FROM adventures WHERE id=? AND (owner IS NULL OR owner=?)').get(id, owner || ''); return row ? parse(row.route) : null; },
-    publicAdventures() { return statement('SELECT route FROM adventures WHERE owner IS NULL ORDER BY rowid').all().map((r) => parse(r.route)); },
+    adventure(id, owner) { const row = statement('SELECT * FROM adventures WHERE id=? AND (owner IS NULL OR owner=?)').get(id, owner || ''); return row ? refreshRouteLocations(parse(row.route)) : null; },
+    publicAdventures() { return statement('SELECT route FROM adventures WHERE owner IS NULL ORDER BY rowid').all().map((r) => refreshRouteLocations(parse(r.route))); },
     createSession(owner, adventureId, game, mode = 'onsite', legacyKey = null) {
       if (legacyKey) { const existing = statement('SELECT s.*,r.score AS rating,r.created_at AS rated_at FROM sessions s LEFT JOIN ratings r ON r.session_id=s.id WHERE s.owner=? AND s.legacy_key=?').get(owner, legacyKey); if (existing) return sessionFrom(existing); }
       const id = randomUUID(); const now = new Date().toISOString();

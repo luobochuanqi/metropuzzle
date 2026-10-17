@@ -1,4 +1,5 @@
 import { THEMES, DURATIONS, TRANSPORTS, STOPS } from './data.js';
+import { refreshRouteLocations } from './locations.js';
 
 const CHAPTERS = {
   history: { title: '外滩的未寄来信', subtitle: '在建筑之间，找回一座城的记忆', area: '外滩 · 苏州河口', intro: '你收到一封没有落款的城市来信。信里说，建筑把想说的话藏进了颜色、轮廓和街角。请在每一站找回一个字，读完这封信。', half: ['postal', 'bridge', 'peace', 'customs'], full: ['postal', 'bridge', 'peace', 'chenyi', 'customs', 'hsbc'] },
@@ -230,7 +231,7 @@ export function migrateRoute(route) {
   validateRouteContent(route);
   if (route.schemaVersion !== undefined && route.schemaVersion !== 1 && route.schemaVersion !== 2) throw new TypeError('探索路线版本不正确。');
   // 旧存档沿用原地点顺序与字卡，既有答案和故事不会因升级而改变。
-  const migrated = route.schemaVersion === 2 ? structuredClone(route) : graphRoute(route);
+  const migrated = refreshRouteLocations(route.schemaVersion === 2 ? structuredClone(route) : graphRoute(route));
   validateRoute(migrated);
   return migrated;
 }

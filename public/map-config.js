@@ -2,6 +2,7 @@
 export const mapConfig = {
   "tileUrl": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
   "maxZoom": 19,
+  "detectRetina": true,
   "attributionName": "OpenStreetMap contributors",
   "attributionUrl": "https://www.openstreetmap.org/copyright"
 };

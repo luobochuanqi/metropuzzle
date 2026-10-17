@@ -1,3 +1,5 @@
+import { locationCoordinates } from './locations.js';
+
 export const THEMES = [
   { id: 'history', name: '历史人文', subtitle: '读懂建筑的留白', description: '沿江寻找老建筑留下的城市密码。' },
   { id: 'finance', name: '金融都市', subtitle: '沿着时间的账本', description: '从外滩的银行、钟楼与邮政建筑，阅读城市的流动。' },
@@ -16,10 +18,10 @@ export const TRANSPORTS = [
   { id: 'metro', label: '地铁＋步行', detail: '较远路段换乘，街区步行' },
 ];
 
-// 坐标是街区级示意锚点，不用于实时定位或转向导航。
+// 坐标来自统一的 WGS84 地标表；不是玩家实时定位或现场入口认证。
 export const STOPS = {
   customs: {
-    id: 'customs', name: '江海关大楼', area: '外滩', address: '黄浦区中山东一路 13 号外侧人行道', coordinates: { lat: 31.2371, lng: 121.4852 },
+    id: 'customs', name: '江海关大楼', area: '外滩', address: '黄浦区中山东一路 13 号外侧人行道', coordinates: locationCoordinates('customs'),
     description: '外滩沿线醒目的钟楼建筑。请在公共人行区域观察外立面，无需进入大楼。',
     question: '抬头看建筑顶端：负责把时间告诉整条江岸的圆形装置是什么？请填一个物件名称。',
     answers: ['钟', '时钟', '大钟', '钟表', '钟面'],
@@ -27,7 +29,7 @@ export const STOPS = {
     explanation: '答案是“大钟”。谜题依赖可辨识的钟面，不要求读取会不断变化的时刻，也不要求知道报时曲。',
   },
   peace: {
-    id: 'peace', name: '和平饭店北楼', area: '外滩', address: '黄浦区中山东一路 20 号外侧人行道', coordinates: { lat: 31.2392, lng: 121.4854 },
+    id: 'peace', name: '和平饭店北楼', area: '外滩', address: '黄浦区中山东一路 20 号外侧人行道', coordinates: locationCoordinates('peace'),
     description: '北楼原为沙逊大厦，屋顶的金字塔形铜顶是外滩的鲜明标识。白天更适合辨认颜色。',
     question: '寻找最高处的金字塔形屋顶。它主要呈现什么颜色？',
     answers: ['绿', '绿色', '墨绿', '墨绿色', '铜绿', '铜绿色', '深绿色'],
@@ -35,7 +37,7 @@ export const STOPS = {
     explanation: '答案是“绿色／墨绿色”。以固定的铜顶为观察对象，避免依赖招牌、灯光或临时活动装饰。',
   },
   hsbc: {
-    id: 'hsbc', name: '原汇丰银行大楼', area: '外滩', address: '黄浦区中山东一路 12 号外侧人行道', coordinates: { lat: 31.2364, lng: 121.4853 },
+    id: 'hsbc', name: '原汇丰银行大楼', area: '外滩', address: '黄浦区中山东一路 12 号外侧人行道', coordinates: locationCoordinates('hsbc'),
     description: '外滩的历史银行建筑，门前的动物雕塑是辨认入口的线索。仅观察外观，不进入银行。',
     question: '看看正门两侧的动物雕塑：守着入口的是什么动物？',
     answers: ['狮', '狮子', '铜狮', '铜狮子', '雄狮'],
@@ -43,7 +45,7 @@ export const STOPS = {
     explanation: '答案是“狮子”。这里只辨认雕塑的动物种类，不把现存雕塑当作最初铸造的原件。',
   },
   chenyi: {
-    id: 'chenyi', name: '陈毅广场', area: '外滩', address: '黄浦区中山东一路南京东路口滨江一侧', coordinates: { lat: 31.2390, lng: 121.4864 },
+    id: 'chenyi', name: '陈毅广场', area: '外滩', address: '黄浦区中山东一路南京东路口滨江一侧', coordinates: locationCoordinates('chenyi'),
     description: '外滩滨水公共空间，广场以人物雕像为中心景观。请在不妨碍通行的位置停留。',
     question: '观察广场中央的人物雕像。人物是“站立”还是“骑马”？',
     answers: ['站立', '站着', '站', '站姿', '立着'],
@@ -51,7 +53,7 @@ export const STOPS = {
     explanation: '答案是“站立”。观察姿态即可作答，不考察人物生平和历史年代。',
   },
   bridge: {
-    id: 'bridge', name: '外白渡桥', area: '苏州河口', address: '外白渡桥南侧桥头公共人行道', coordinates: { lat: 31.2451, lng: 121.4866 },
+    id: 'bridge', name: '外白渡桥', area: '苏州河口', address: '外白渡桥南侧桥头公共人行道', coordinates: locationCoordinates('bridge'),
     description: '横跨苏州河的钢结构桥梁。可从桥头观察桁架，不需要走入车道或在桥中停留。',
     question: '观察桥侧交错的钢梁：斜杆与横杆围出许多具有三条边的稳定形状。这是什么形状？',
     answers: ['三角', '三角形', '三角型', 'triangle'],
@@ -59,7 +61,7 @@ export const STOPS = {
     explanation: '答案是“三角形”。钢桁架的斜杆形成可直接辨认的几何轮廓，题目不要求统计全部结构数量。',
   },
   postal: {
-    id: 'postal', name: '上海邮政总局大楼', area: '苏州河畔', address: '虹口区北苏州路四川北路口外侧公共区域', coordinates: { lat: 31.2463, lng: 121.4801 },
+    id: 'postal', name: '上海邮政总局大楼', area: '苏州河畔', address: '虹口区北苏州路四川北路口外侧公共区域', coordinates: locationCoordinates('postal'),
     description: '上海邮政博物馆所在的历史建筑，转角的钟塔与沿街列柱呈现出鲜明轮廓。此站只看外观。',
     question: '沿街外墙有一排跨越多个楼层、竖直支撑立面的构件。它们是“柱子”还是“拱桥”？',
     answers: ['柱子', '柱', '立柱', '列柱', '石柱', '圆柱'],
@@ -67,7 +69,7 @@ export const STOPS = {
     explanation: '答案是“柱子／列柱”。观察沿街立面的巨柱即可，不需要在馆内找展品或邮筒。',
   },
   congress: {
-    id: 'congress', name: '中共一大会址', area: '新天地', address: '黄浦区兴业路 76 号外侧人行道', coordinates: { lat: 31.2204, lng: 121.4744 },
+    id: 'congress', name: '中共一大会址', area: '新天地', address: '黄浦区兴业路 76 号外侧人行道', coordinates: locationCoordinates('congress'),
     description: '一大会址保留了上海石库门里弄建筑的风貌。请在兴业路街面观察，与新建纪念馆区分。',
     question: '观察大门周围浅色、厚实的门框：它主要是“石材”还是“玻璃”？',
     answers: ['石', '石材', '石头', '石料', '石制', '石质'],
@@ -75,7 +77,7 @@ export const STOPS = {
     explanation: '答案是“石材”。由门框的可见材料理解石库门特征，不要求记忆会议内容。',
   },
   zhou: {
-    id: 'zhou', name: '周公馆', area: '思南路', address: '黄浦区思南路 73 号外侧人行道', coordinates: { lat: 31.2147, lng: 121.4663 },
+    id: 'zhou', name: '周公馆', area: '思南路', address: '黄浦区思南路 73 号外侧人行道', coordinates: locationCoordinates('zhou'),
     description: '这里曾是中国共产党代表团驻沪办事处，对外使用“周公馆”的名称。观察西侧街面门牌即可。',
     question: '寻找入口的“周公馆”三个字。牌子上的第一个字是什么？',
     answers: ['周', '周字'],
@@ -83,7 +85,7 @@ export const STOPS = {
     explanation: '答案是“周”。入口户名牌见证了这座办事机构曾使用的对外名称，题目不要求进入庭院。',
   },
   sun: {
-    id: 'sun', name: '孙中山故居街口', area: '香山路', address: '黄浦区香山路 7 号外侧人行道', coordinates: { lat: 31.2179, lng: 121.4655 },
+    id: 'sun', name: '孙中山故居街口', area: '香山路', address: '黄浦区香山路 7 号外侧人行道', coordinates: locationCoordinates('sun'),
     description: '香山路上的故居记录了孙中山与宋庆龄在上海的生活。此任务仅看街面门牌，不含收费入馆参观。',
     question: '请在故居入口外寻找门牌：香山路的门牌号码是多少？只填数字。',
     answers: ['7', '七', '7号', '七号'],
@@ -91,7 +93,7 @@ export const STOPS = {
     explanation: '答案是“7”。使用长期稳定的街道门牌，避开需要购票才能看到的室内陈设。',
   },
   yuyang: {
-    id: 'yuyang', name: '渔阳里入口', area: '淮海中路', address: '黄浦区淮海中路 567 弄街面入口', coordinates: { lat: 31.2200, lng: 121.4636 },
+    id: 'yuyang', name: '渔阳里入口', area: '淮海中路', address: '黄浦区淮海中路 567 弄街面入口', coordinates: locationCoordinates('yuyang'),
     description: '渔阳里与中国社会主义青年团早期历史相关。本任务停留在淮海中路的弄口，不要求进入里弄或展馆。',
     question: '观察淮海中路的弄口号码，按从左到右读出这三个连续数字。',
     answers: ['567', '567弄', '五六七'],
@@ -99,7 +101,7 @@ export const STOPS = {
     explanation: '答案是“567”。用街面弄号连接真实地址与故事，不要求走进居民区域寻找私人门牌。',
   },
   sihang: {
-    id: 'sihang', name: '四行仓库西墙', area: '苏州河畔', address: '静安区晋元路光复路口纪念广场公共区域', coordinates: { lat: 31.2426, lng: 121.4668 },
+    id: 'sihang', name: '四行仓库西墙', area: '苏州河畔', address: '静安区晋元路光复路口纪念广场公共区域', coordinates: locationCoordinates('sihang'),
     description: '四行仓库抗战纪念地保存和展示了这段城市历史。请从公共纪念广场安静观察西侧墙面。',
     question: '面向仓库西墙：墙面被保留展示的大小坑洞是在记录“战斗痕迹”还是“花卉图案”？',
     answers: ['战斗痕迹', '弹孔', '炮弹孔', '弹痕', '炮痕', '战争痕迹'],
@@ -107,7 +109,7 @@ export const STOPS = {
     explanation: '答案是“战斗痕迹／弹孔”。观察西墙展示的战争印记，不把修复展示误说成每一处均为未经修复的原物。',
   },
   taiping: {
-    id: 'taiping', name: '太平桥公园', area: '新天地', address: '黄浦区黄陂南路兴业路东侧公共绿地', coordinates: { lat: 31.2207, lng: 121.4770 },
+    id: 'taiping', name: '太平桥公园', area: '新天地', address: '黄浦区黄陂南路兴业路东侧公共绿地', coordinates: locationCoordinates('taiping'),
     description: '新天地旁的公园把水景与城市绿地连接起来。只在开放的公共步道停留，避开活动围挡。',
     question: '从公共步道观察公园中心：能映出周围建筑的是“湖面”还是“沙丘”？',
     answers: ['湖面', '湖', '水面', '人工湖', '太平湖', '湖水'],
@@ -115,7 +117,7 @@ export const STOPS = {
     explanation: '答案是“湖面”。使用公园的固定水景，不依赖花展装置、季节花卉或临时喷泉状态。',
   },
   fuxing: {
-    id: 'fuxing', name: '复兴公园北门', area: '雁荡路', address: '黄浦区雁荡路 105 号街面入口', coordinates: { lat: 31.2200, lng: 121.4681 },
+    id: 'fuxing', name: '复兴公园北门', area: '雁荡路', address: '黄浦区雁荡路 105 号街面入口', coordinates: locationCoordinates('fuxing'),
     description: '公园与雁荡路街区相接，是观察上海日常生活的一处窗口。本任务在北侧街面入口完成。',
     question: '在公园入口读出名称：“____公园”。请填前两个字。',
     answers: ['复兴', '復興', '复兴公园', '復興公園'],

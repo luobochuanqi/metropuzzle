@@ -57,9 +57,9 @@ function restoreGame(game) {
   if (!validGameFields(game)) return null;
   try {
     if (game.route.schemaVersion === 2) {
-      migrateRoute(game.route);
+      const route = migrateRoute(game.route);
       if (game.index < game.route.stops.length && !isUnlocked(game, game.route.stops[game.index].id)) return null;
-      return game;
+      return { ...game, route };
     }
     if (!validLegacyGame(game)) return null;
     // 旧线性存档的前缀已解题目满足新隐藏站的依赖，保留当前位置与字卡。

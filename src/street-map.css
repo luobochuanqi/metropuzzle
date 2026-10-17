@@ -1,6 +1,8 @@
 /* 街道细节保留底图原貌，交互标记沿用网站的青绿与暖白。 */
 .street-map { position:relative; isolation:isolate; background:#f2f0e8; }
 .street-map-canvas { height:460px; width:100%; background:#e9ede6; font-family:var(--body); z-index:0; }
+/* 加色混合会与浅底叠加，冲淡路名；瓦片按原色合成。 */
+.street-map .leaflet-container img.leaflet-tile { mix-blend-mode:normal; }
 .street-map-compact .street-map-canvas { height:330px; }
 .street-map-fallback { background:#eff6f3; }
 .street-map-fallback .map-svg { width:100%; max-height:460px; }
