@@ -148,14 +148,18 @@
 .tp-answer__spec { font-size: var(--fs-xxs); letter-spacing: 1px; color: var(--night-text-2); }
 
 /* 格子等分一行：≤10 格时在 360 宽也排成一行；更长的答案折成整齐的多行，而不是 7+1 的残行 */
-.play-cells { display: grid; justify-content: center; gap: 6px; }
+.play-cells { position: relative; display: grid; justify-content: center; gap: 6px; }
 .play-cell {
-  width: 100%; height: 44px; padding: 0; border: 0; border-radius: var(--r-s); background: rgb(255 255 255/.08);
-  box-shadow: inset 0 -2px 0 rgb(255 255 255/.25); color: #fff; font: 700 18px/1 var(--font-display); text-align: center; outline: none;
+  display: grid; place-items: center; width: 100%; height: 44px; border-radius: var(--r-s); background: rgb(255 255 255/.08);
+  box-shadow: inset 0 -2px 0 rgb(255 255 255/.25); color: #fff; font: 700 18px/1 var(--font-display);
   transition: box-shadow var(--dur-2), background var(--dur-2);
 }
 .play-cell--alpha { font-family: var(--font-num); text-transform: uppercase; }
-.play-cell:focus { background: rgb(22 119 255/.22); box-shadow: inset 0 -2px 0 #5FA0FF; }
+.play-cell[data-active] { background: rgb(22 119 255/.22); box-shadow: inset 0 -2px 0 #5FA0FF; }
+/* 真实输入框透明盖在格子上：点任意格都能聚焦；16px 防止 iOS 聚焦时页面放大 */
+.play-cells__input { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; opacity: 0; font-size: 16px; }
+/* 组字中的拼音：输入框透明看不见，单独浮在格子上方 */
+.play-cells__ime { position: absolute; left: 50%; bottom: calc(100% + 6px); transform: translateX(-50%); padding: 2px 8px; border-radius: var(--r-s); background: rgb(0 0 0/.6); color: #fff; font: 500 13px/1.6 var(--font-num); white-space: nowrap; pointer-events: none; }
 .play-cell[data-wrong] { background: rgb(245 72 59/.2); box-shadow: inset 0 -2px 0 var(--red); }
 .play-cell[data-doubt] { box-shadow: inset 0 -2px 0 var(--gold); }
 

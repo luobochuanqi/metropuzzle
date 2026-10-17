@@ -1,4 +1,4 @@
-// 终局：碎片按路线顺序拼合 → 输入口令。答错不阻断：直接给真相与答案，未解出者也能拿到完整揭晓。
+// 终局：碎片打乱展示 → 玩家按走过的顺序拼回口令。答错不阻断：直接给真相与答案，未解出者也能拿到完整揭晓。
 
 import { ArrowRight, SealCheck } from '@phosphor-icons/react'
 import { useEffect, useMemo, useState } from 'react'
@@ -27,7 +27,7 @@ export function Component() {
   const spec = parseSpec(finale?.answer_spec)
   const done = Boolean(data?.session.finale_done) || finished
 
-  // 碎片按路线顺序排，缺口一眼可见
+  // 口令就是各站碎片按路线顺序拼合，按原序展示等于直接亮出谜底；解开前按会话固定打乱（刷新不变）
   const fragments = useMemo(
     () =>
       (data?.adventure.nodes ?? [])
@@ -35,6 +35,7 @@ export function Component() {
         .map((n) => ({ nodeId: n.id, text: data?.reveals[n.id]?.fragment ?? '' })),
     [data],
   )
+  const shown = useMemo(() => (done ? fragments : shuffled(fragments, sid)), [fragments, done, sid])
 
   useEffect(() => {
     setEpilogue(undefined)
@@ -97,13 +98,13 @@ export function Component() {
         <p className="fn-kicker">FINALE · {data.adventure.title}</p>
         <h1 className="fn-title">{askInput ? '最后一道门' : '真相大白'}</h1>
         <p className="fn-sub">
-          你走过的 {fragments.length} 站留下了 {got} 枚碎片，把它们拼起来。
+          你走过的 {fragments.length} 站留下了 {got} 枚碎片{done ? '。' : '，顺序已经打乱，按你走过的路线把它们拼回去。'}
         </p>
 
         <div className="fn-frags" data-done={done || undefined}>
-          {fragments.map((f, i) => (
+          {shown.map((f, i) => (
             <span key={f.nodeId} className="fn-frag" data-missing={f.text ? undefined : ''} style={{ animationDelay: `${i * 120}ms` }}>
-              <small>{i + 1}</small>
+              {done ? <small>{i + 1}</small> : null}
               {f.text || '？'}
             </span>
           ))}
@@ -168,4 +169,17 @@ export function Component() {
       </div>
     </Page>
   )
+}
+
+/** 按种子确定性洗牌；恰好洗回原序时整体轮转一位，保证不会原样展示 */
+function shuffled<T>(xs: T[], seed: string): T[] {
+  let h = 2166136261
+  for (const c of seed) h = Math.imul(h ^ c.charCodeAt(0), 16777619)
+  const out = [...xs]
+  for (let i = out.length - 1; i > 0; i--) {
+    h = Math.imul(h ^ (h >>> 15), 2246822507) >>> 0
+    const j = h % (i + 1)
+    ;[out[i], out[j]] = [out[j], out[i]]
+  }
+  return out.length > 1 && out.every((x, i) => x === xs[i]) ? [...out.slice(1), out[0]] : out
 }

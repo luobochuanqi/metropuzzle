@@ -1,15 +1,14 @@
 // <AnswerCell> 答案格（design-system §6.4）：全部谜题的统一提交面。
-// 自动前进焦点、退格回退、粘贴整串自动分配、Enter 提交。
 // 不做正则实时拦截 —— 汉字/字母混合的题面会让正则误伤，改为提交后校验并标格。
 //
 // 格数由 answer_spec 决定，而 answer_spec 本身就是最重要的一条可用性设计：
 // 玩家第一眼就知道要交什么（screens §7.1）。
 //
-// 设计上刻意**不保留本地字符副本**：字符只有一个来源（父组件的 value），格子是它的投影。
-// 两份状态在「输入法一次提交一个词」「快速连打」这类批量输入下必然互相覆盖：
-// 焦点推进、setState、父级回写三者时序交错，就会丢字。
+// 实现上只有**一个**真实输入框盖在格子上，格子只是 value 的投影。
+// 每格一个 input 的做法在 Windows 拼音输入法下不可用：组字期间拼音字母会先写进格子触发 change，
+// 焦点随之跳到下一格，组字被打断。单输入框让组字始终留在同一个元素里，粘贴、退格也交给原生行为。
 
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 export type CellKind = 'hanzi' | 'alpha' | 'digit' | 'mixed'
 
@@ -53,113 +52,93 @@ interface Props {
   autoFocus?: boolean
 }
 
-/** 把 value 铺进 n 个格子；格子是 value 的投影，多出的补空 */
-function cellsOf(value: string, n: number): string[] {
-  const chars = [...(value ?? '')]
-  const out: string[] = []
-  for (let i = 0; i < n; i++) out.push(chars[i] ?? '')
-  return out
-}
-
 export function AnswerCells({ spec, value, onChange, onSubmit, disabled, marks, autoFocus }: Props) {
-  const refs = useRef<(HTMLInputElement | null)[]>([])
-  const [active, setActive] = useState(0)
-  // 焦点推进一律走 effect：在 onChange 里直接 focus 会在 React 提交前移动焦点，
-  // 下一击就落在还没更新的格子上，字符会丢
-  // 未声明 autoFocus 时首帧不抢焦点：输入区在答题页是弱化的，键盘不该一进页就弹
-  const armed = useRef(Boolean(autoFocus))
-  useLayoutEffect(() => {
-    if (armed.current) refs.current[Math.min(spec.length - 1, active)]?.focus()
-  }, [active, spec.length])
+  const ref = useRef<HTMLInputElement>(null)
+  const composing = useRef(false)
+  // 输入框自己的缓冲：组字期间 DOM 里是拼音，必须原样回显，否则 React 会把受控值改回去、打断输入法
+  const [raw, setRaw] = useState(value)
+  const [ime, setIme] = useState('')
+  const [focused, setFocused] = useState(false)
 
   useEffect(() => {
-    if (autoFocus) setActive(0)
+    if (!composing.current) setRaw(value)
+  }, [value])
+
+  // 未声明 autoFocus 时不抢焦点：输入区在答题页是弱化的，键盘不该一进页就弹
+  useEffect(() => {
+    if (autoFocus) ref.current?.focus({ preventScroll: true })
   }, [autoFocus])
 
-  const cells = cellsOf(value, spec.length)
-
-  const write = (next: string[]) => onChange(next.join(''))
-
-  /** 一次输入可能带多个字符：输入法提交一个词、或浏览器合并按键都会这样。
-   *  以当前格内容开头 = 只是又敲了一个字符（取新的那个，前移一格）；
-   *  否则是整串提交（从当前格起逐格分配，前面的格子保留）。 */
-  const onInput = (i: number, raw: string) => {
-    if (!raw) {
-      const next = [...cells]
-      next[i] = ''
-      write(next)
-      return
-    }
-    const cur = cells[i]
-    if (raw.length > 1 && !(cur && raw.startsWith(cur))) {
-      const next = [...cells]
-      const chars = [...raw]
-      for (let k = 0; k < chars.length && i + k < spec.length; k++) next[i + k] = chars[k]
-      write(next)
-      setActive(Math.min(spec.length - 1, i + chars.length))
-      return
-    }
-    const ch = raw.length > 1 ? raw.slice(-1) : raw
-    const next = [...cells]
-    next[i] = ch
-    write(next)
-    setActive(i + 1)
+  const commit = (v: string) => {
+    const clipped = [...v.replace(/\s+/g, '')].slice(0, spec.length).join('')
+    setRaw(clipped)
+    onChange(clipped)
   }
 
-  const onPaste = (i: number, e: React.ClipboardEvent<HTMLInputElement>) => {
-    const text = e.clipboardData.getData('text')
-    e.preventDefault()
-    const next = [...cells]
-    const chars = [...text.replace(/\s+/g, '')]
-    for (let k = 0; k < chars.length && i + k < spec.length; k++) next[i + k] = chars[k]
-    write(next)
-    setActive(Math.min(spec.length - 1, i + chars.length))
+  // 光标钉在末尾：格子按顺序投影，中间插字会让后面的字整体错位
+  const pinCaret = (el: HTMLInputElement) => {
+    const n = el.value.length
+    if (!composing.current && (el.selectionStart !== n || el.selectionEnd !== n)) el.setSelectionRange(n, n)
   }
 
-  const onKeyDown = (i: number, e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === 'Backspace' && !cells[i] && i > 0) {
-      e.preventDefault()
-      const next = [...cells]
-      next[i - 1] = ''
-      write(next)
-      setActive(i - 1)
-    } else if (e.key === 'ArrowLeft' && i > 0) {
-      setActive(i - 1)
-    } else if (e.key === 'ArrowRight' && i < spec.length - 1) {
-      setActive(i + 1)
-    } else if (e.key === 'Enter') {
-      onSubmit?.()
-    }
-  }
+  // React 的 onSelect 靠 document 级 selectionchange 模拟，捕捉不到 input 内部的光标移动；
+  // 现代浏览器会在 input 元素上直接派发 selectionchange，点击、触摸拖动、方向键都覆盖
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const onSel = () => pinCaret(el)
+    el.addEventListener('selectionchange', onSel)
+    return () => el.removeEventListener('selectionchange', onSel)
+  }, [])
+
+  const chars = [...value]
+  const active = Math.min(chars.length, spec.length - 1)
 
   return (
-    <div className="play-cells" role="group" aria-label={`${spec.length} 格答案输入`} style={{ gridTemplateColumns: `repeat(${Math.min(spec.length, 10)}, minmax(0, 42px))` }}>
-      {cells.map((c, i) => (
-        <input
+    <div className="play-cells" style={{ gridTemplateColumns: `repeat(${Math.min(spec.length, 10)}, minmax(0, 42px))` }}>
+      {Array.from({ length: spec.length }, (_, i) => (
+        <span
           key={i}
-          ref={(el) => {
-            refs.current[i] = el
-          }}
+          aria-hidden="true"
           className={`play-cell${spec.kind === 'alpha' || spec.kind === 'digit' ? ' play-cell--alpha' : ''}`}
-          value={c}
-          disabled={disabled}
+          data-active={focused && i === active ? '1' : undefined}
           data-wrong={marks?.[i] === 'wrong' ? '1' : undefined}
           data-doubt={marks?.[i] === 'doubt' ? '1' : undefined}
-          inputMode={spec.kind === 'digit' ? 'numeric' : 'text'}
-          autoComplete="off"
-          autoCapitalize={spec.kind === 'alpha' ? 'characters' : 'off'}
-          spellCheck={false}
-          aria-label={`第 ${i + 1} 格`}
-          onChange={(e) => onInput(i, e.target.value)}
-          onPaste={(e) => onPaste(i, e)}
-          onKeyDown={(e) => onKeyDown(i, e)}
-          onFocus={(e) => {
-            armed.current = true
-            e.currentTarget.select()
-            if (active !== i) setActive(i)
-          }}
-        />
+        >
+          {chars[i] ?? ''}
+        </span>
       ))}
+      {ime ? <span className="play-cells__ime">{ime}</span> : null}
+      <input
+        ref={ref}
+        className="play-cells__input"
+        value={raw}
+        disabled={disabled}
+        inputMode={spec.kind === 'digit' ? 'numeric' : 'text'}
+        autoComplete="off"
+        autoCapitalize={spec.kind === 'alpha' ? 'characters' : 'off'}
+        spellCheck={false}
+        aria-label={`${spec.length} 格答案输入`}
+        onChange={(e) => (composing.current ? setRaw(e.target.value) : commit(e.target.value))}
+        onCompositionStart={(e) => {
+          pinCaret(e.currentTarget)
+          composing.current = true
+        }}
+        onCompositionUpdate={(e) => setIme(e.data)}
+        onCompositionEnd={(e) => {
+          composing.current = false
+          setIme('')
+          commit(e.currentTarget.value)
+        }}
+        onKeyDown={(e) => {
+          // 组字中的回车是输入法确认上屏，不是提交
+          if (e.key === 'Enter' && !composing.current && !e.nativeEvent.isComposing) onSubmit?.()
+        }}
+        onPointerUp={(e) => pinCaret(e.currentTarget)}
+        onSelect={(e) => pinCaret(e.currentTarget)}
+        onFocus={() => setFocused(true)}
+        onBlur={() => setFocused(false)}
+      />
     </div>
   )
 }
