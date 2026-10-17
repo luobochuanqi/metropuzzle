@@ -1,0 +1,64 @@
+/* 街道细节保留底图原貌，交互标记沿用网站的青绿与暖白。 */
+.street-map { position:relative; isolation:isolate; background:#f2f0e8; }
+.street-map-canvas { height:460px; width:100%; background:#e9ede6; font-family:var(--body); z-index:0; }
+.street-map-compact .street-map-canvas { height:330px; }
+.street-map-fallback { background:#eff6f3; }
+.street-map-fallback .map-svg { width:100%; max-height:460px; }
+.street-map-badge { position:absolute; z-index:450; top:16px; left:16px; max-width:calc(100% - 100px); padding:12px 15px; background:rgb(255 253 247 / .95); border:1px solid #dce3d9; border-radius:11px; box-shadow:0 3px 12px rgb(30 55 42 / .09); pointer-events:none; }
+.street-map-badge strong { display:block; color:#244c42; font:600 14px var(--body); }
+.street-map-badge span { display:block; color:#65786e; font:11px var(--body); margin-top:5px; }
+.street-map-tools { position:absolute; z-index:450; top:16px; right:16px; display:grid; gap:7px; }
+.street-map-tools button { padding:0 10px; min-width:48px; min-height:38px; border:1px solid #dce3d9; border-radius:9px; background:rgb(255 253 247 / .97); color:#315d50; font:12px var(--body); cursor:pointer; box-shadow:0 2px 6px rgb(30 55 42 / .06); }
+.street-map-tools button:disabled { opacity:.5; cursor:default; }
+.street-map-tools button:focus-visible,.street-marker:focus-visible { outline:3px solid #164f48; outline-offset:3px; }
+.street-marker { display:grid; place-items:center; border:0; background:none; cursor:pointer; }
+.street-pin { position:relative; display:grid; place-items:center; width:27px; height:27px; border:2px solid #fffdf7; border-radius:50%; color:#fff; background:#397768; font:600 12px var(--body); box-shadow:0 2px 5px rgb(23 56 43 / .25); }
+.street-pin.is-selected { background:#104e48; box-shadow:0 0 0 5px rgb(31 102 87 / .2),0 2px 6px rgb(23 56 43 / .3); }
+.street-pin.is-done { background:#7d978b; }
+.street-pin i { position:absolute; display:grid; place-items:center; width:12px; height:12px; top:-3px; right:-4px; border-radius:50%; background:#fffdf7; color:#376c54; font:700 9px var(--body); }
+.leaflet-tooltip.street-stop-label { border:1px solid #cddccf; border-radius:7px; background:#fffdf7; color:#244c42; font:600 12px var(--body); padding:7px 10px; box-shadow:0 2px 8px rgb(30 55 42 / .1); }
+.street-map .leaflet-control-zoom { border:1px solid #d2dcd0; border-radius:9px; overflow:hidden; box-shadow:0 2px 8px rgb(30 55 42 / .12); }
+.street-map .leaflet-top.leaflet-right .leaflet-control-zoom { margin-top:112px; margin-right:16px; }
+.street-map .leaflet-control-zoom a { width:36px; height:36px; line-height:36px; color:#315d50; background:#fffdf7; }
+.street-map .leaflet-control-attribution { color:#4e6459; font-size:10px; background:rgb(255 253 247 / .93); }
+.street-map .leaflet-control-attribution a { color:#315d50; }
+.street-map .leaflet-control-scale-line { border-color:#7d8e83; color:#425d4d; background:rgb(255 253 247 / .8); font-size:10px; }
+.street-map-notice { position:absolute; z-index:450; top:109px; left:16px; right:78px; width:fit-content; max-width:calc(100% - 94px); margin:0; padding:8px 11px; border-radius:8px; background:#fff8e5; color:#705f32; font:12px/1.5 var(--body); }
+.street-map-caption { display:flex; flex-wrap:wrap; align-items:center; gap:8px 15px; padding:12px 16px; color:#687d70; background:#fafaf5; font:11px/1.5 var(--body); border-top:1px solid #e2e6da; }
+.street-map-caption>span { display:flex; align-items:center; gap:6px; }
+.street-map-caption>span:last-child { margin-left:auto; }
+.street-map-caption i { width:7px; height:7px; border-radius:50%; background:#397768; }
+.map-line-key::before { content:""; width:18px; border-top:2px dashed #397768; }
+.board-map.street-board { position:relative; padding:0; background:#fafaf5; }
+.street-board .direction-map-heading { padding:17px 20px; background:#fff; }
+.street-board .street-map-canvas { height:540px; }
+.street-board .direction-place-card { position:absolute; z-index:450; bottom:83px; left:18px; right:18px; margin:0; padding:17px 20px; background:rgb(255 253 248 / .97); border:1px solid #e0e5db; border-radius:13px; box-shadow:0 7px 24px rgb(22 52 41 / .16); }
+.street-board .direction-place-copy h2 { font-size:20px; }
+.street-board .direction-open { min-width:66px; min-height:65px; padding:10px; }
+.street-board .street-map:has(.street-map-fallback:not([hidden]))+.direction-place-card { position:relative; left:auto; right:auto; bottom:auto; margin:12px 18px 18px; }
+.street-map-simple .street-map-badge { display:none; }
+.street-map-simple .street-map-notice { top:12px; right:84px; }
+.unfold-stage:has(.street-map) { aspect-ratio:auto; height:540px; }
+.unfold-svg .street-map { height:100%; }
+.unfold-svg .street-map-canvas { height:calc(100% - 54px); }
+:root.sunlight .street-map-caption,:root.sunlight .street-map-badge span { color:#304d3c; }
+@media(max-width:600px) {
+  .unfold-stage:has(.street-map) { height:480px; }
+  .street-map-canvas { height:390px; }
+  .street-map-compact .street-map-canvas { height:300px; }
+  .street-map-badge { top:12px; left:12px; padding:10px 12px; }
+  .street-map-tools { top:12px; right:12px; }
+  .street-map-tools button { min-height:40px; }
+  .street-map-caption { padding:10px 12px; gap:6px 13px; font-size:10px; }
+  .street-map-caption>span:last-child { width:100%; margin:0; }
+  .street-board .direction-map-heading { padding:15px; }
+  .street-board .street-map-canvas { height:520px; }
+  .street-board .direction-place-card { bottom:100px; left:12px; right:12px; padding:14px; gap:10px; }
+  .street-board .direction-place-copy h2 { font-size:17px; }
+  .street-board .direction-place-copy p { font-size:11px; }
+  .street-board .direction-place-status { font-size:10px; gap:6px; }
+  .street-board .direction-open { min-width:55px; min-height:58px; font-size:10px; padding:8px; }
+  .street-map .leaflet-control-attribution { font-size:9px; }
+  .street-map .leaflet-top.leaflet-right .leaflet-control-zoom { margin-right:12px; }
+  .street-map-notice { left:12px; font-size:11px; }
+}

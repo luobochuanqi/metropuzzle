@@ -4,7 +4,8 @@ import { getOfficialAdventures, planAdventure } from './adventure.js';
 import { STORAGE_KEY, loadProgress, saveProgress } from './storage.js';
 import { request, generateStream } from './api.js';
 import { enqueue, listQueue, removeQueued, savePhoto, listPhotos, deletePhoto } from './offline.js';
-import { mapSvg, unfoldMap, relativeDirection } from './map.js';
+import { unfoldMap, relativeDirection } from './map.js';
+import { streetMap, mountStreetMaps } from './street-map.js';
 import { icon } from './icons.js';
 
 const app = document.querySelector('#app');
@@ -34,6 +35,7 @@ let busy = false;
 let loading = false;
 let dialog = null;
 let animation = null;
+let disposeStreetMaps = () => {};
 let generationController = null;
 let stages = [];
 let startedGenerating = 0;
@@ -144,7 +146,7 @@ function detailScreen() {
   if (!pending) return empty('活动暂不可用','请返回活动页重新选择。');
   const item=summary(pending); const pub=item.publicStops || [];
   return `<div class="detail-cover">${cover(item.themeId)}<span class="cover-caption">AI 主题意象 · 以现场景观为准</span><span class="detail-cover-tag">${icon(item.themeId)}${e(item.themeName)}</span></div><div class="detail-intro"><div class="tag-row"><span class="tag">${e(labelFormat(item.format))}</span><span>${icon('user')}单人探索</span></div>${title(item.title,item.subtitle || item.summary)}${routeFacts(item)}</div>
-    <div class="detail-map"><div class="map-heading">${icon('route')}你的探索地图<span>公开地点 · 自由顺序</span></div>${mapSvg(pub,{pathIds:pub.map((s) => s.id)})}</div>
+    <div class="detail-map"><div class="map-heading">${icon('route')}你的探索地图<span>公开地点 · 自由顺序</span></div>${streetMap(pub,{pathIds:pub.map((s) => s.id)})}</div>
     <section class="story-block"><h2>故事从这里开始</h2><p>${e(item.intro || item.summary)}</p></section>
     <section><div class="section-heading"><h2>开始就能去的地点</h2><span>${pub.length} 处 · 顺序由你</span></div><div class="plain-list">${pub.map((s,i) => `<div class="plain-row"><span class="row-no">${i+1}</span><span><strong>${e(s.name)}</strong><small>${e(s.address || s.area)}</small></span>${s.id===item.recommendedStartId?'<span class="tag">推荐起点</span>':''}</div>`).join('')}</div><p class="quiet">其余地点按线索解锁，最终地点需要综合推理。</p></section>
     <details class="details-block"><summary>玩法、来源与出行说明</summary><p>仅与固定景观、人文信息和你自己的观察互动。无需询问路人、购买商品或联系工作人员。</p><p>可使用三级提示和答案解析；摄影为自主记录，也可用文字题继续。不会核验 GPS，不将答对等同于真实到访。</p><p>距离和时间为估算，不含往返起点。当前点位来自公开资料核对，开放与预约情况以现场为准。</p>${item.scopeNotice?`<p>${e(item.scopeNotice)}</p>`:''}${item.selectionNotice?`<p>${e(item.selectionNotice)}</p>`:''}<p>剧情为虚构创作。${item.source==='ai-assisted' ? '内容包含模型生成的叙事。' : '当前使用精选谜题与规则规划。'}</p></details>
@@ -168,7 +170,7 @@ function generatingScreen() {
 function unfoldScreen() {
   const game=active(); if (!game) return shelfScreen();
   const visible=engine.availableStops(game);
-  return `${title(game.route.title,'展开公开地点，隐藏目的地留给线索。')}<div class="unfold-stage"><canvas aria-hidden="true"></canvas><div class="unfold-svg">${mapSvg(visible,{pathIds:visible.map((s) => s.id)})}</div><div class="paper-fold" aria-hidden="true"></div></div><p class="map-caption">${visible.length} 处可自由探索 · 相对位置示意</p><div class="button-row">${button('跳过演出','skip-animation','secondary')}${button('查看地点','open-map','primary','hidden')}</div>`;
+  return `${title(game.route.title,'展开公开地点，隐藏目的地留给线索。')}<div class="unfold-stage"><canvas aria-hidden="true"></canvas><div class="unfold-svg">${streetMap(visible,{pathIds:visible.map((s) => s.id)})}</div><div class="paper-fold" aria-hidden="true"></div></div><p class="map-caption">${visible.length} 处可自由探索 · 虚线仅示意点位连接</p><div class="button-row">${button('跳过演出','skip-animation','secondary')}${button('查看地点','open-map','primary','hidden')}</div>`;
 }
 function clueValue(stop) {
   if (stop.clue.cipher==='observation_lookup') return `<dl class="clue-lookup">${stop.clue.choices.map((choice)=>`<div><dt>${e(choice.observation)}</dt><dd>→ ${e(choice.letters || '空白')}</dd></div>`).join('')}</dl>`;
@@ -197,7 +199,7 @@ function boardScreen() {
   const direction=selected&&reference?relativeDirection(reference,selected):'';
   const directionPath=[...visible].sort((a,b)=>b.coordinates.lat-a.coordinates.lat || a.coordinates.lng-b.coordinates.lng).map(s=>s.id);
   return `<div class="tag-row"><span class="tag">${e(game.route.themeName)}</span><span>${game.playMode==='demo'?'演示体验':'单人探索'}</span></div>${title(game.route.title)}<div class="progress-line"><span>${game.solved.length} / ${game.route.stops.length} 处已完成${game.route.format==='score_rogaine'?` · ${engine.calculateScore(game).total} 分`:''}</span><span>${e(labelFormat(game.route.format))}</span></div><div class="progress-track"><span style="width:${game.solved.length/game.route.stops.length*100}%"></span></div>
-    <section class="board-map direction-board" aria-label="探索方位指引"><div class="direction-map-heading"><span>${icon('compass')}探索方位</span><small>点选地点，自由探索</small></div>${mapSvg(visible,{solvedIds:game.solved.map((s) => s.id),pathIds:directionPath,interactive:true,selectionOnly:true,selectedId:selected?.id})}
+    <section class="board-map direction-board street-board" aria-label="探索街道地图"><div class="direction-map-heading"><span>${icon('compass')}探索地图</span><small>点选地点，自由探索</small></div>${streetMap(visible,{solvedIds:game.solved.map((s) => s.id),pathIds:directionPath,interactive:true,selectionOnly:true,selectedId:selected?.id,overlayCard:true})}
       ${selected?`<div class="direction-place-card"><div class="direction-place-copy"><span class="direction-place-status">${solved(game,selected.id)?'已完成':'待探索'}<i></i>${direction==='参照点'?'方位参照点':e(direction)}</span><h2>${e(selected.name)}</h2><p>${direction==='参照点'?'以此为参照，查看其他地点的方位':`相对${e(reference.name)}`}</p></div><button class="direction-open" data-point="${e(selected.id)}" aria-label="查看${e(selected.name)}">${icon('arrow')}<span>查看地点</span></button></div>`:''}
     </section>
     <div class="section-heading"><h2>选择下一处</h2><button class="text-button" data-nav="clues">${icon('book')}线索手记</button></div>
@@ -241,7 +243,7 @@ function resultScreen(game=active()) {
   if (!game) return shelfScreen();
   const hintCount=Object.values(game.hintCounts).reduce((sum,n) => sum+n,0)+game.finaleHints;
   const minutes=Math.max(1,Math.round((Date.parse(game.completedAt)-Date.parse(game.startedAt))/60000));
-  return `<div class="completion-cover">${cover(game.route.themeId)}<span>${icon('check')}</span></div><div class="result-mark">${icon('flag')}<span>探索完成</span></div>${title(game.route.title,'城市的这一页，已经有了你的笔迹。')}<p class="result-ending">${e(game.route.finale.ending)}</p><div class="result-stats"><div><strong>${game.solved.length}</strong><small>处线索完成</small></div><div><strong>${minutes}</strong><small>分钟 · 本次计时</small></div><div><strong>${hintCount}</strong><small>次提示</small></div></div><div class="result-map">${mapSvg(engine.availableStops(game),{solvedIds:game.solved.map((s) => s.id),pathIds:game.solved.map((s) => s.id),compact:true})}</div>
+  return `<div class="completion-cover">${cover(game.route.themeId)}<span>${icon('check')}</span></div><div class="result-mark">${icon('flag')}<span>探索完成</span></div>${title(game.route.title,'城市的这一页，已经有了你的笔迹。')}<p class="result-ending">${e(game.route.finale.ending)}</p><div class="result-stats"><div><strong>${game.solved.length}</strong><small>处线索完成</small></div><div><strong>${minutes}</strong><small>分钟 · 本次计时</small></div><div><strong>${hintCount}</strong><small>次提示</small></div></div><div class="result-map">${streetMap(engine.availableStops(game),{solvedIds:game.solved.map((s) => s.id),pathIds:game.solved.map((s) => s.id),compact:true})}</div>
     <p class="score-summary">本次集点 ${engine.calculateScore(game).total} / ${engine.calculateScore(game).possible} 分</p><p class="quiet">${game.playMode==='demo'?'演示完成，不计入实地模式的成绩榜。':'记录反映答题过程，不作为真实到访证明。'}${game.finaleAssisted?' · 终局使用辅助':''}</p>
     <section class="rating-panel"><h2>这次探索，感觉如何？</h2><div class="rating-stars" aria-label="活动评分">${[1,2,3,4,5].map((n) => `<button data-rating="${n}" ${rating?'disabled':''} class="${n<=(rating || 0)?'selected':''}" aria-label="${n} 星">${icon('star')}</button>`).join('')}</div><p class="quiet">${rating?`已记录 ${rating} 星评价，谢谢你的反馈。`:'完成后可评一次分。'}</p></section>${feedback?`<p class="feedback ${feedback.type}" role="status">${e(feedback.message)}</p>`:''}
     <div class="button-row">${button('保存纪念卡','share-card')}${button('封存进档案','archive','secondary')}</div><button class="text-button" data-action="show-rank">查看本次成绩</button><div id="rank-result"></div>${lastShare?button('复制活动分享链接','copy-share','text'):''}`;
@@ -268,7 +270,7 @@ function profileScreen() {
   const points=me?.points || 0;
   const solvedStops=[...new Map(historyItems.flatMap((g) => g.route.stops.filter((s) => solved(g,s.id))).map((s) => [s.id,s])).values()];
   return `<div class="profile-cover"><span>每一次出发，都留下足迹。</span>${icon('route')}</div><section class="profile-heading"><span class="avatar">${icon('compass')}</span><div><h1 id="page-title" tabindex="-1">${e(settings.nickname)}</h1><p>Lv.${e(level)} · ${e(points)} 探索积分</p></div><button class="icon-button" data-nav="settings" aria-label="设置">${icon('settings')}</button></section><div class="result-stats"><div><strong>${completed}</strong><small>次完成</small></div><div><strong>${stopCount}</strong><small>处线索</small></div><div><strong>${Number(distance).toFixed(1)}</strong><small>估算公里</small></div></div>
-    <section><div class="section-heading"><h2>我的城市足迹</h2><button class="text-button" data-nav="photos">${icon('camera')}照片</button></div>${solvedStops.length?`<div class="profile-map">${mapSvg(solvedStops,{solvedIds:solvedStops.map((s) => s.id),compact:true})}</div>`:'<p class="quiet empty-inline">完成的地点会逐一出现在这里。</p>'}</section>
+    <section><div class="section-heading"><h2>我的城市足迹</h2><button class="text-button" data-nav="photos">${icon('camera')}照片</button></div>${solvedStops.length?`<div class="profile-map">${streetMap(solvedStops,{solvedIds:solvedStops.map((s) => s.id),compact:true})}</div>`:'<p class="quiet empty-inline">完成的地点会逐一出现在这里。</p>'}</section>
     <section><div class="section-heading"><h2>探索徽章</h2><span>点按查看解锁条件</span></div><div class="badge-row">${(me?.badges?.length?me.badges:[{name:'初次启程',description:'完成一次探索解锁',earned:historyItems.length>0},{name:'独立解谜',description:'不用提示完成解锁',earned:historyItems.some((g) => !g.finaleHints&&!Object.values(g.hintCounts).some(Boolean))}]).map((b) => `<details class="badge ${b.earned===false || b.unlocked===false?'locked':''}"><summary>${icon('badge')}<strong>${e(b.name || b.title || b.id)}</strong></summary><small>${e(b.description || '')}</small></details>`).join('')}</div></section>
     <section><div class="section-heading"><h2>探索档案</h2><span>${historyItems.length} 份</span></div>${historyItems.length?historyItems.map((g) => `<button class="record-row" data-record="${e(gameKey(g))}"><span class="record-stamp">${icon('flag')}</span><span><strong>${e(g.route.title)}</strong><small>${fmtDate(g.completedAt)} · ${g.solved.length} 处${g.playMode==='demo'?' · 演示':''}</small></span>${icon('arrow')}</button>`).join(''):empty('下一份档案，属于你','完成探索后，线索与故事都会留在这里。')}</section>`;
 }
@@ -294,6 +296,7 @@ function reportScreen() {
   return `${title('这条路线如何生成','查看真实阶段、素材依据与未验证项。')}<div class="report-summary"><span class="tag">${report.mode==='ai-assisted'?'AI 辅助叙事':'精选内容模式'}</span><span>${e(({needs_review:'可体验 · 现场待核实',ready:'已校验',fallback:'使用精选回退'})[report.status] || report.status)}</span><span>${((report.metrics?.durationMs || 0)/1000).toFixed(2)} 秒</span></div><ol class="stage-list">${(report.stages || []).map((s) => `<li class="done"><span class="stage-mark">${icon('check')}</span><div><strong>${e(s.name)}</strong><p>${e(({complete:'完成',cached:'复用已校验内容',failed:'未完成'})[s.status] || s.status)} · ${((s.durationMs || 0)/1000).toFixed(2)} 秒</p></div></li>`).join('')}</ol><details class="details-block"><summary>查看详细校验记录</summary>${(report.checks || []).map((c) => `<div class="check-row"><span class="check-status ${e(c.status)}">${e(({pass:'通过',fail:'未通过',unknown:'未验证',warn:'提示'})[c.status] || c.status)}</span><div><strong>${e(c.ruleId)}</strong><p>${e(c.message)}</p></div></div>`).join('')}</details>${report.fallbackReasons?.length?`<section><h2>回退说明</h2>${report.fallbackReasons.map((r) => `<p>${e(r)}</p>`).join('')}</section>`:''}<p class="quiet">未配置街景或图像核验时，现场状态保持“未验证”。文献核对不等同于实地测试。</p>${button('查看路线','generated-detail')}`;
 }
 function render() {
+  disposeStreetMaps();
   animation?.dispose(); animation=null;
   photoUrls.forEach((url) => URL.revokeObjectURL(url));photoUrls=[];
   document.documentElement.dataset.surface='travel';
@@ -301,6 +304,7 @@ function render() {
   document.documentElement.classList.toggle('sunlight',settings.sunlight);
   const pages={shelf:shelfScreen,detail:detailScreen,shared:detailScreen,contract:contractScreen,generating:generatingScreen,unfold:unfoldScreen,board:boardScreen,story:storyScreen,task:taskScreen,clues:cluesScreen,result:resultScreen,boards:boardsScreen,hall:hallScreen,profile:profileScreen,record:recordScreen,settings:settingsScreen,photos:photosScreen,services:servicesScreen,report:reportScreen};
   app.innerHTML=shell((pages[screen] || shelfScreen)());
+  disposeStreetMaps=mountStreetMaps(app,{context:screen,onSelect:selectMapStop});
   if (screen==='unfold') animation=unfoldMap(document.querySelector('.unfold-stage'),{reducedMotion:settings.skipAnimation || matchMedia('(prefers-reduced-motion: reduce)').matches,onComplete:() => {const b=document.querySelector('[data-action="open-map"]'); if(b){b.hidden=false; b.focus();} document.querySelector('[data-action="skip-animation"]')?.setAttribute('hidden','');}});
   if (dialog) document.querySelector('.modal button')?.focus();
 }
@@ -509,6 +513,13 @@ app.addEventListener('submit',async(event) => {
     else window.scrollTo({top:0,behavior:'smooth'});
   }
 });
+function selectMapStop(id) {
+  const stop=active()&&engine.availableStops(active()).find(s=>s.id===id);
+  if(!stop)return;
+  mapSelectedId=stop.id;render();
+  requestAnimationFrame(()=>[...app.querySelectorAll('[data-street-stop],[data-map-select]')].find(el=>(el.dataset.streetStop || el.dataset.mapSelect)===stop.id && !el.closest('[hidden]'))?.focus({preventScroll:true}));
+  announce(`已选择${stop.name}`);
+}
 app.addEventListener('click',async(event) => {
   const nav=event.target.closest('[data-nav]');
   if(nav){event.preventDefault();const next=nav.dataset.nav;if(screen==='generating'&&busy)generationController?.abort();go(next);if(next==='services')loadServices();if(next==='hall')loadMe();return;}
@@ -517,8 +528,7 @@ app.addEventListener('click',async(event) => {
   const selection=event.target.closest('[data-map-select]');
   if(selection){
     event.preventDefault();
-    const stop=active()&&engine.availableStops(active()).find(s=>s.id===selection.dataset.mapSelect);
-    if(stop){mapSelectedId=stop.id;render();[...app.querySelectorAll('[data-map-select]')].find(el=>el.dataset.mapSelect===stop.id)?.focus({preventScroll:true});announce(`已选择${stop.name}`);}
+    selectMapStop(selection.dataset.mapSelect);
     return;
   }
   const point=event.target.closest('[data-point]');

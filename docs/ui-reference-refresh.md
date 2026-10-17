@@ -103,3 +103,17 @@ Use case: photorealistic-natural. Asset type: wide landscape photograph for the 
 - 代码恢复采用新提交，保留历史；探索方位图与单人解谜功能沿用原版本。离线缓存升至 v10，避免旧页面样式残留。
 - 验证：130 项测试通过，37 个 JavaScript 文件语法检查通过；1280px 桌面与 390px 手机页面无横向溢出，图片正常，精选卡片正确进入详情，未观察到控制台错误或警告。已有探索存档未重置。
 - 当前效果：[恢复后的首页](qa/editorial-home-restored.png)。
+
+
+## 街道底图与探索路径（2026-10-17）
+- 将详情、探索、展开地图、完成页和个人足迹中的地图接入 Leaflet 1.9.4 与 OpenStreetMap 标准街道底图。上海街道、河流与地标真实加载；编号标记、虚线路径、选中卡片沿用青绿和米白。
+- 支持拖动、缩放、全览、点选、Enter/空格选择；点选后保留视野，返回地图保留本次选择。手机改为上下排列，信息卡留出地图和署名空间。
+- 地图只接收当前可见点位的 ID、名称、坐标、完成状态；不将题目、答案或尚未解锁的坐标传入地图组件。坐标沿用原有街区级参考值，虚线只示意连接，实际步行导航仍使用地点手记的外部入口。
+- 网络或底图库失败时显示明确提示；可手动切换原有离线简图，切换后选择地点仍保留该模式。未添加 GPS 定位或新的到场条件。
+- 第三方文件位于 `public/vendor/leaflet/`，附带原 BSD-2-Clause LICENSE；从官方文档指定的 unpkg 1.9.4 下载，JS/CSS 分别通过官方 SHA-256 校验。原版首页、谜题和 Agent 流程保持原状。
+- 底图配置独立放在 `public/map-config.js`。保留 Leaflet、OpenStreetMap 可见署名；瓦片按当前视野加载，使用浏览器正常缓存，不预取、不写入 Service Worker 离线包。服务端现有 Referrer-Policy 支持正常来源标识。正式大流量使用需单独选择有保障的地图服务，公共瓦片没有 SLA。
+- 参考：[Leaflet 官方快速入门](https://leafletjs.com/examples/quick-start/)、[下载与校验值](https://leafletjs.com/download.html)、[OSM 瓦片使用政策](https://operations.osmfoundation.org/policies/tiles/)。
+- 离线壳升级至 v12，包含本地地图库、配置和新地图组件；不缓存外部地图瓦片。
+- 验证：133 项测试通过，39 个项目 JavaScript 文件语法检查通过；新增公开数据最小化、隐藏节点过滤、坐标有效性和名称转义测试。修复初始化及配置加载问题后，浏览器未观察到新增警告或错误。
+- 浏览器实测：1280px、390px、320px 无页面横向溢出；上海底图加载、点选与详情跳转、缩放、全览、键盘选择、简图切换和模式保持正常；详情仅显示 3 个初始地点，测试存档地图按 2/6 进度显示 5 个已公开地点。未重置用户存档；未验证真实携程 App WebView、真实断网切换或户外行走。
+- 当前效果：[桌面地图](qa/street-map-desktop.png)、[手机地图](qa/street-map-mobile.png)。
