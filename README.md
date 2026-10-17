@@ -14,6 +14,8 @@ node --env-file-if-exists=.env server.mjs
 
 首次运行自动创建 `.local/metropuzzle.sqlite`。没有 `.env` 也可以使用精选活动；AI 与携程服务配置见 [服务接入说明](docs/services-setup.md)。已有 `.env` 时请补充配置，避免覆盖现有凭证。
 
+服务器部署使用 [IP 部署说明](docs/deployment.md) 和 `deploy/` 中的 Nginx、systemd 配置；支持 HTTP IP 访问，HTTPS 专属的离线页面缓存需绑定域名后开启。
+
 ## 可游玩的功能
 
 - **地点实景图**：22 个内置地点各一张实景照片，地点手记、公开地点列表和地图选中卡片复用同一资源；来源署名可展开，旧存档自动匹配。见[图片清单与许可](docs/place-photos.md)。

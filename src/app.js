@@ -1,3 +1,4 @@
+import { createId } from './identity.js';
 import { THEMES, DURATIONS, TRANSPORTS } from './data.js';
 import * as engine from './engine.js';
 import { getOfficialAdventures, planAdventure } from './adventure.js';
@@ -331,7 +332,7 @@ async function startSession(mode='onsite',confirmed=false) {
     if (!error.offline) {notice=error.message;busy=false;render();return;}
     const route=pending.stops?pending:official.find((r) => r.id===pending.id);
     if (!route) {notice='这条活动尚未缓存，请联网后开始。';busy=false;render();return;}
-    currentSession=null;applyGame({...engine.createGame(route),sessionId:`local-${crypto.randomUUID()}`,localOnly:true,playMode:mode});notice='当前为离线探索，进度保存在本机；联网后可作为未核验记录同步。';
+    currentSession=null;applyGame({...engine.createGame(route),sessionId:`local-${createId()}`,localOnly:true,playMode:mode});notice='当前为离线探索，进度保存在本机；联网后可作为未核验记录同步。';
   }
   busy=false;rating=null;go('unfold');eventLog('card_cta',{adventureId:pending.id,mode,...(sharedSlug?{shareSlug:sharedSlug}:{})});
 }
@@ -367,7 +368,7 @@ async function mutate(action,payload={}) {
   if(busy||!active()) return;
   if(flushing){notice='正在同步之前的操作，请稍后提交。';render();return;}
   busy=true;
-  const body={...payload,opId:crypto.randomUUID()};
+  const body={...payload,opId:createId()};
   let result;
   try {
     if(active().sessionId && !active().localOnly && queuedCount===0) {
@@ -458,11 +459,11 @@ async function addPhoto(file,proof=false) {
 let pendingPhoto=null;
 async function saveRating(score) {
   if(!active()?.completedAt||rating) return;
-  try {const response=await request(`/api/sessions/${active().sessionId}/rating`,{score,opId:crypto.randomUUID()});applySession(response.session);rating=score;feedback={type:'success',message:'评价已保存。'};}
+  try {const response=await request(`/api/sessions/${active().sessionId}/rating`,{score,opId:createId()});applySession(response.session);rating=score;feedback={type:'success',message:'评价已保存。'};}
   catch(error){feedback={type:'error',message:active().localOnly?'离线记录联网同步后可评分。':error.message};}
   render();
 }
-function eventLog(name,payload={}) {request('/api/events',{name,payload,opId:crypto.randomUUID()}).catch(() => {});}
+function eventLog(name,payload={}) {request('/api/events',{name,payload,opId:createId()}).catch(() => {});}
 async function exportCard() {
   const game=viewing || active();if(!game?.completedAt)return;
   try {
@@ -567,7 +568,7 @@ app.addEventListener('click',async(event) => {
   else if(action==='replay-record'){sharedSlug=null;pending=viewing.route;viewing=null;go('detail');}
   else if(action==='add-photo'){viewing=null;go('photos');}
   else if(action==='share-card')exportCard();
-  else if(action==='copy-share'){if(lastShare){try{await navigator.clipboard.writeText(lastShare);notice='分享链接已复制，仅当前本机可访问。';}catch{notice=lastShare;}render();}}
+  else if(action==='copy-share'){if(lastShare){try{await navigator.clipboard.writeText(lastShare);notice='分享链接已复制。';}catch{notice=lastShare;}render();}}
   else if(action==='show-rank'){try{const rank=await request(`/api/sessions/${active().sessionId}/rank`);document.querySelector('#rank-result').textContent=rank.eligible?`本机同活动排名第 ${rank.rank}。${rank.notice || ''}`:rank.notice;}catch(error){document.querySelector('#rank-result').textContent=error.message;}}
   else if(action==='load-services')loadServices();
   else if(action==='sync')flushQueue();
@@ -597,6 +598,6 @@ async function initialize() {
   const shared=location.pathname.match(/^\/a\/([^/]+)$/);
   if(shared){try{const data=await request(`/api/share/${encodeURIComponent(shared[1])}`);pending=data.adventure || data;sharedSlug=shared[1];screen='shared';}catch(error){notice=error.message;}}
   render();eventLog('shelf_view');
-  if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch((error) => console.info('[MetroPuzzle] 离线缓存未启用：',error.message));
+  if(window.isSecureContext && 'serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch((error) => console.info('[MetroPuzzle] 离线缓存未启用：',error.message));
 }
 initialize();

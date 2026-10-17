@@ -1,0 +1,31 @@
+[Unit]
+Description=MetroPuzzle city exploration
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=metropuzzle
+Group=metropuzzle
+WorkingDirectory=/opt/metropuzzle/current
+Environment=NODE_ENV=production
+EnvironmentFile=/etc/metropuzzle.env
+ExecStart=/opt/metropuzzle/runtime/bin/node /opt/metropuzzle/current/server.mjs
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+StateDirectory=metropuzzle
+StateDirectoryMode=0700
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/metropuzzle
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+MemoryMax=768M
+TasksMax=64
+
+[Install]
+WantedBy=multi-user.target

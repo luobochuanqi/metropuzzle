@@ -1,3 +1,4 @@
+import { createId } from './identity.js';
 const DB_NAME = 'metropuzzle-private-v1';
 let database;
 function db() {
@@ -38,7 +39,7 @@ export async function savePhoto(file, { sessionId, nodeId, caption = '' }) {
     canvas.getContext('2d').drawImage(bitmap, 0, 0, canvas.width, canvas.height);
     const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.85));
     if (!blob) throw new Error('无法处理这张照片，请换一张重试');
-    const photo = { id: crypto.randomUUID(), sessionId, nodeId, caption: caption.slice(0, 120), createdAt: new Date().toISOString(), blob, verification: 'self_reported', coordinates: null };
+    const photo = { id: createId(), sessionId, nodeId, caption: caption.slice(0, 120), createdAt: new Date().toISOString(), blob, verification: 'self_reported', coordinates: null };
     await transact('photos', 'readwrite', (store) => store.put(photo));
     return photo;
   } finally { bitmap.close(); }

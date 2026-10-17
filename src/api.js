@@ -1,6 +1,7 @@
+import { createId } from './identity.js';
 import { getExplorerId } from './storage.js';
 let explorerId;
-try { explorerId = getExplorerId(localStorage); } catch { explorerId = crypto.randomUUID(); }
+try { explorerId = getExplorerId(localStorage); } catch { explorerId = createId(); }
 export async function request(path, body, options = {}) {
   let response;
   try {

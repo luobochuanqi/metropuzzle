@@ -1,3 +1,4 @@
+import { createId } from './identity.js';
 import { migrateRoute, isUnlocked } from './engine.js';
 
 // 沿用旧键，让升级后的页面能够找回已有旅程。
@@ -140,7 +141,7 @@ export function getExplorerId(storage) {
     const stored = storage.getItem(EXPLORER_KEY);
     if (typeof stored === 'string' && /^[A-Za-z0-9_-]{16,128}$/.test(stored)) return stored;
   } catch { /* 存储被禁用时，本页面仍可使用临时匿名标识。 */ }
-  volatileExplorerId ||= globalThis.crypto.randomUUID();
+  volatileExplorerId ||= createId();
   try { storage.setItem(EXPLORER_KEY, volatileExplorerId); } catch { /* 无账号登录，不把临时标识描述为跨设备身份。 */ }
   return volatileExplorerId;
 }
