@@ -43,6 +43,24 @@ AI_API_KEY=your-api-key
 
 支持严格结构化输出的提供方可额外设置 `AI_STRICT_SCHEMA=true`。默认使用 `json_object`，无论哪种模式，本地仍检查输出字段、长度、地点 ID、公开起点及隐藏名称泄露。不要对不支持该能力的服务盲目启用 strict schema。
 
+### B.AI 配置
+
+根据 [B.AI 接口文档](https://docs.b.ai/llmservice/api/) 与当前凭证的 `/models` 返回结果，本机使用以下非敏感配置：
+
+```dotenv
+AI_BASE_URL=https://api.b.ai/v1
+AI_MODEL=gpt-6-luna
+AI_REASONING_EFFORT=none
+AI_TOKEN_LIMIT_FIELD=max_completion_tokens
+AI_STRICT_SCHEMA=true
+```
+
+`AI_API_KEY` 另填本机 `.env`，不要提交。B.AI 的 [GPT-6 Luna 文档](https://docs.b.ai/llmservice/models/gpt-6-luna/) 说明该模型支持关闭推理和结构化输出；本任务只需受约束的短篇叙事。API 密钥的可用模型可能不同，模型名须以该凭证实际返回为准。
+
+`AI_REASONING_EFFORT` 留空时不传推理参数；非空只接受 `none/minimal/low/medium/high/xhigh/max`，具体可用值由模型决定。开启推理时不发送 `temperature`。`AI_TOKEN_LIMIT_FIELD` 仅接受 `max_tokens`（默认）或 `max_completion_tokens`。请求不跟随重定向，配置变化会使旧模型缓存失效。
+
+实际测试中，B.AI 的 JSON 对象模式要求消息中明确出现小写 `json`，现已同时放入系统说明与输入的 `outputFormat`。严格输出使用当前路线的地点 ID 与地点数量约束；所有返回仍须通过本地验证。服务失败只记录安全类别与 HTTP 状态，不记录供应商原始错误文本或凭证。
+
 从网页“定制探索”启动生成，查看实际阶段和生成报告。成功模型结果显示 AI 叙事来源；未配置、超时、服务错误或输出不合规时显示精选内容或回退说明。模型仅选择公开起点并创作虚构故事，不生成未经核对的地点、标准答案或现场可达结论。任务和答案仍由确定性规则校验。
 
 默认评测不调用真实服务：
@@ -57,7 +75,7 @@ node scripts/evaluate-agent.mjs --matrix --output /tmp/metropuzzle-agent-evaluat
 node --env-file-if-exists=.env scripts/evaluate-agent.mjs --live --output /tmp/metropuzzle-agent-live.json
 ```
 
-`--live` 会产生实际模型请求。报告只保留实际耗时、调用数、服务返回的 token 用量和门禁结果；没有用量时记录 `null`，不伪造成本。当前工作区尚未取得模型地址、模型名和密钥，因此真实 AI 验收仍待完成。
+`--live` 会产生实际模型请求。报告只保留实际耗时、调用数、服务返回的 token 用量和门禁结果；没有用量时记录 `null`，不伪造成本。2026-10-17 本机已用 B.AI 完成真实生成与页面验证，详见 [验收记录](acceptance-2026-10-17.md#7-bai-真实模型接入)。该结论限于已测样本，不是所有模型、参数与主题组合均完成实网评估。
 
 ## 3. 携程 MCP
 
@@ -90,7 +108,7 @@ node --env-file-if-exists=.env scripts/evaluate-agent.mjs --live --output /tmp/m
 
 携程状态区分 `unconfigured`、`live`、`cached`、`stale`、`empty`、`unsupported` 和 `error`。请求失败且有旧缓存时显示过期，不冒充实时结果。相同外部请求合并；缺少工具 schema 或参数不符合要求时拒绝猜测调用。模型不合规回退不会写成成功 AI 缓存。
 
-每个外部请求有超时边界；叙事阶段最多重试一次，其余已完成阶段不重复跑。取消生成不会把不完整路线作为可玩活动。外部服务失败不影响已有精选谜题验答。
+每个外部请求有超时边界；叙事阶段单次最多25秒、最多重试一次，其余已完成阶段不重复跑。同参共享请求等待最多70秒，页面总等待上限75秒，覆盖素材检索、两次叙事和校验预算。取消生成不会把不完整路线作为可玩活动。外部服务失败不影响已有精选谜题验答。
 
 ## 5. 常见问题
 

@@ -316,7 +316,7 @@ async function generate() {
   busy=true; stages=[]; generationResult=null;report=null;startedGenerating=performance.now();
   generationController=new AbortController();go('generating');
   try {
-    const data=await generateStream(preferences,{signal:AbortSignal.any([generationController.signal,AbortSignal.timeout(60000)]),onStage(stage){stages=stages.filter((s) => (s.id || s.stage)!==(stage.id || stage.stage));stages.push(stage);if(screen==='generating')render();}});
+    const data=await generateStream(preferences,{signal:AbortSignal.any([generationController.signal,AbortSignal.timeout(75000)]),onStage(stage){stages=stages.filter((s) => (s.id || s.stage)!==(stage.id || stage.stage));stages.push(stage);if(screen==='generating')render();}});
     generationResult=data;pending=data.adventure;sharedSlug=null;report=data.report;apiReady=true;
     if(screen==='generating') render();
   } catch(error) {

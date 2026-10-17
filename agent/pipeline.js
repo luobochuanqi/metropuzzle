@@ -2,12 +2,12 @@ import { createHash, randomUUID } from 'node:crypto';
 import { THEMES } from '../src/data.js';
 import { getCatalog } from '../src/catalog.js';
 import { ADVENTURE_CONTENT_VERSION } from '../src/adventure.js';
-import { addAiNarrative, getAiConfig, validateNarrative } from '../src/ai.js';
+import { addAiNarrative, getAiConfig, validateNarrative, AI_TIMEOUT_MS } from '../src/ai.js';
 import { CONTENT_POLICY_VERSION, groundAdventure } from './grounding.js';
 import { validateAdventure } from './validate.js';
 import { evaluateAdventure } from './evaluate.js';
 
-export const PIPELINE_VERSION = 'landmark-agent-1';
+export const PIPELINE_VERSION = 'landmark-agent-2';
 export const STAGES = [
   ['S1', '理解探索偏好'], ['S2', '选择单人定向赛制'], ['S3', '核对地点与素材来源'],
   ['S4', '检查路线和解锁图'], ['S5', '实例化固定景观任务'], ['S6', '编织独立剧情'], ['S7', '校验并生成报告'],
@@ -76,7 +76,7 @@ export async function generateAdventure(preferences, options = {}) {
   if (active) {
     active.events.forEach((event) => safeNotify(options.onStage, event));
     if (options.onStage) active.listeners.add(options.onStage);
-    try { const result = await bounded(() => active.promise, 35_000, options.signal); return { ...structuredClone(result), report: { ...structuredClone(result.report), shared: true } }; }
+    try { const result = await bounded(() => active.promise, 70_000, options.signal); return { ...structuredClone(result), report: { ...structuredClone(result.report), shared: true } }; }
     finally { active.listeners.delete(options.onStage); }
   }
   const entry = { listeners: new Set(options.onStage ? [options.onStage] : []), events: [], promise: null };
@@ -146,10 +146,11 @@ async function execute(spec, options) {
   }, { mode: 'grounded-templates', generatedFacts: false });
   await stage(5, async (record) => {
     const attempts = options.config ? Math.min(2, Math.max(1, (options.maxLocalRetries ?? 1) + 1)) : 1;
+    const timeoutMs = Number.isFinite(options.aiTimeoutMs) ? Math.min(AI_TIMEOUT_MS, Math.max(1, options.aiTimeoutMs)) : AI_TIMEOUT_MS;
     for (let attempt = 1; attempt <= attempts; attempt += 1) {
       cancelled(signal); record.attempts = attempt;
       if (attempt > 1) { retries += 1; record.status = 'retrying'; record.details = { mode: 'llm', repair: 'narrative-only' }; options.emit(record); }
-      const result = await bounded(() => options.narrative(baseline, { env: options.env || process.env, fetchImpl: options.fetchImpl, timeoutMs: options.aiTimeoutMs || 8000, logger: options.logger || console, signal }), Math.min(12_500, (options.aiTimeoutMs || 8000) + 500), signal)
+      const result = await bounded(() => options.narrative(baseline, { env: options.env || process.env, fetchImpl: options.fetchImpl, timeoutMs, logger: options.logger || console, signal }), timeoutMs + 500, signal)
         .catch((error) => { cancelled(signal); return { ...baseline, narrativeSource: 'curated', generationMeta: { modelCalls: options.config ? 1 : 0, tokens: null, outcome: 'fallback' } }; });
       modelCalls += result.generationMeta?.modelCalls || 0;
       if (Number.isFinite(result.generationMeta?.tokens)) tokens = (tokens || 0) + result.generationMeta.tokens;

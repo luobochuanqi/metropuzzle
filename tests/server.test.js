@@ -452,7 +452,8 @@ test('旧浏览器记录导入去重、保留内容，并隔离为未核验记�
 });
 
 test('SSE生成只发送真实阶段，活动和审计报告私有；失败报告可复核', async (t) => {
-  const base = await startServer(t, { adventureGenerator: async (preferences, options) => {
+  const base = await startServer(t, { aiTimeoutMs: 12345, adventureGenerator: async (preferences, options) => {
+    assert.equal(options.aiTimeoutMs, 12345);
     options.onStage({ id: 'S1', status: 'running' });
     options.onStage({ id: 'S1', status: 'complete' });
     return { route: planRoute(preferences), report: { status: 'complete', stages: ['S1'] } };

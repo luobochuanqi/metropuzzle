@@ -10,7 +10,7 @@ import { createStore, hash, fail } from './services/store.js';
 import { createMcpClient } from './services/mcp.js';
 import { getServiceModules } from './services/catalog.js';
 import { randomUUID } from 'node:crypto';
-import { addAiNarrative, getAiConfig } from './src/ai.js';
+import { addAiNarrative, getAiConfig, AI_TIMEOUT_MS } from './src/ai.js';
 
 const PROJECT_ROOT = path.dirname(fileURLToPath(import.meta.url));
 const BODY_LIMIT = 16 * 1024;
@@ -120,7 +120,7 @@ export function createServer({
   routePlanner = engine.planRoute,
   root = PROJECT_ROOT,
   logger = console,
-  aiTimeoutMs = 10_000,
+  aiTimeoutMs = AI_TIMEOUT_MS,
   dbPath = env.METROPUZZLE_DB_PATH || path.join(PROJECT_ROOT, '.local', 'metropuzzle.sqlite'),
   store: providedStore,
   adventureGenerator,
@@ -196,7 +196,7 @@ export function createServer({
         const emit = (event, value) => { if (!response.destroyed) response.write(`event: ${event}\ndata: ${JSON.stringify(value)}\n\n`); };
         try {
           const generate = adventureGenerator || (await import('./agent/pipeline.js')).generateAdventure;
-          const { route, report } = await generate(preferences, { routePlanner: planAdventure, env, fetchImpl, logger, signal: controller.signal, onStage: (stage) => emit('stage', stage), cache: store.cache, groundingProvider: mcp.groundingProvider });
+          const { route, report } = await generate(preferences, { routePlanner: planAdventure, env, fetchImpl, logger, aiTimeoutMs, signal: controller.signal, onStage: (stage) => emit('stage', stage), cache: store.cache, groundingProvider: mcp.groundingProvider });
           if (controller.signal.aborted) return;
           const adventure = { ...route, id: `generated-${randomUUID()}`, origin: 'generated' };
           store.putAdventure(adventure, owner);

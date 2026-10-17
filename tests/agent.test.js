@@ -6,6 +6,7 @@ import { generateAdventure, normalizeSpec } from '../agent/pipeline.js';
 import { groundAdventure, normalizeContentNotes, sourceUrl } from '../agent/grounding.js';
 import { validateAdventure, answerFormatMatches, walkMinutes } from '../agent/validate.js';
 import { validateJudgeResponse } from '../agent/evaluate.js';
+import { AI_TIMEOUT_MS } from '../src/ai.js';
 
 const preferences = { themeId: 'history', duration: 'half', transport: 'walk' };
 const aiEnv = { AI_BASE_URL: 'https://test.example/v1', AI_MODEL: 'test-model', AI_API_KEY: 'never-expose-this-secret' };
@@ -124,6 +125,30 @@ test('model failure is bounded and does not populate the successful generation c
   assert.equal(result.report.mode, 'curated');
   assert.equal(calls, 2);
   assert.equal(cacheWrites, 0);
+});
+
+test('pipeline gives the narrative its full bounded provider budget', async () => {
+  for (const [requested, expected] of [[undefined, AI_TIMEOUT_MS], [40, 40], [90000, AI_TIMEOUT_MS]]) {
+    let receivedTimeout;
+    await generateAdventure(preferences, {
+      routePlanner: fixture, env: {}, cache: false, aiTimeoutMs: requested,
+      narrative: async (route, options) => { receivedTimeout = options.timeoutMs; return { ...route, narrativeSource: 'curated' }; },
+    });
+    assert.equal(receivedTimeout, expected);
+  }
+});
+
+test('changing provider request settings invalidates successful narrative cache', async () => {
+  const store = new Map();
+  const cache = { get: (key) => store.get(key), set: (key, value) => store.set(key, value) };
+  let calls = 0;
+  const options = { routePlanner: fixture, cache, logger, fetchImpl: async (_url, request) => { calls += 1; return responseFor(request.body); } };
+  for (const extra of [{}, { AI_REASONING_EFFORT: 'none' }, { AI_REASONING_EFFORT: 'none', AI_TOKEN_LIMIT_FIELD: 'max_completion_tokens' }, { AI_STRICT_SCHEMA: 'true' }]) {
+    const result = await generateAdventure(preferences, { ...options, env: { ...aiEnv, ...extra } });
+    assert.equal(result.report.mode, 'ai-assisted');
+    assert.equal(result.report.metrics.modelCalls, 1);
+  }
+  assert.equal(calls, 4);
 });
 
 test('same preferences share in-flight work and later use validated cache with actual cache events', async () => {
