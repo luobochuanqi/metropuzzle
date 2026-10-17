@@ -19,7 +19,7 @@ let official = getOfficialAdventures();
 let shelf = official.map(summary);
 let shelfSource = '精选内容';
 let shelfSlice = 'tonight';
-let shelfTheme = 'all';
+let shelfBoard = null;
 let sharedSlug = null;
 let pending = null;
 let currentSession = null;
@@ -105,9 +105,9 @@ function currentTab() { return ['profile','record','settings','photos'].includes
 function shell(content) {
   const isRoot=['shelf','boards','hall','profile'].includes(screen);
   const backTo=['task','story','clues','services','result'].includes(screen) ? 'board' : ['record','settings','photos'].includes(screen) ? 'profile' : ['report','generating'].includes(screen) ? 'contract' : 'shelf';
-  return `<header class="topbar"><div class="topbar-inner">${isRoot ? `<span class="module-wordmark">${icon('compass')}<span class="brand-name">城境探谜<small>携程 · 城市探索</small></span></span>` : `<button class="icon-button" data-nav="${backTo}" aria-label="返回">${icon('back')}</button>`}<span class="topbar-title">${isRoot ? '' : ({detail:'活动详情',contract:'定制探索',generating:'准备探索',unfold:'展开地图',board:'探索地图',story:'地点手记',task:'线索任务',clues:'线索手记',result:'探索完成',record:'探索档案',settings:'偏好设置',photos:'我的照片',services:'旅途服务',report:'生成记录',shared:'分享的探索'}[screen] || '城境探谜')}</span><span class="topbar-city">上海 ${icon('pin')}</span></div></header>
+  return `<header class="topbar"><div class="topbar-inner">${isRoot ? `<span class="module-wordmark">${icon('compass')}<span class="brand-name">城境探谜<small>携程 · 城市探索</small></span></span>` : `<button class="icon-button" data-nav="${backTo}" aria-label="返回">${icon('back')}</button>`}${screen==='shelf'?`<nav class="home-topnav" aria-label="首页导航"><button data-action="browse-adventures" aria-current="page">城市探索</button><button data-nav="boards">人气榜单</button><button data-nav="hall">探索大厅</button><button data-nav="profile">我的档案</button></nav>`:`<span class="topbar-title">${isRoot ? '' : ({detail:'活动详情',contract:'定制探索',generating:'准备探索',unfold:'展开地图',board:'探索地图',story:'地点手记',task:'线索任务',clues:'线索手记',result:'探索完成',record:'探索档案',settings:'偏好设置',photos:'我的照片',services:'旅途服务',report:'生成记录',shared:'分享的探索'}[screen] || '城境探谜')}</span>`}<span class="topbar-city">上海 ${icon('pin')}</span></div></header>
     <main id="main" class="main ${isRoot?'with-tabs':''}">${notice ? `<div class="notice" role="status">${icon('info')}<span>${e(notice)}</span><button class="icon-button" data-action="dismiss-notice" aria-label="关闭提示">${icon('close')}</button></div>` : ''}${queuedCount ? `<div class="sync-line" role="status">${icon('clock')} ${queuedCount} 条操作待同步 ${button('重试','sync','text')}</div>` : ''}${content}</main>
-    ${isRoot || screen==='contract' ? `<nav class="tabbar icon-tabbar" aria-label="主导航">${[['shelf','compass','探索'],['boards','rank','榜单'],['contract','spark','AI 定制'],['hall','route','探索大厅'],['profile','user','我的档案']].map(([key,ic,text]) => `<button class="${key==='contract'?'nav-create':''}" data-nav="${key}" aria-label="${text}" title="${text}" ${((screen==='contract'?'contract':currentTab())===key)?'aria-current="page"':''}>${icon(ic)}${key==='contract'?'<span class="nav-ai" aria-hidden="true">AI</span>':''}<span class="nav-tooltip" aria-hidden="true">${text}</span></button>`).join('')}</nav>` : ''}
+    ${isRoot ? `<nav class="tabbar" aria-label="主导航">${[['shelf','compass','探索'],['boards','rank','榜单'],['hall','compass','大厅'],['profile','user','我的']].map(([key,ic,text]) => `<button data-nav="${key}" ${currentTab()===key?'aria-current="page"':''}>${icon(ic)}<span>${text}</span></button>`).join('')}</nav>` : ''}
     ${dialog ? modal() : ''}`;
 }
 function modal() {
@@ -116,21 +116,26 @@ function modal() {
   if (dialog==='assist') return `<div class="scrim"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><h2 id="modal-title">揭示最终地点</h2><p>这次探索将标记为使用辅助。揭示后仍需前往最终地点，完成现场任务。</p><div class="button-row">${button('再想一想','close-modal','secondary')}${button('揭示地点','confirm-assist')}</div></section></div>`;
   return '';
 }
-const metric = (name,value,label) => `<span class="icon-metric" role="img" aria-label="${e(label)}" title="${e(label)}">${icon(name)}<span aria-hidden="true">${e(value)}</span></span>`;
-function shelfCard(item) {
-  const publicCount=item.publicCount ?? item.publicStops?.length ?? 0, hiddenCount=Math.max(0,(item.stopCount || item.stops?.length || 0)-publicCount);
-  return `<article class="journey-card"><button class="journey-open" data-adventure="${e(item.id)}" aria-label="查看${e(item.title)}"><div class="journey-image">${cover(item.themeId)}<span class="journey-theme" title="${e(item.themeName || theme(item.themeId).name)}">${icon(item.themeId)}<span>${e(item.themeName || theme(item.themeId).name)}</span></span><div class="journey-heading"><span>${icon('pin')}${e(item.area || '上海')}</span><h2>${e(item.title)}</h2></div><span class="journey-arrow">${icon('arrow')}</span></div><div class="journey-copy"><p>${e(item.subtitle || item.summary || '从街巷中的细节，读懂一段城市故事。')}</p><div class="journey-metrics">${metric('clock',hours(item.estimatedMinutes),`预计 ${hours(item.estimatedMinutes)}`)}${metric('walk',`${item.distanceKm} km`,`估算路程 ${item.distanceKm} 公里`)}${metric('pin',publicCount,`${publicCount} 处公开地点`)}${metric('lock',hiddenCount,`${hiddenCount} 处待解锁地点`)}</div></div></button></article>`;
+function shelfCard(item,index) {
+  const publicCount=item.publicCount || item.publicStops?.length || 0;
+  return `<article class="adventure-card"><button class="card-open" data-adventure="${e(item.id)}" aria-label="查看${e(item.title)}"><div class="card-cover theme-${e(item.themeId)}">${cover(item.themeId)}<span class="card-theme">${icon(item.themeId)}${e(item.themeName || theme(item.themeId).name)}</span></div><div class="card-copy"><div class="card-topline"><span>${e(item.area || '上海')}</span></div><h2>${e(item.title)}</h2><p>${e(item.summary || item.subtitle || '从街巷中的细节，读懂一段城市故事。')}</p><div class="card-bottom"><span>${icon('clock')}${hours(item.estimatedMinutes)}</span><span>${icon('walk')}${e(item.distanceKm)} km</span></div><div class="card-footer"><span>${publicCount} 处公开 · ${(item.stopCount || 4)-publicCount} 处待解锁</span>${icon('arrow')}</div>${item.stats?.completedCount>=20 ? `<p class="social-proof">${item.stats.completedCount} 次本机完成${item.stats.rating ? ` · ${Number(item.stats.rating).toFixed(1)} 分` : ''}</p>` : ''}</div></button></article>`;
 }
 function shelfScreen() {
   const order={tonight:['finance','history','local','red'],weekend:['history','red','local','finance'],week:['local','red','history','finance']}[shelfSlice];
-  const ordered=[...shelf].filter(item=>shelfTheme==='all'||item.themeId===shelfTheme).sort((a,b)=>order.indexOf(a.themeId)-order.indexOf(b.themeId));
+  const ordered=[...shelf].sort((a,b)=>order.indexOf(a.themeId)-order.indexOf(b.themeId));
+  const featured=['history','local'].map(id=>shelf.find(item=>item.themeId===id)).filter(Boolean);
   const ongoing=active() && !active().completedAt ? active() : null;
-  return `<section class="discovery-intro"><div><span class="discovery-eyebrow">把日常，走成故事</span><h1 id="page-title" tabindex="-1">今天，想发现哪里？</h1></div><button class="round-action" data-nav="contract" aria-label="AI 定制探索" title="AI 定制探索">${icon('spark')}</button></section>
-    ${ongoing?`<button class="discovery-resume" data-nav="board" aria-label="继续上次探索 · ${ongoing.solved.length}/${ongoing.route.stops.length} 处 ${e(ongoing.route.title)}"><span class="resume-cover">${cover(ongoing.route.themeId)}</span><span class="resume-copy"><small>继续探索</small><strong>${e(ongoing.route.title)}</strong></span><span class="resume-progress" aria-label="${ongoing.solved.length} / ${ongoing.route.stops.length} 处已完成"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19"/><circle cx="22" cy="22" r="19" pathLength="100" stroke-dasharray="${ongoing.solved.length/ongoing.route.stops.length*100} 100"/></svg><span aria-hidden="true">${ongoing.solved.length}<small>/${ongoing.route.stops.length}</small></span></span>${icon('arrow')}</button>`:''}
-    <div class="discovery-filters"><div class="theme-pills" role="group" aria-label="探索主题">${[['all','grid','全部主题','全部'],...THEMES.map(t=>[t.id,t.id,t.name,({history:'历史',finance:'都市',red:'足迹',local:'烟火'})[t.id]])].map(([id,ic,name,short])=>`<button data-shelf-theme="${id}" aria-label="${name}" title="${name}" aria-pressed="${shelfTheme===id}">${icon(ic)}<span aria-hidden="true">${short}</span></button>`).join('')}</div><details class="discovery-sort"><summary class="round-action" aria-label="出发时间排序" title="出发时间排序">${icon('sliders')}</summary><div class="sort-options" role="group" aria-label="出发时间">${[['tonight','今夜'],['weekend','本周末'],['week','本周内']].map(([value,label])=>`<button data-time-slice="${value}" aria-pressed="${shelfSlice===value}">${label}${shelfSlice===value?icon('check'):''}</button>`).join('')}</div></details></div>
-    <section class="discovery-routes" aria-labelledby="curated-title"><div class="discovery-section-heading"><h2 id="curated-title">${shelfTheme==='all'?'精选探索':e(theme(shelfTheme).name)}</h2><div class="rail-controls"><button class="round-action" data-rail-direction="-1" aria-label="上一组路线" title="上一组路线">${icon('back')}</button><button class="round-action" data-rail-direction="1" aria-label="下一组路线" title="下一组路线">${icon('arrow')}</button></div></div><div class="journey-rail" tabindex="0" role="region" aria-label="探索路线，可左右滑动">${ordered.length?ordered.map(shelfCard).join(''):empty('暂时没有这类路线','试试其他主题。','contract','定制探索')}</div></section>
-    <button class="discovery-custom" data-nav="contract"><img src="/public/covers/home-riverside.jpg" alt="" loading="lazy"/><span class="custom-orbit">${icon('spark')}</span><span><strong>你的兴趣，你的路线</strong><small>AI 为你规划新的城市故事</small></span>${icon('arrow')}</button>
-    ${shelfSource==='离线精选内容'?'<p class="quiet">当前使用离线精选内容，联网后可刷新。</p>':''}<p class="discovery-footnote">${icon('user')}单人探索<span>·</span>${icon('lock')}线索解锁<span>·</span>封面为 AI 主题意象<button class="round-action" data-action="refresh" aria-label="刷新探索活动" title="刷新探索活动">${icon('refresh')}</button></p>`;
+  return `<div class="home-canvas"><section class="home-hero" aria-label="上海城市探索"><img class="home-landscape" src="/public/covers/home-riverside.jpg" alt="" fetchpriority="high"/><div class="home-hero-meta"><div class="home-interest-tags"><span>城市漫游</span><span>在地故事</span><span>解谜探索</span></div><span class="home-edition">SHANGHAI / 城市探索</span></div>
+      <div class="home-story"><p class="home-lead">换个方式，认识你生活的城市。</p><h1 id="page-title" tabindex="-1">从熟悉的街头，<br/><em>走进未读的故事。</em></h1><div class="home-hero-actions"><button class="home-start" data-nav="contract">开启我的探索 <span>${icon('arrow')}</span></button>${ongoing?`<button class="home-resume-link" data-nav="board" aria-label="继续上次探索 · ${ongoing.solved.length}/${ongoing.route.stops.length} 处 ${e(ongoing.route.title)}">${icon('route')}继续上次探索<span>${ongoing.solved.length} / ${ongoing.route.stops.length}</span></button>`:'<span class="home-invitation">选个主题，让好奇心带路。</span>'}</div></div>
+      ${featured.length?`<aside class="home-picks" aria-label="精选探索"><div class="home-picks-heading"><span>下一站灵感</span>${icon('spark')}</div><div class="home-picks-list">${featured.map((item,index)=>`<button class="home-pick" data-adventure="${e(item.id)}" aria-label="精选：${e(item.title)}"><span class="home-pick-top"><span>${e(item.themeName || theme(item.themeId).name)}</span><small>0${index+1}</small></span><h2>${e(item.title)}</h2><p>${e(item.area || '上海')}</p><div class="home-pick-image">${cover(item.themeId)}</div><span class="home-pick-bottom"><span>${hours(item.estimatedMinutes)} · ${item.publicCount ?? item.publicStops?.length ?? 0} 处公开</span>${icon('arrow')}</span></button>`).join('')}</div></aside>`:''}
+      <span class="home-image-caption">上海江岸 · AI 主题意象</span>
+    </section>
+    <div class="home-paper"><section class="home-intro" aria-labelledby="home-intro-title"><span class="home-plus" aria-hidden="true">＋</span><span class="home-plus" aria-hidden="true">＋</span><p>让好奇心，带你重新认识一座城</p><h2 id="home-intro-title">不必走得很远，<img src="/public/covers/history.jpg" alt="" loading="lazy"/><br/>也能发现<span>新的上海。</span></h2></section>
+    <section id="curated" class="home-curated" aria-labelledby="curated-title"><div class="shelf-toolbar"><div class="section-heading"><div><span class="section-kicker">FIND YOUR NEXT STORY</span><h2 id="curated-title" tabindex="-1">挑一程，出发吧</h2></div><button class="text-button" data-action="refresh" aria-label="刷新探索活动">${icon('refresh')}刷新</button></div><div class="time-slices" aria-label="出发时间">${[['tonight','今夜'],['weekend','本周末'],['week','本周内']].map(([value,label])=>`<button data-time-slice="${value}" aria-pressed="${shelfSlice===value}">${label}</button>`).join('')}</div></div>
+    <div class="shelf-grid">${ordered.map(shelfCard).join('')}</div></section>
+    <button class="custom-entry" data-nav="contract"><span class="custom-symbol">${icon('spark')}</span><span><strong>让 AI，为你规划下一程</strong><small>选个主题，把好奇心交给城市</small></span><span class="custom-link">定制探索 ${icon('arrow')}</span></button>
+    ${shelfBoard?.entries?.length?`<section class="shelf-popular"><div class="section-heading"><h2>本机人气</h2><button class="text-button" data-nav="boards">看全部 ${icon('arrow')}</button></div><ol class="shelf-ranking">${shelfBoard.entries.slice(0,3).map((r,i)=>`<li><span>${i+1}</span><strong>${e(r.title)}</strong><small>${r.completedCount} 次完成</small></li>`).join('')}</ol></section>`:''}
+    ${shelfSource==='离线精选内容'?'<p class="quiet">当前使用离线精选内容，联网后可刷新。</p>':''}<p class="footnote">${icon('compass')}单人自由探索 · 固定景观解谜 · 封面为 AI 主题意象</p></div></div>`;
 }
 function routeFacts(item) {
   return `<div class="route-facts"><div><strong>${hours(item.estimatedMinutes)}</strong><small>预计体验</small></div><div><strong>${item.stopCount ?? item.stops?.length} 处</strong><small>探索地点</small></div><div><strong>${e(item.distanceKm)} km</strong><small>估算路程</small></div></div>`;
@@ -138,13 +143,12 @@ function routeFacts(item) {
 function detailScreen() {
   if (!pending) return empty('活动暂不可用','请返回活动页重新选择。');
   const item=summary(pending); const pub=item.publicStops || [];
-  const hiddenCount=Math.max(0,(item.stopCount ?? item.stops?.length ?? 0)-pub.length);
-  return `<div class="adventure-detail"><div class="detail-cover">${cover(item.themeId)}<span class="cover-caption">AI 主题意象</span></div><div class="detail-sheet"><span class="sheet-handle" aria-hidden="true"></span><div class="detail-heading-row"><span class="detail-theme">${icon(item.themeId)}${e(item.themeName)}</span><span class="detail-format" title="${e(labelFormat(item.format))}" aria-label="${e(labelFormat(item.format))}">${icon('route')}</span></div>${title(item.title)}<p class="detail-location">${icon('pin')}${e(item.area || '上海')}</p><div class="detail-metrics">${metric('clock',hours(item.estimatedMinutes),`预计 ${hours(item.estimatedMinutes)}`)}${metric('walk',`${item.distanceKm} km`,`估算路程 ${item.distanceKm} 公里`)}${metric('pin',`${pub.length} 处`,`${pub.length} 处公开地点`)}${metric('lock',`${hiddenCount} 处`,`${hiddenCount} 处待解锁地点`)}</div>
-    <p class="detail-story">${e(item.intro || item.summary || item.subtitle)}</p>
-    <section class="detail-stops"><div class="discovery-section-heading"><h2>从这里开始</h2><span>${icon('pin')}${pub.length}</span></div><div class="detail-stop-list">${pub.map((stop,i)=>`<div class="detail-stop"><span class="detail-stop-number">${String(i+1).padStart(2,'0')}</span><div><strong>${e(stop.name)}</strong><small>${e(stop.address || stop.area)}</small></div>${stop.id===item.recommendedStartId?`<span title="推荐起点" aria-label="推荐起点">${icon('flag')}</span>`:icon('pin')}</div>`).join('')}</div><p class="detail-unlock-note">${icon('lock')}${hiddenCount} 处地点，等待线索解锁</p></section>
-    <details class="detail-map-disclosure"><summary>${icon('compass')}探索方位图${icon('arrow')}</summary><div class="detail-map">${mapSvg(pub,{pathIds:pub.map(stop=>stop.id)})}</div></details>
+  return `<div class="detail-cover">${cover(item.themeId)}<span class="cover-caption">AI 主题意象 · 以现场景观为准</span><span class="detail-cover-tag">${icon(item.themeId)}${e(item.themeName)}</span></div><div class="detail-intro"><div class="tag-row"><span class="tag">${e(labelFormat(item.format))}</span><span>${icon('user')}单人探索</span></div>${title(item.title,item.subtitle || item.summary)}${routeFacts(item)}</div>
+    <div class="detail-map"><div class="map-heading">${icon('route')}你的探索地图<span>公开地点 · 自由顺序</span></div>${mapSvg(pub,{pathIds:pub.map((s) => s.id)})}</div>
+    <section class="story-block"><h2>故事从这里开始</h2><p>${e(item.intro || item.summary)}</p></section>
+    <section><div class="section-heading"><h2>开始就能去的地点</h2><span>${pub.length} 处 · 顺序由你</span></div><div class="plain-list">${pub.map((s,i) => `<div class="plain-row"><span class="row-no">${i+1}</span><span><strong>${e(s.name)}</strong><small>${e(s.address || s.area)}</small></span>${s.id===item.recommendedStartId?'<span class="tag">推荐起点</span>':''}</div>`).join('')}</div><p class="quiet">其余地点按线索解锁，最终地点需要综合推理。</p></section>
     <details class="details-block"><summary>玩法、来源与出行说明</summary><p>仅与固定景观、人文信息和你自己的观察互动。无需询问路人、购买商品或联系工作人员。</p><p>可使用三级提示和答案解析；摄影为自主记录，也可用文字题继续。不会核验 GPS，不将答对等同于真实到访。</p><p>距离和时间为估算，不含往返起点。当前点位来自公开资料核对，开放与预约情况以现场为准。</p>${item.scopeNotice?`<p>${e(item.scopeNotice)}</p>`:''}${item.selectionNotice?`<p>${e(item.selectionNotice)}</p>`:''}<p>剧情为虚构创作。${item.source==='ai-assisted' ? '内容包含模型生成的叙事。' : '当前使用精选谜题与规则规划。'}</p></details>
-    </div><div class="actionbar detail-actionbar"><button class="button secondary demo-icon" data-action="demo-start" aria-label="演示体验" title="演示体验">${icon('play')}</button><button class="button primary" data-action="start">开始探索${icon('arrow')}</button></div></div>`;
+    <div class="actionbar">${button('开始探索','start')}${button('演示体验','demo-start','secondary')}</div>`;
 }
 function contractScreen() {
   return `${title('这一次，想发现什么？','把兴趣写下来，起点由路线规划推荐。')}
@@ -301,7 +305,7 @@ function render() {
   if (dialog) document.querySelector('.modal button')?.focus();
 }
 async function loadShelf() {
-  try { const data=await request('/api/shelf'); shelf=data.items; shelfSource='精选活动 · 本机统计';apiReady=true;if(screen==='shelf') render(); }
+  try { const data=await request('/api/shelf'); shelf=data.items; shelfSource='精选活动 · 本机统计';apiReady=true;try{shelfBoard=await request('/api/board?type=heat&period=week');}catch{} if(screen==='shelf') render(); }
   catch { shelfSource='离线精选内容'; }
 }
 async function openAdventure(id) {
@@ -508,10 +512,6 @@ app.addEventListener('submit',async(event) => {
 app.addEventListener('click',async(event) => {
   const nav=event.target.closest('[data-nav]');
   if(nav){event.preventDefault();const next=nav.dataset.nav;if(screen==='generating'&&busy)generationController?.abort();go(next);if(next==='services')loadServices();if(next==='hall')loadMe();return;}
-  const themeButton=event.target.closest('[data-shelf-theme]');
-  if(themeButton){shelfTheme=themeButton.dataset.shelfTheme;render();app.querySelector(`[data-shelf-theme="${shelfTheme}"]`)?.focus({preventScroll:true});announce(`${shelfTheme==='all'?'全部主题':theme(shelfTheme).name}，${shelf.filter(item=>shelfTheme==='all'||item.themeId===shelfTheme).length} 条路线`);return;}
-  const railButton=event.target.closest('[data-rail-direction]');
-  if(railButton){const rail=app.querySelector('.journey-rail');if(rail)rail.scrollBy({left:Number(railButton.dataset.railDirection)*rail.clientWidth*.85,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});return;}
   const slice=event.target.closest('[data-time-slice]');if(slice){shelfSlice=slice.dataset.timeSlice;eventLog('time_slice_change',{sort:shelfSlice});render();return;}
   const adventure=event.target.closest('[data-adventure]');if(adventure){openAdventure(adventure.dataset.adventure);return;}
   const selection=event.target.closest('[data-map-select]');
@@ -532,6 +532,7 @@ app.addEventListener('click',async(event) => {
   const copy=event.target.closest('[data-copy]');if(copy){try{await navigator.clipboard.writeText(copy.dataset.copy);notice='搜索词已复制。';}catch{notice=`搜索词：${copy.dataset.copy}`;}render();return;}
   const serviceLink=event.target.closest('[data-service-link]');if(serviceLink){persist();eventLog('service_handoff',{kind:serviceLink.dataset.serviceLink});return;}
   const action=event.target.closest('[data-action]')?.dataset.action;if(!action)return;
+  if(action==='browse-adventures'){document.querySelector('#curated')?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});document.querySelector('#curated-title')?.focus({preventScroll:true});return;}
   if(action==='refresh'){await loadShelf();return;}
   if(action==='dismiss-notice'){notice='';render();}
   else if(action==='start'||action==='demo-start')startSession(action==='demo-start'?'demo':'onsite');
