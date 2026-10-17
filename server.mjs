@@ -8,6 +8,7 @@ import { validGame, loadProgress, STORAGE_KEY } from './src/storage.js';
 import { buildBoard, buildProfile, routeSummary, adventureStats, boardBoundary, attachBoardDelta } from './src/community.js';
 import { createStore, hash, fail } from './services/store.js';
 import { createMcpClient } from './services/mcp.js';
+import { createWalkingRouter } from './services/walking-route.js';
 import { getServiceModules } from './services/catalog.js';
 import { randomUUID } from 'node:crypto';
 import { addAiNarrative, getAiConfig, AI_TIMEOUT_MS } from './src/ai.js';
@@ -128,6 +129,7 @@ export function createServer({
 } = {}) {
   const store = providedStore || createStore(dbPath);
   const mcp = mcpClient || createMcpClient({ env, fetchImpl, cache: store.cache, logger });
+  const walkingRoute = createWalkingRouter({ env, fetchImpl, cache: store.cache, logger });
   const official = getOfficialAdventures();
   for (const route of official) store.putAdventure(route);
   const server = http.createServer(async (request, response) => {
@@ -181,6 +183,12 @@ export function createServer({
       };
       const getAdventure = (id, owner) => { const route = store.adventure(id, owner); if (!route) throw fail('活动不存在或不可访问。', 404); return route; };
       const getSession = (id, owner) => { const session = store.session(id, owner); if (!session) throw fail('探索记录不存在或不可访问。', 404); return session; };
+      if (pathname === '/api/walking-route') {
+        method('POST');
+        const input = await body(8 * 1024);
+        // 只接收已展示的坐标，不按活动 ID 查询或返回任何隐藏地点。
+        return sendJson(response, 200, await walkingRoute(input.points));
+      }
       if (pathname === '/api/shelf') {
         method('GET'); const owner = optionalOwner(); const sessions = owner ? store.sessions(owner) : [];
         const items = store.publicAdventures().map((route) => ({ ...routeSummary(route, adventureStats(sessions, route.id)), sessionState: sessions.find((s) => s.adventureId === route.id && !s.game.completedAt) || null }));

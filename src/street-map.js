@@ -1,5 +1,6 @@
 import { mapSvg } from './map.js';
 import { mapConfig } from '../public/map-config.js';
+import { loadWalkingRoute, walkingRouteLabel } from './walking-route.js';
 
 const escape = (value = '') => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const views = new Map();
@@ -13,19 +14,42 @@ export function streetMapData(stops, options = {}) {
 }
 export function streetMap(stops, options = {}) {
   const data = streetMapData(stops,options);
-  return `<div class="street-map ${data.compact?'street-map-compact':''}" data-street-map="${escape(JSON.stringify(data))}"><div class="street-map-canvas" role="region" aria-label="上海街道地图，可拖动和缩放"></div><div class="street-map-fallback" hidden>${mapSvg(data.points,options)}</div><div class="street-map-badge"><strong>上海 · 探索地图</strong><span>${data.points.length} 处已公开地点</span></div><div class="street-map-tools"><button type="button" data-map-fit title="查看全部公开地点">全览</button><button type="button" data-map-mode aria-pressed="false" title="切换到离线简图">简图</button></div><p class="street-map-notice" role="status">正在加载街道底图…</p><div class="street-map-caption"><span><i></i>探索地点</span><span class="map-line-key">点位连接</span><span>点位为街区级参考，虚线非步行导航</span></div></div>`;
+  return `<div class="street-map ${data.compact?'street-map-compact':''}" data-street-map="${escape(JSON.stringify(data))}"><div class="street-map-canvas" role="region" aria-label="上海街道地图，可拖动和缩放"></div><div class="street-map-fallback" hidden>${mapSvg(data.points,{...options,pathIds:[]})}</div><div class="street-map-badge"><strong>上海 · 探索地图</strong><span>${data.points.length} 处已公开地点</span></div><div class="street-map-tools"><button type="button" data-map-fit title="查看全部公开地点和步行路线">全览</button><button type="button" data-map-mode aria-pressed="false" title="切换到离线简图">简图</button></div><p class="street-map-notice" role="status">正在加载街道底图…</p><div class="street-map-caption"><span><i></i>探索地点</span><span class="map-line-key" data-route-status role="status">${data.pathIds.length>1?'正在规划步行路线…':'选择地点，自由探索'}</span><button type="button" data-route-retry hidden>重试路线</button><span class="street-route-note">沿路网步行 · 不含游览时间 · 以现场通行为准</span><span class="street-route-source"><a href="https://routing.openstreetmap.de/about.html" target="_blank" rel="noopener noreferrer">路由：OSRM / OSM</a><a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener noreferrer">地图纠错</a></span></div></div>`;
 }
 export function mountStreetMaps(root, { context = '', onSelect = () => {} } = {}) {
   const disposers=[...root.querySelectorAll('[data-street-map]')].map(host=>{
     const data=JSON.parse(host.dataset.streetMap), canvas=host.querySelector('.street-map-canvas'), fallback=host.querySelector('.street-map-fallback'), notice=host.querySelector('.street-map-notice'), modeButton=host.querySelector('[data-map-mode]'), fitButton=host.querySelector('[data-map-fit]');
     const key=context+':'+data.points.map(p=>p.id).join('|');
-    let map, tiles, disposed=false, timer, observer, loaded=0, failed=0, warned=false;
+    const routeStatus=host.querySelector('[data-route-status]'), retryButton=host.querySelector('[data-route-retry]');
+    let map, tiles, disposed=false, timer, observer, loaded=0, failed=0, warned=false, roadPath=[], routeLayers=[], interacted=false, routeState='idle';
     const message=text=>{notice.textContent=text;notice.hidden=!text;};
-    const fit=()=>{if(!map||!data.points.length)return;const bounds=window.L.latLngBounds(data.points.map(p=>[p.coordinates.lat,p.coordinates.lng]));map.fitBounds(bounds,{paddingTopLeft:[40,100],paddingBottomRight:[55,data.overlayCard?175:65],maxZoom:16,animate:false});};
+    const fit=()=>{if(!map||!data.points.length)return;const bounds=window.L.latLngBounds([...data.points.map(p=>[p.coordinates.lat,p.coordinates.lng]),...roadPath]);map.fitBounds(bounds,{paddingTopLeft:[40,100],paddingBottomRight:[55,data.overlayCard?175:65],maxZoom:16,animate:false});};
+    const drawRoute=async(retry=false)=>{
+      if(!map||data.pathIds.length<2||host.classList.contains('street-map-simple')||routeState==='loading')return;
+      routeState='loading';host.dataset.routeState='loading';retryButton.hidden=true;routeStatus.textContent='正在规划步行路线…';
+      const byId=new Map(data.points.map(p=>[p.id,p]));
+      try {
+        const route=await loadWalkingRoute(data.pathIds.map(id=>byId.get(id)),{retry});
+        if(disposed)return;
+        roadPath=route.geometry.coordinates.map(([lng,lat])=>[lat,lng]);
+        routeLayers.forEach(layer=>map.removeLayer(layer));
+        routeLayers=[
+          window.L.polyline(roadPath,{color:'#fffdf7',weight:8,opacity:.95,interactive:false}),
+          window.L.polyline(roadPath,{color:'#316d60',weight:4,opacity:.95,interactive:false,className:'walking-route-line',smoothFactor:0})
+        ].map(layer=>layer.addTo(map));
+        routeState='ready';host.dataset.routeState='ready';routeStatus.textContent=walkingRouteLabel(route);
+        if(!views.has(key)&&!interacted&&!canvas.hidden)fit();
+      } catch(error) {
+        if(disposed)return;
+        routeState='error';host.dataset.routeState='error';routeStatus.textContent='步行路线暂不可用 · 仅显示地点';retryButton.hidden=false;
+        console.warn('步行路线未载入：',error.message);
+      }
+    };
+    retryButton.addEventListener('click',()=>drawRoute(true));
     const mode=simple=>{
       host.classList.toggle('street-map-simple',simple);fallback.hidden=!simple;canvas.hidden=simple;modeButton.textContent=simple?'街图':'简图';modeButton.setAttribute('aria-pressed',String(simple));modeButton.title=simple?'切换到街道底图':'切换到离线简图';fitButton.disabled=simple;
       if(simple){if(map&&tiles&&map.hasLayer(tiles))map.removeLayer(tiles);message('当前为离线简图 · 可切回街图');}
-      else if(map){map.invalidateSize({pan:false});if(!map.hasLayer(tiles))tiles.addTo(map);message(loaded?'':'正在加载街道底图…');}
+      else if(map){map.invalidateSize({pan:false});if(!map.hasLayer(tiles))tiles.addTo(map);message(loaded?'':'正在加载街道底图…');if(routeState==='idle')void drawRoute();}
     };
     modeButton.addEventListener('click',()=>mode(!host.classList.contains('street-map-simple')));
     fitButton.addEventListener('click',fit);
@@ -39,9 +63,8 @@ export function mountStreetMaps(root, { context = '', onSelect = () => {} } = {}
         L.control.scale({position:'bottomleft',imperial:false}).addTo(map);
         map.attributionControl.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noopener noreferrer">Leaflet</a>');
         if(views.has(key)){const v=views.get(key);map.setView(v.center,v.zoom,{animate:false});}else fit();
-        const byId=new Map(data.points.map(p=>[p.id,p]));
-        const path=data.pathIds.map(id=>byId.get(id)).map(p=>[p.coordinates.lat,p.coordinates.lng]);
-        if(path.length>1){L.polyline(path,{color:'#fffdf7',weight:7,opacity:.9,interactive:false}).addTo(map);L.polyline(path,{color:'#316d60',weight:3,dashArray:'7 9',opacity:.9,interactive:false}).addTo(map);}
+        canvas.addEventListener('pointerdown',()=>{interacted=true;},{once:true});
+        canvas.addEventListener('keydown',()=>{interacted=true;},{once:true});
         data.points.forEach(point=>{
           const selected=point.id===data.selectedId;
           const marker=L.marker([point.coordinates.lat,point.coordinates.lng],{keyboard:false,zIndexOffset:selected?1000:0,title:point.name,icon:L.divIcon({className:'street-marker',html:`<span class="street-pin ${point.done?'is-done':''} ${selected?'is-selected':''}">${point.number}${point.done?'<i>✓</i>':''}</span>`,iconSize:[44,44],iconAnchor:[22,22]})}).addTo(map);
@@ -60,6 +83,7 @@ export function mountStreetMaps(root, { context = '', onSelect = () => {} } = {}
         tiles.on('tileload',()=>{loaded++;clearTimeout(timer);if(!host.classList.contains('street-map-simple'))message(failed?'部分底图未载入，可使用简图':'');});
         tiles.on('tileerror',()=>{failed++;if(!warned){console.warn('街道底图请求失败，可切换简图继续探索。');warned=true;}if(!host.classList.contains('street-map-simple'))message('底图暂未完整载入，可切换简图');});
         if(!navigator.onLine || views.get(key)?.simple)mode(true);else tiles.addTo(map);
+        if(host.classList.contains('street-map-simple'))routeStatus.textContent='简图仅展示地点方位';else void drawRoute();
         timer=setTimeout(()=>{if(!disposed&&!loaded&&!host.classList.contains('street-map-simple'))message('底图加载较慢，可切换简图继续探索');},10000);
         let size=[canvas.clientWidth,canvas.clientHeight];
         observer=new ResizeObserver(()=>{if(map&&!disposed&&!canvas.hidden){const next=[canvas.clientWidth,canvas.clientHeight];map.invalidateSize({pan:false});if(next[0]!==size[0]||next[1]!==size[1])fit();size=next;}});observer.observe(canvas);

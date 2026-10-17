@@ -50,7 +50,7 @@ export function mapSvg(stops, { solvedIds = [], interactive = false, pathIds = [
   const points=layoutMapStops(stops,{compact}),byId=new Map(points.map((p)=>[p.stop.id,p]));
   const path=pathIds.map((id)=>byId.get(id)).filter(Boolean);
   const trail=path.map((p,i)=>i?`C${path[i-1].x} ${(path[i-1].y+p.y)/2} ${p.x} ${(path[i-1].y+p.y)/2} ${p.x} ${p.y}`:`M${p.x} ${p.y}`).join(' ');
-  return `<svg class="map-svg direction-map ${compact?'compact':''}" viewBox="0 0 640 540" role="${interactive?'group':'img'}" aria-label="探索方位图，上北下南，点位按实际坐标排列，连线不代表步行路线">
+  return `<svg class="map-svg direction-map ${compact?'compact':''}" viewBox="0 0 640 540" role="${interactive?'group':'img'}" aria-label="探索方位图，上北下南，点位按实际坐标排列${path.length>1?'，连线不代表步行路线':''}">
     <path d="M0 0H640V540H0Z" fill="var(--map-base)"/>
     <g aria-hidden="true" class="direction-terrain"><path d="M-20 85C90 20 125 120 196 67S330 37 371 113S489 65 548 119S626 198 675 180V580H-20Z" fill="var(--map-land)"/><path d="M-20 300C96 230 170 371 236 316S368 207 419 267S559 367 665 285V580H-20Z" fill="var(--map-land-soft)"/><path d="M-10 187C112 116 144 270 248 190S427 155 468 205S577 268 655 214M-20 440C84 378 135 461 234 405S349 354 449 410S575 495 665 424" fill="none" stroke="var(--map-contour)" stroke-width="1.4"/></g>
     <text class="direction-city" x="28" y="42">SHANGHAI</text>
@@ -66,7 +66,7 @@ export function mapSvg(stops, { solvedIds = [], interactive = false, pathIds = [
       ${compact?`<text class="direction-number" x="${x+13}" y="${y+5}">${index+1}</text>`:`<g class="direction-label"><path class="direction-label-hit" d="M${l.x+6} ${l.y}H${l.x+l.width-6}Q${l.x+l.width} ${l.y} ${l.x+l.width} ${l.y+6}V${l.y+l.height-6}Q${l.x+l.width} ${l.y+l.height} ${l.x+l.width-6} ${l.y+l.height}H${l.x+6}Q${l.x} ${l.y+l.height} ${l.x} ${l.y+l.height-6}V${l.y+6}Q${l.x} ${l.y} ${l.x+6} ${l.y}Z" fill="var(--map-label)" fill-opacity=".92"/><text class="map-name" x="${l.x+12}" y="${l.y+(l.lines.length>1?26:29)}">${l.lines.map((line,i)=>`<tspan x="${l.x+12}" dy="${i?24:0}">${escape(line)}</tspan>`).join('')}</text></g>`}
       ${interactive?'</a>':''}</g>`;
     }).join('')}
-    <text class="direction-caption" x="28" y="519">上北下南 · 连线仅示意方位</text>
+    <text class="direction-caption" x="28" y="519">上北下南 · ${path.length>1?'连线仅示意方位':'仅展示地点方位'}</text>
   </svg>`;
 }
 

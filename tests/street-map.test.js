@@ -33,6 +33,7 @@ test('地图数据与离线备用图转义地点文本，保留明确的路线�
   const html=streetMap([{...STOPS.peace,id:'x"<>',name:'<img src=x onerror=alert(1)>'}],{interactive:true});
   assert.doesNotMatch(html,/<img src=x|data-street-map="[^"]*<img/);
   assert.match(html,/&lt;img/);
-  assert.match(html,/虚线非步行导航/);
+  assert.match(html,/沿路网步行/);
+  assert.doesNotMatch(html,/direction-trail|点位连接|虚线非步行导航/);
   assert.match(html,/street-map-fallback" hidden/);
 });

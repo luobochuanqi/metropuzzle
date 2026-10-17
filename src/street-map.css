@@ -26,13 +26,20 @@
 .street-map-notice { position:absolute; z-index:450; top:109px; left:16px; right:78px; width:fit-content; max-width:calc(100% - 94px); margin:0; padding:8px 11px; border-radius:8px; background:#fff8e5; color:#705f32; font:12px/1.5 var(--body); }
 .street-map-caption { display:flex; flex-wrap:wrap; align-items:center; gap:8px 15px; padding:12px 16px; color:#687d70; background:#fafaf5; font:11px/1.5 var(--body); border-top:1px solid #e2e6da; }
 .street-map-caption>span { display:flex; align-items:center; gap:6px; }
-.street-map-caption>span:last-child { margin-left:auto; }
+.street-map-caption { min-height:72px; align-content:center; }
+.street-route-note { flex:1 0 100%; }
+.street-route-source { margin-left:auto; gap:12px!important; }
+.street-route-source a { color:inherit; text-underline-offset:2px; }
+.street-map-caption [data-route-retry] { padding:3px 8px; border:1px solid #a8c1b2; border-radius:6px; background:#fffdf7; color:#315d50; font:inherit; cursor:pointer; }
+.street-map-caption [data-route-retry][hidden] { display:none; }
+.street-map-simple .map-line-key,.street-map-simple [data-route-retry],.street-map-simple .street-route-note { display:none; }
 .street-map-caption i { width:7px; height:7px; border-radius:50%; background:#397768; }
-.map-line-key::before { content:""; width:18px; border-top:2px dashed #397768; }
+.map-line-key::before { content:""; width:18px; border-top:3px solid #397768; }
+.street-map:not([data-route-state="ready"]) .map-line-key::before { display:none; }
 .board-map.street-board { position:relative; padding:0; background:#fafaf5; }
 .street-board .direction-map-heading { padding:17px 20px; background:#fff; }
 .street-board .street-map-canvas { height:540px; }
-.street-board .direction-place-card { position:absolute; z-index:450; bottom:83px; left:18px; right:18px; margin:0; padding:17px 20px; background:rgb(255 253 248 / .97); border:1px solid #e0e5db; border-radius:13px; box-shadow:0 7px 24px rgb(22 52 41 / .16); }
+.street-board .direction-place-card { position:absolute; z-index:450; bottom:122px; left:18px; right:18px; margin:0; padding:17px 20px; background:rgb(255 253 248 / .97); border:1px solid #e0e5db; border-radius:13px; box-shadow:0 7px 24px rgb(22 52 41 / .16); }
 .street-board .direction-place-copy h2 { font-size:20px; }
 .street-board .direction-open { min-width:66px; min-height:65px; padding:10px; }
 .street-board .street-map:has(.street-map-fallback:not([hidden]))+.direction-place-card { position:relative; left:auto; right:auto; bottom:auto; margin:12px 18px 18px; }
@@ -50,10 +57,11 @@
   .street-map-tools { top:12px; right:12px; }
   .street-map-tools button { min-height:40px; }
   .street-map-caption { padding:10px 12px; gap:6px 13px; font-size:10px; }
-  .street-map-caption>span:last-child { width:100%; margin:0; }
+  .street-map-caption { min-height:96px; }
+  .street-route-source { margin:0; }
   .street-board .direction-map-heading { padding:15px; }
   .street-board .street-map-canvas { height:520px; }
-  .street-board .direction-place-card { bottom:100px; left:12px; right:12px; padding:14px; gap:10px; }
+  .street-board .direction-place-card { bottom:128px; left:12px; right:12px; padding:14px; gap:10px; }
   .street-board .direction-place-copy h2 { font-size:17px; }
   .street-board .direction-place-copy p { font-size:11px; }
   .street-board .direction-place-status { font-size:10px; gap:6px; }

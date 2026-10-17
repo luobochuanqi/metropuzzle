@@ -170,7 +170,7 @@ function generatingScreen() {
 function unfoldScreen() {
   const game=active(); if (!game) return shelfScreen();
   const visible=engine.availableStops(game);
-  return `${title(game.route.title,'展开公开地点，隐藏目的地留给线索。')}<div class="unfold-stage"><canvas aria-hidden="true"></canvas><div class="unfold-svg">${streetMap(visible,{pathIds:visible.map((s) => s.id)})}</div><div class="paper-fold" aria-hidden="true"></div></div><p class="map-caption">${visible.length} 处可自由探索 · 虚线仅示意点位连接</p><div class="button-row">${button('跳过演出','skip-animation','secondary')}${button('查看地点','open-map','primary','hidden')}</div>`;
+  return `${title(game.route.title,'展开公开地点，隐藏目的地留给线索。')}<div class="unfold-stage"><canvas aria-hidden="true"></canvas><div class="unfold-svg">${streetMap(visible,{pathIds:visible.map((s) => s.id)})}</div><div class="paper-fold" aria-hidden="true"></div></div><p class="map-caption">${visible.length} 处可自由探索 · 沿道路规划步行路线</p><div class="button-row">${button('跳过演出','skip-animation','secondary')}${button('查看地点','open-map','primary','hidden')}</div>`;
 }
 function clueValue(stop) {
   if (stop.clue.cipher==='observation_lookup') return `<dl class="clue-lookup">${stop.clue.choices.map((choice)=>`<div><dt>${e(choice.observation)}</dt><dd>→ ${e(choice.letters || '空白')}</dd></div>`).join('')}</dl>`;
