@@ -1,39 +1,45 @@
-import { CompassRose, MapTrifold, Trophy, UsersThree } from '@phosphor-icons/react'
-import { NavLink, Outlet } from 'react-router'
+import { CalendarStar, House, Plus, User, UsersFour } from '@phosphor-icons/react'
 import { useEffect } from 'react'
+import { Link, NavLink, Outlet } from 'react-router'
 
 const TABS = [
-  { to: '/', label: '货架', icon: MapTrifold, end: true },
-  { to: '/ranks', label: '榜单', icon: Trophy, end: false },
-  { to: '/lobby', label: '大厅', icon: UsersThree, end: false },
-  { to: '/me', label: '我的', icon: CompassRose, end: false },
+  { to: '/', label: '首页', icon: House, end: true },
+  { to: '/community', label: '社区', icon: UsersFour, end: false },
+  { to: '/events', label: '活动', icon: CalendarStar, end: false },
+  { to: '/me', label: '我的', icon: User, end: false },
 ]
 
-/** 一级导航骨架：四个 tab，与吸底行动条互斥（screens §0.2） */
+/** 一级导航：四个 tab + 居中的「创建探险」悬浮键（与吸底行动条互斥） */
 export function Component() {
+  const [a, b, c, d] = TABS
   return (
     <>
       <Outlet />
-      <nav className="u-tabbar" aria-label="主导航">
-        <div className="u-tabbar__inner">
-          {TABS.map(({ to, label, icon: Icon, end }) => (
-            <NavLink key={to} to={to} end={end} className="u-tab">
-              <Icon size={24} weight="regular" />
-              <span>{label}</span>
-            </NavLink>
-          ))}
-        </div>
+      <nav className="k-tabbar" aria-label="主导航">
+        {[a, b].map((t) => (
+          <Tab key={t.to} {...t} />
+        ))}
+        <Link to="/create" className="k-tabbar__fab" aria-label="创建新探险">
+          <Plus size={26} weight="bold" />
+        </Link>
+        {[c, d].map((t) => (
+          <Tab key={t.to} {...t} />
+        ))}
       </nav>
     </>
   )
 }
 
-export function PageTitle({ title, right }: { title: string; right?: React.ReactNode }) {
+function Tab({ to, label, icon: Icon, end }: (typeof TABS)[number]) {
   return (
-    <div className="u-spread" style={{ marginTop: 18 }}>
-      <h1 className="u-h1">{title}</h1>
-      {right}
-    </div>
+    <NavLink to={to} end={end} className="k-tabbar__item">
+      {({ isActive }) => (
+        <>
+          <Icon size={24} weight={isActive ? 'fill' : 'regular'} />
+          <span>{label}</span>
+        </>
+      )}
+    </NavLink>
   )
 }
 

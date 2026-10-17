@@ -31,6 +31,8 @@ export interface POI {
   open_hours?: string
   verifiable_features: Feature[]
   source: string
+  /** 携程图床原图 URL，取用时经 lib/img 按尺寸裁剪；[0] 为全景主图 */
+  images?: string[]
 }
 
 export interface Media {
@@ -63,6 +65,8 @@ export interface PublicNode {
   task?: PublicTask
   answer_spec?: string
   media?: Media[]
+  /** 答题页背景：该地点的远景实拍图；只对已解锁节点下发，且刻意不选含答案细节的图 */
+  backdrop?: string
   points: number
 }
 
@@ -114,6 +118,8 @@ export interface AdventureCard {
   best_time?: string
   tags?: string[]
   origin: Origin
+  /** 封面图：首个点位的主图或人工指定 */
+  cover?: string
   stats: Stats
   node_count: number
   /** 封面路线缩略：所有 checkpoint 坐标 */
@@ -151,6 +157,8 @@ export interface Session {
   finished_at?: string
   elapsed_sec: number
   photos: { node_id: string; url: string; at: string }[]
+  /** 点位拍照记忆：与任务无关的纪念照，供海报使用 */
+  memories: { node_id: string; url: string; at: string }[]
   rating?: number
   finale_done: boolean
 }
@@ -282,22 +290,181 @@ export interface LobbyActivity {
   started_at: string
 }
 
-export interface Archive {
-  sessions: { session: Session; adventure: AdventureCard }[]
+/** 个人主页。无账号体系：真实数据来自本机会话令牌，另附一份演示用户的历史让首屏饱满 */
+export interface Profile {
+  user: { name: string; avatar?: string; level: number; title: string; city: string; bio: string; following: number; followers: number; likes: number }
+  timeline: TimelineItem[]
   totals: { adventures: number; finished: number; km: number; hours: number; points: number; cities: string[] }
   badges: { key: string; title: string; desc: string; earned: boolean }[]
   footprints: [number, number][][]
 }
 
+export interface TimelineItem {
+  session_id: string
+  adventure: AdventureCard
+  team_name: string
+  started_at: string
+  finished_at?: string
+  elapsed_sec: number
+  score: number
+  rank?: number
+  /** 封面/海报素材：会话照片 + 拍照记忆，不足时补点位主图 */
+  photos: string[]
+  /** true = 本机真实会话；false = 演示数据 */
+  mine: boolean
+}
+
+/** 纪念海报与分享落地页的数据。只对已完赛会话返回真实地名 */
 export interface ShareCard {
   session: Session
   adventure: AdventureCard
   rank?: number
   footprint: [number, number][]
+  stops: { name: string; lng: number; lat: number; image?: string }[]
+  photos: string[]
+}
+
+export interface CityMeta {
+  name: string
+  image?: string
+  regions: { name: string; poi_count: number; image?: string }[]
+}
+
+/** 主题标签：label 必含生成词库的触发词，选中后拼成 theme 交给流水线 */
+export interface ThemeTag {
+  key: string
+  label: string
+  group: string
+  hot?: boolean
 }
 
 export interface Meta {
   llm_enabled: boolean
   mcp_enabled: boolean
   version: string
+  cities: CityMeta[]
+  tags: ThemeTag[]
+}
+
+export interface MapPOI {
+  id: string
+  name: string
+  city: string
+  region: string
+  lng: number
+  lat: number
+  tags: string[]
+  image?: string
+}
+
+export interface Author {
+  id: string
+  name: string
+  avatar?: string
+  level: number
+  verified?: boolean
+}
+
+/** 社区的基本单元：一份行程档案卡。只有点赞与复刻，不做评论 */
+export interface Post {
+  id: string
+  author: Author
+  title: string
+  content: string
+  images: string[]
+  adventure: AdventureCard
+  session_id?: string
+  elapsed_sec?: number
+  score?: number
+  rating?: number
+  city: string
+  tags: string[]
+  likes: number
+  /** 开启同款的次数 */
+  remixes: number
+  featured?: boolean
+  created_at: string
+}
+
+export interface PostDraft {
+  session_id: string
+  title: string
+  content: string
+  /** 只能引用该会话已上传的照片/记忆 URL */
+  images: string[]
+  tags?: string[]
+}
+
+export type PostTab = 'recommend' | 'latest' | 'nearby'
+
+export type EventKind = 'orienteering' | 'citywalk' | 'puzzle' | 'night'
+
+export interface Organizer {
+  name: string
+  avatar?: string
+  verified: boolean
+  desc?: string
+  events_count: number
+  followers: number
+}
+
+export interface EventStop {
+  name: string
+  lng: number
+  lat: number
+  note?: string
+}
+
+/** 线下活动：其他组织发布的定向赛 / Citywalk；可关联一场线上探险作为玩法载体 */
+export interface CityEvent {
+  id: string
+  title: string
+  cover: string
+  images: string[]
+  kind: EventKind
+  tags: string[]
+  city: string
+  region: string
+  venue: string
+  lng: number
+  lat: number
+  start_at: string
+  end_at: string
+  signup_deadline: string
+  /** 元；0 = 免费 */
+  price: number
+  original_price?: number
+  quota: number
+  enrolled: number
+  organizer: Organizer
+  summary: string
+  details: { title: string; body: string }[]
+  notices: string[]
+  route: EventStop[]
+  adventure_id?: string
+  attrs: { distance_km: number; duration_hours: number; difficulty: number; team_size: string; age: string; intensity: string }
+  status: 'open' | 'full' | 'ended'
+  official?: boolean
+  created_at: string
+}
+
+export type EventDraft = Pick<
+  CityEvent,
+  'title' | 'kind' | 'city' | 'region' | 'venue' | 'lng' | 'lat' | 'start_at' | 'end_at' | 'signup_deadline' | 'price' | 'quota' | 'summary' | 'route' | 'tags' | 'attrs'
+> & {
+  cover?: string
+  adventure_id?: string
+  organizer_name: string
+  details?: CityEvent['details']
+  notices?: string[]
+}
+
+export interface Enrollment {
+  id: string
+  event_id: string
+  /** 核销码，现场签到用 */
+  code: string
+  name: string
+  count: number
+  at: string
 }

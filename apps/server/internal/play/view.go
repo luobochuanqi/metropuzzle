@@ -44,7 +44,9 @@ type PublicNode struct {
 	Task       *PublicTask    `json:"task,omitempty"`
 	AnswerSpec string         `json:"answer_spec,omitempty"`
 	Media      []model.Media  `json:"media,omitempty"`
-	Points     int            `json:"points"`
+	// Backdrop 答题页背景图，只对已解锁节点下发
+	Backdrop string `json:"backdrop,omitempty"`
+	Points   int    `json:"points"`
 }
 
 type PublicFinale struct {
@@ -74,6 +76,7 @@ type PublicAdventure struct {
 	Difficulty    int             `json:"difficulty"`
 	BestTime      string          `json:"best_time,omitempty"`
 	Tags          []string        `json:"tags,omitempty"`
+	Cover         string          `json:"cover,omitempty"`
 	Origin        model.Origin    `json:"origin"`
 	Quality       PublicQuality   `json:"quality"`
 	Stats         model.Stats     `json:"stats"`
@@ -85,13 +88,13 @@ type PublicAdventure struct {
 	CreatedBy     string          `json:"created_by"`
 }
 
-// Public 生成公开视图；solved 中的节点额外披露地点真名与简介。
-func Public(a *model.Adventure, solved []string) *PublicAdventure {
+// Public 生成公开视图：unlocked 中的节点下发背景图，solved 中的节点额外披露地点真名与简介。
+func Public(a *model.Adventure, unlocked, solved []string) *PublicAdventure {
 	p := &PublicAdventure{
 		ID: a.ID, Title: a.Title, Subtitle: a.Subtitle, Theme: a.Theme, Worldview: a.Worldview,
 		Format: a.Format, Scope: a.Scope, City: a.City, Region: a.Region,
 		DurationHours: a.DurationHours, DistanceKm: a.DistanceKm, TeamSize: a.TeamSize,
-		Difficulty: a.Difficulty, BestTime: a.BestTime, Tags: a.Tags, Origin: a.Origin,
+		Difficulty: a.Difficulty, BestTime: a.BestTime, Tags: a.Tags, Origin: a.Origin, Cover: CoverOf(a),
 		Quality: PublicQuality{Review: a.Quality.Review, Scores: a.Quality.Scores, Checks: a.Quality.Checks},
 		Stats:   a.Stats, Unlocks: a.Unlocks, Segments: a.Segments,
 		CreatedAt: a.CreatedAt, CreatedBy: a.CreatedBy,
@@ -116,6 +119,9 @@ func Public(a *model.Adventure, solved []string) *PublicAdventure {
 			if slices.Contains(solved, n.ID) {
 				pp.Name, pp.Introduction, pp.Tags = n.POI.Name, n.POI.Introduction, n.POI.Tags
 				pp.HasTicket, pp.OpenHours = n.POI.HasTicket, n.POI.OpenHours
+			}
+			if len(n.POI.Images) > 0 && slices.Contains(unlocked, n.ID) {
+				pn.Backdrop = n.POI.Images[0]
 			}
 			pn.POI = pp
 		}
@@ -151,6 +157,7 @@ type Card struct {
 	BestTime      string       `json:"best_time,omitempty"`
 	Tags          []string     `json:"tags,omitempty"`
 	Origin        model.Origin `json:"origin"`
+	Cover         string       `json:"cover,omitempty"`
 	Stats         model.Stats  `json:"stats"`
 	NodeCount     int          `json:"node_count"`
 	Outline       [][2]float64 `json:"outline"`
@@ -162,7 +169,7 @@ func CardOf(a *model.Adventure) Card {
 		ID: a.ID, Title: a.Title, Subtitle: a.Subtitle, Theme: a.Theme, Format: a.Format,
 		Scope: a.Scope, City: a.City, Region: a.Region, DurationHours: a.DurationHours,
 		DistanceKm: a.DistanceKm, TeamSize: a.TeamSize, Difficulty: a.Difficulty,
-		BestTime: a.BestTime, Tags: a.Tags, Origin: a.Origin, Stats: a.Stats,
+		BestTime: a.BestTime, Tags: a.Tags, Origin: a.Origin, Stats: a.Stats, Cover: CoverOf(a),
 		CreatedAt: a.CreatedAt, Outline: [][2]float64{},
 	}
 	for _, n := range a.Nodes {
@@ -177,6 +184,19 @@ func CardOf(a *model.Adventure) Card {
 	return c
 }
 
+// CoverOf 封面：人工指定优先，否则取首个 checkpoint 点位的主图。
+func CoverOf(a *model.Adventure) string {
+	if a.Cover != "" {
+		return a.Cover
+	}
+	for _, n := range a.Nodes {
+		if n.Kind == model.KindCheckpoint && n.POI != nil && len(n.POI.Images) > 0 {
+			return n.POI.Images[0]
+		}
+	}
+	return ""
+}
+
 type State struct {
 	Session   *model.Session      `json:"session"`
 	Adventure *PublicAdventure    `json:"adventure"`
@@ -185,7 +205,7 @@ type State struct {
 }
 
 func StateOf(a *model.Adventure, s *model.Session) *State {
-	st := &State{Session: s, Adventure: Public(a, s.Solved), Reveals: map[string]*Reveal{}, Hints: map[string][]string{}}
+	st := &State{Session: s, Adventure: Public(a, s.Unlocked, s.Solved), Reveals: map[string]*Reveal{}, Hints: map[string][]string{}}
 	for _, n := range a.Nodes {
 		if slices.Contains(s.Solved, n.ID) {
 			st.Reveals[n.ID] = RevealOf(&n)

@@ -1,120 +1,130 @@
-import { Copy, HandsClapping } from '@phosphor-icons/react'
-import { useState } from 'react'
-import { Link, useParams } from 'react-router'
+import { HandsClapping, ImageSquare, ShareNetwork } from '@phosphor-icons/react'
+import { useMemo, useState } from 'react'
+import { useNavigate, useParams } from 'react-router'
 import { api } from '../api/client'
-import { Button, ErrorState, PaperCard, RouteSketch, Screen, Skeleton, Thread } from '../components/ui'
-import { project } from '../lib/thread'
-import { dur, formatLabel } from '../lib/labels'
+import type { ShareCard } from '../api/types'
+import { AdventureCard } from '../components/AdventureCard'
+import { PosterSheet } from '../components/PosterSheet'
+import { BottomBar, Button, ErrorState, Img, NavBar, Page, Section, Skeleton, Tag } from '../components/ui'
+import { CityMap, type MapLine, type MapMarker } from '../map/CityMap'
+import { dur } from '../lib/labels'
+import { shareLink } from '../lib/share'
 import { useAsync } from '../lib/useAsync'
+import './shell.css'
 
-/** S13 分享落地：先看他的战绩，再看这条线本身，最后才是入口。 */
+/** 分享落地：先看他的战绩，再看这条线本身，最后才是入口 */
 export function Component() {
   const { sid = '' } = useParams()
   const card = useAsync(() => api.share(sid), [sid])
-  const [note, setNote] = useState<string>()
+  if (card.data) return <Landing card={card.data} />
+  return (
+    <Page>
+      <NavBar title="探险战绩" />
+      {card.error ? (
+        <ErrorState message={card.error} hint="这条分享可能已失效，或者链接不完整。" onRetry={card.reload} />
+      ) : (
+        <>
+          <div className="k-sk" style={{ height: 320, borderRadius: 0 }} />
+          <div style={{ padding: 16 }}>
+            <Skeleton count={2} height={120} />
+          </div>
+        </>
+      )}
+    </Page>
+  )
+}
 
-  const s = card.data?.session
-  const a = card.data?.adventure
-  const footprint = card.data?.footprint ?? []
-  const box = { w: 320, h: 132 }
-  const pts = footprint.length >= 2 ? project(footprint, box.w, box.h - 16, 14).pts : []
-  const hints = Object.values(s?.hints_used ?? {}).reduce((x, y) => x + y, 0)
-  const grade = hints === 0 ? 'A' : hints >= 4 ? 'C' : 'B'
-  const link = typeof location === 'undefined' ? '' : location.href
+function Landing({ card }: { card: ShareCard }) {
+  const nav = useNavigate()
+  const [poster, setPoster] = useState(false)
+  const { session: s, adventure: a } = card
+  const hints = Object.values(s.hints_used).reduce((x, y) => x + y, 0)
+  const { markers, lines } = useMemo(() => {
+    const markers: MapMarker[] = card.stops.map((p, i) => ({ id: `${i}`, lng: p.lng, lat: p.lat, index: i + 1, label: p.name, state: 'done' }))
+    const coords = card.footprint.length >= 2 ? card.footprint : card.stops.map((p) => [p.lng, p.lat] as [number, number])
+    const lines: MapLine[] = coords.length >= 2 ? [{ id: 'fp', coords, color: '#FF6A1A' }] : []
+    return { markers, lines }
+  }, [card])
+  const photos = card.photos.length ? card.photos : card.stops.flatMap((p) => (p.image ? [p.image] : []))
 
   return (
-    <Screen>
-      <div className="u-page" style={{ paddingTop: 28, paddingBottom: 32, gap: 18 }}>
-        {card.slow && !card.data && !card.error ? <Skeleton count={2} height={160} /> : null}
-        {card.error ? (
-          <ErrorState message={card.error} hint="这条存根可能已经被删除，或者链接不完整。" onRetry={card.reload} />
+    <Page bar>
+      <NavBar clear title={`${s.team_name} 的探险战绩`} />
+      <Img src={photos[0] ?? a.cover} w={390} h={340} className="sh-hero">
+        <div className="sh-hero__cap">
+          <Tag tone="glass">{s.team_name} 的探险战绩</Tag>
+          <h1>{a.title}</h1>
+          <span>
+            {a.city} · {a.region} · {a.theme}
+          </span>
+        </div>
+      </Img>
+
+      <div className="sh-body">
+        <div className="sh-stats">
+          <div>
+            <b className="k-num">{dur(s.elapsed_sec)}</b>
+            <small>用时</small>
+          </div>
+          <div>
+            <b className="k-num">
+              {s.solved_nodes.length}/{a.node_count}
+            </b>
+            <small>解开谜题</small>
+          </div>
+          <div>
+            <b className="k-num">{s.score}</b>
+            <small>得分</small>
+          </div>
+          <div>
+            <b className="k-num">{card.rank ? `#${card.rank}` : hints}</b>
+            <small>{card.rank ? '疾风榜' : '用提示'}</small>
+          </div>
+        </div>
+
+        {markers.length || lines.length ? (
+          <Section title="TA 走过的路线" sub={`${card.stops.length} 站 · ${a.distance_km} km`}>
+            <div className="sh-map">
+              <CityMap city={a.city} markers={markers} lines={lines} interactive={false} padding={{ top: 50, bottom: 24, left: 36, right: 36 }} />
+            </div>
+          </Section>
         ) : null}
 
-        {s && a ? (
-          <>
-            <p className="u-hand u-muted" style={{ margin: 0, fontSize: 'var(--fs-story)' }}>
-              {s.team_name} 的探险存根
-            </p>
-            <div className="u-col" style={{ gap: 10 }}>
-              <h1 className="u-display-1" style={{ fontSize: 'var(--fs-display-2)' }}>
-                {a.title}
-              </h1>
-              <p className="u-label u-mono" style={{ margin: 0 }}>
-                走过 {s.solved_nodes.length} / {a.node_count} 处 · {dur(s.elapsed_sec)} · 完整度 {grade}
-                {card.data?.rank ? ` · 疾风榜第 ${card.data.rank} 名` : ''}
-              </p>
+        {photos.length > 1 ? (
+          <Section title="途中实拍">
+            <div className="sh-photos">
+              {photos.slice(0, 9).map((p, i) => (
+                <Img key={`${p}-${i}`} src={p} w={120} h={150} radius={10} />
+              ))}
             </div>
-
-            <PaperCard flat style={{ position: 'relative', height: box.h, overflow: 'hidden' }}>
-              {pts.length >= 2 ? (
-                <Thread pts={pts} size={box} mode="solid" progress={1} nodes color="var(--thread-color)" />
-              ) : (
-                <RouteSketch route={a.outline} height={box.h} frame />
-              )}
-            </PaperCard>
-            <p className="u-label" style={{ margin: 0 }}>
-              他走过的红线。你的会落在同一张地图上。
-            </p>
-
-            {s.photos.length ? (
-              <div className="u-row" style={{ gap: 10, overflowX: 'auto', paddingBottom: 4 }}>
-                {s.photos.slice(0, 5).map((p) => (
-                  <img
-                    key={p.url}
-                    src={p.url}
-                    alt="途中实拍"
-                    style={{ width: 120, height: 120, objectFit: 'cover', borderRadius: 'var(--r-card)', flex: 'none', background: 'var(--surface-sunken)' }}
-                  />
-                ))}
-              </div>
-            ) : null}
-
-            <div className="u-tear" />
-
-            <section className="u-col" style={{ gap: 10 }}>
-              <h2 className="u-heading">以下是这条探险本身</h2>
-              <p className="u-label" style={{ margin: 0 }}>
-                {a.theme} · {a.region} · {formatLabel(a.format)} · {a.duration_hours}h · {a.team_size}
-              </p>
-              <PaperCard torn className="u-col" style={{ padding: 16, gap: 8 }}>
-                <p className="u-story" style={{ margin: 0 }}>{a.subtitle}</p>
-                <p className="u-label" style={{ margin: 0 }}>
-                  共 {a.node_count} 处 · {a.distance_km} km
-                </p>
-              </PaperCard>
-            </section>
-
-            <p className="u-label" style={{ margin: 0 }}>
-              起点线索需要打开契约页才给，这是这条产品的规矩：只发线索不发地图。
-            </p>
-
-            <div className="u-col" style={{ gap: 10 }}>
-              <Link to={`/a/${a.id}`} style={{ textDecoration: 'none' }}>
-                <Button block>
-                  <HandsClapping size={20} weight="bold" />
-                  也走这条
-                </Button>
-              </Link>
-              <Button
-                block
-                variant="secondary"
-                onClick={() => {
-                  void navigator.clipboard?.writeText(`${a.title} ${link}`)
-                  setNote('链接已复制。约人一起走，队伍里进度是同步的。')
-                }}
-              >
-                <Copy size={20} weight="bold" />
-                拉人一起走
-              </Button>
-              {note ? <p className="u-label" style={{ margin: 0 }}>{note}</p> : null}
-            </div>
-
-            <p className="u-micro" style={{ margin: 0 }}>
-              在微信里打开可继续浏览；下单相关操作会回到携程 App。
-            </p>
-          </>
+          </Section>
         ) : null}
+
+        <Section title="这条探险本身" sub="同一张地图，等你来破">
+          <AdventureCard a={a} variant="row" />
+        </Section>
       </div>
-    </Screen>
+
+      <BottomBar
+        side={
+          <>
+            <button type="button" className="sh-act" onClick={() => setPoster(true)}>
+              <ImageSquare size={22} />
+              <span>海报</span>
+            </button>
+            <button type="button" className="sh-act" onClick={() => void shareLink(`${s.team_name} 走完了「${a.title}」`)}>
+              <ShareNetwork size={22} />
+              <span>分享</span>
+            </button>
+          </>
+        }
+      >
+        <Button variant="warm" onClick={() => nav(`/a/${a.id}`)}>
+          <HandsClapping size={18} weight="bold" />
+          我也要玩
+        </Button>
+      </BottomBar>
+      {poster ? <PosterSheet sessionId={s.id} open onClose={() => setPoster(false)} /> : null}
+    </Page>
   )
 }

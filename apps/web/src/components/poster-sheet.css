@@ -1,0 +1,6 @@
+.ps-preview { display: grid; place-items: center; min-height: 200px; }
+.ps-preview img { width: min(62vw, 260px); aspect-ratio: 9 / 16; border-radius: var(--r-m); box-shadow: var(--shadow-3); animation: k-fade var(--dur-3) var(--ease-out); }
+.ps-loading { width: min(62vw, 260px); aspect-ratio: 9 / 16; }
+.ps-channels { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 16px; padding-top: 14px; box-shadow: inset 0 1px 0 var(--line); }
+.ps-channels button { display: flex; flex-direction: column; align-items: center; gap: 6px; border: 0; background: none; font-size: var(--fs-xs); color: var(--text-2); }
+.ps-channels i { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: #fff; font: 700 16px/1 var(--font-body); font-style: normal; }

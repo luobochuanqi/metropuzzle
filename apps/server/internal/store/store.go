@@ -7,6 +7,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"sync"
 	"time"
 
 	_ "modernc.org/sqlite"
@@ -16,7 +17,10 @@ import (
 
 var ErrNotFound = errors.New("not found")
 
-type Store struct{ db *sql.DB }
+type Store struct {
+	db *sql.DB
+	mu sync.Mutex // UpdateDoc 读改写串行化：单进程部署，比 SQLite 写锁升级更不容易 BUSY
+}
 
 const schema = `
 CREATE TABLE IF NOT EXISTS adventures (
@@ -30,6 +34,9 @@ CREATE TABLE IF NOT EXISTS sessions (
 CREATE INDEX IF NOT EXISTS sessions_adv ON sessions(adventure_id, finished);
 CREATE TABLE IF NOT EXISTS mcp_cache (
   key TEXT PRIMARY KEY, body BLOB NOT NULL, expires_at INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS docs (
+  kind TEXT NOT NULL, id TEXT NOT NULL, created_at INTEGER NOT NULL, data TEXT NOT NULL,
+  PRIMARY KEY(kind, id));
 `
 
 func Open(path string) (*Store, error) {
@@ -125,6 +132,13 @@ func (s *Store) GetSession(ctx context.Context, id string) (*model.Session, erro
 		return nil, err
 	}
 	x.Token = token
+	// 旧数据没有 memories 字段：前端直接 .map，数组必须非 null
+	if x.Photos == nil {
+		x.Photos = []model.Photo{}
+	}
+	if x.Memories == nil {
+		x.Memories = []model.Photo{}
+	}
 	return &x, nil
 }
 
@@ -209,4 +223,63 @@ func boolInt(b bool) int {
 		return 1
 	}
 	return 0
+}
+
+func (s *Store) ListAllPOIs(ctx context.Context) ([]model.POI, error) {
+	return listJSON[model.POI](ctx, s.db, `SELECT data FROM pois ORDER BY city, region, id`)
+}
+
+// 通用文档表：帖子、线下活动、报名等新实体共用，一类实体一个 kind，不再逐个建表。
+
+// PutDoc 写入或覆盖文档。
+func (s *Store) PutDoc(ctx context.Context, kind, id string, createdAt time.Time, v any) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	_, err = s.db.ExecContext(ctx, `INSERT INTO docs(kind,id,created_at,data) VALUES(?,?,?,?)
+		ON CONFLICT(kind,id) DO UPDATE SET data=excluded.data`, kind, id, createdAt.Unix(), string(b))
+	return err
+}
+
+// InsertDoc 只在不存在时写入；种子用它保证幂等且不覆盖用户产生的数据。
+func (s *Store) InsertDoc(ctx context.Context, kind, id string, createdAt time.Time, v any) (bool, error) {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return false, err
+	}
+	res, err := s.db.ExecContext(ctx, `INSERT INTO docs(kind,id,created_at,data) VALUES(?,?,?,?) ON CONFLICT(kind,id) DO NOTHING`,
+		kind, id, createdAt.Unix(), string(b))
+	if err != nil {
+		return false, err
+	}
+	n, err := res.RowsAffected()
+	return n > 0, err
+}
+
+func (s *Store) GetDoc(ctx context.Context, kind, id string, dst any) error {
+	return s.getJSON(ctx, `SELECT data FROM docs WHERE kind=? AND id=?`, dst, kind, id)
+}
+
+// UpdateDoc 读出文档交给 fn 修改后写回；fn 返回错误则不写。
+func (s *Store) UpdateDoc(ctx context.Context, kind, id string, dst any, fn func() error) error {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	if err := s.GetDoc(ctx, kind, id, dst); err != nil {
+		return err
+	}
+	if err := fn(); err != nil {
+		return err
+	}
+	b, err := json.Marshal(dst)
+	if err != nil {
+		return err
+	}
+	_, err = s.db.ExecContext(ctx, `UPDATE docs SET data=? WHERE kind=? AND id=?`, string(b), kind, id)
+	return err
+}
+
+// ListDocs 按创建时间倒序列出某类文档。
+func ListDocs[T any](ctx context.Context, s *Store, kind string) ([]T, error) {
+	return listJSON[T](ctx, s.db, `SELECT data FROM docs WHERE kind=? ORDER BY created_at DESC, id`, kind)
 }

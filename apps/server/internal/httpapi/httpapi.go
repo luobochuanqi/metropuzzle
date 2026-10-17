@@ -36,6 +36,7 @@ type Deps struct {
 	Community  *community.Service
 	Services   *services.Mounter
 	Generator  Generator
+	Tags       []model.ThemeTag
 	UploadDir  string
 	LLMEnabled bool
 	MCPEnabled bool
@@ -64,12 +65,22 @@ func New(d Deps) http.Handler {
 	mux.HandleFunc("POST /api/sessions/{id}/answer", a.withSession(a.answer))
 	mux.HandleFunc("POST /api/sessions/{id}/hint", a.withSession(a.hint))
 	mux.HandleFunc("POST /api/sessions/{id}/photo", a.withSession(a.photo))
+	mux.HandleFunc("POST /api/sessions/{id}/memories", a.withSession(a.memory))
 	mux.HandleFunc("POST /api/sessions/{id}/finale", a.withSession(a.finale))
 	mux.HandleFunc("POST /api/sessions/{id}/rating", a.withSession(a.rating))
 	mux.HandleFunc("GET /api/rankings", a.rankings)
 	mux.HandleFunc("GET /api/lobby", a.lobby)
-	mux.HandleFunc("GET /api/archive", a.archive)
+	mux.HandleFunc("GET /api/me", a.me)
 	mux.HandleFunc("GET /api/share/{id}", a.share)
+	mux.HandleFunc("GET /api/pois", a.pois)
+	mux.HandleFunc("GET /api/posts", a.posts)
+	mux.HandleFunc("GET /api/posts/{id}", a.post)
+	mux.HandleFunc("POST /api/posts", a.createPost)
+	mux.HandleFunc("POST /api/posts/{id}/like", a.likePost)
+	mux.HandleFunc("GET /api/events", a.events)
+	mux.HandleFunc("GET /api/events/{id}", a.event)
+	mux.HandleFunc("POST /api/events", a.createEvent)
+	mux.HandleFunc("POST /api/events/{id}/enroll", a.enroll)
 	mux.HandleFunc("POST /api/generations", a.generate)
 	mux.HandleFunc("GET /api/generations/{id}/stream", a.stream)
 	mux.HandleFunc("/api/", func(w http.ResponseWriter, r *http.Request) { writeErr(w, http.StatusNotFound, "接口不存在") })
@@ -77,11 +88,19 @@ func New(d Deps) http.Handler {
 	if d.Web != nil {
 		mux.Handle("/", d.Web)
 	}
-	return logRequests(mux)
+	return logRequests(gzipResponses(mux))
 }
 
 func (a *api) meta(w http.ResponseWriter, r *http.Request) {
-	writeJSON(w, map[string]any{"llm_enabled": a.LLMEnabled, "mcp_enabled": a.MCPEnabled, "version": a.Version})
+	cities, err := a.Community.Cities(r.Context())
+	if err != nil {
+		internal(w, err)
+		return
+	}
+	writeJSON(w, map[string]any{
+		"llm_enabled": a.LLMEnabled, "mcp_enabled": a.MCPEnabled, "version": a.Version,
+		"cities": cities, "tags": a.Tags,
+	})
 }
 
 func (a *api) shelf(w http.ResponseWriter, r *http.Request) {
@@ -118,7 +137,7 @@ func (a *api) loadAdventure(w http.ResponseWriter, r *http.Request, id string) (
 
 func (a *api) adventure(w http.ResponseWriter, r *http.Request) {
 	if adv, ok := a.loadAdventure(w, r, r.PathValue("id")); ok {
-		writeJSON(w, play.Public(adv, nil))
+		writeJSON(w, play.Public(adv, nil, nil))
 	}
 }
 
@@ -140,6 +159,7 @@ func (a *api) createSession(w http.ResponseWriter, r *http.Request) {
 		AdventureID string `json:"adventure_id"`
 		TeamName    string `json:"team_name"`
 		TeamSize    int    `json:"team_size"`
+		FromPost    string `json:"from_post"`
 	}
 	if !readJSON(w, r, &in) {
 		return
@@ -161,11 +181,34 @@ func (a *api) createSession(w http.ResponseWriter, r *http.Request) {
 		internal(w, err)
 		return
 	}
-	slog.Info("session created", "session", s.ID, "adventure", adv.ID, "team", team)
+	slog.Info("session created", "session", s.ID, "adventure", adv.ID, "team", team, "from_post", in.FromPost)
+	if in.FromPost != "" {
+		if err := a.Community.Remix(r.Context(), in.FromPost); err != nil {
+			slog.Warn("remix count failed", "post", in.FromPost, "err", err)
+		}
+	}
 	writeJSON(w, map[string]any{"session": s, "token": s.Token})
 }
 
 type sessionHandler func(w http.ResponseWriter, r *http.Request, adv *model.Adventure, s *model.Session) (any, error)
+
+// authSession 读取会话并校验 X-Session-Token；失败时已写出响应。
+func (a *api) authSession(w http.ResponseWriter, r *http.Request, id string) (*model.Session, bool) {
+	s, err := a.Store.GetSession(r.Context(), id)
+	if errors.Is(err, store.ErrNotFound) {
+		writeErr(w, http.StatusNotFound, "会话不存在")
+		return nil, false
+	}
+	if err != nil {
+		internal(w, err)
+		return nil, false
+	}
+	if subtle.ConstantTimeCompare([]byte(r.Header.Get("X-Session-Token")), []byte(s.Token)) != 1 {
+		writeErr(w, http.StatusForbidden, "会话令牌无效，请从邀请链接重新加入")
+		return nil, false
+	}
+	return s, true
+}
 
 // withSession 校验令牌、加会话锁、执行处理器、持久化会话。
 func (a *api) withSession(h sessionHandler) http.HandlerFunc {
@@ -175,17 +218,8 @@ func (a *api) withSession(h sessionHandler) http.HandlerFunc {
 		mu.(*sync.Mutex).Lock()
 		defer mu.(*sync.Mutex).Unlock()
 
-		s, err := a.Store.GetSession(r.Context(), id)
-		if errors.Is(err, store.ErrNotFound) {
-			writeErr(w, http.StatusNotFound, "会话不存在")
-			return
-		}
-		if err != nil {
-			internal(w, err)
-			return
-		}
-		if subtle.ConstantTimeCompare([]byte(r.Header.Get("X-Session-Token")), []byte(s.Token)) != 1 {
-			writeErr(w, http.StatusForbidden, "会话令牌无效，请从邀请链接重新加入")
+		s, ok := a.authSession(w, r, id)
+		if !ok {
 			return
 		}
 		adv, ok := a.loadAdventure(w, r, s.AdventureID)
@@ -280,16 +314,41 @@ func (a *api) rating(w http.ResponseWriter, r *http.Request, adv *model.Adventur
 }
 
 func (a *api) photo(w http.ResponseWriter, r *http.Request, adv *model.Adventure, s *model.Session) (any, error) {
+	nodeID, url, err := a.saveUpload(w, r, s, "", nil)
+	if err != nil {
+		return nil, err
+	}
+	return play.SubmitPhoto(adv, s, nodeID, url, time.Now())
+}
+
+// memory 点位拍照记忆：不参与任务判定，但节点必须已解锁（防止提前看到不该去的地方）。
+func (a *api) memory(w http.ResponseWriter, r *http.Request, adv *model.Adventure, s *model.Session) (any, error) {
+	nodeID, url, err := a.saveUpload(w, r, s, "m-", func(id string) error { return play.CheckMemory(adv, s, id) })
+	if err != nil {
+		return nil, err
+	}
+	s.Memories = append(s.Memories, model.Photo{NodeID: nodeID, URL: url, At: time.Now()})
+	return s, nil
+}
+
+// saveUpload 解析 multipart、校验图片类型并写入 UploadDir；check 在落盘前拦截非法节点。
+// 返回 errHandled 表示已写出错误响应。
+func (a *api) saveUpload(w http.ResponseWriter, r *http.Request, s *model.Session, prefix string, check func(nodeID string) error) (string, string, error) {
 	r.Body = http.MaxBytesReader(w, r.Body, maxPhotoBytes+1<<20)
 	if err := r.ParseMultipartForm(maxPhotoBytes); err != nil {
 		writeErr(w, http.StatusRequestEntityTooLarge, "照片超过 12MB 或格式不对")
-		return nil, errHandled
+		return "", "", errHandled
 	}
 	nodeID := r.FormValue("node_id")
+	if check != nil {
+		if err := check(nodeID); err != nil {
+			return "", "", err
+		}
+	}
 	f, hdr, err := r.FormFile("file")
 	if err != nil {
 		writeErr(w, http.StatusBadRequest, "没有收到照片")
-		return nil, errHandled
+		return "", "", errHandled
 	}
 	defer f.Close()
 	head := make([]byte, 512)
@@ -302,26 +361,26 @@ func (a *api) photo(w http.ResponseWriter, r *http.Request, adv *model.Adventure
 			ext = e
 		} else {
 			writeErr(w, http.StatusUnsupportedMediaType, "只接受图片文件")
-			return nil, errHandled
+			return "", "", errHandled
 		}
 	}
 	dir := filepath.Join(a.UploadDir, s.ID)
 	if err := os.MkdirAll(dir, 0o755); err != nil {
-		return nil, fmt.Errorf("保存照片失败: %w", err)
+		return "", "", fmt.Errorf("保存照片失败: %w", err)
 	}
-	name := fmt.Sprintf("%s-%d%s", filepath.Base(nodeID), time.Now().UnixMilli(), ext)
+	name := fmt.Sprintf("%s%s-%d%s", prefix, filepath.Base(nodeID), time.Now().UnixMilli(), ext)
 	out, err := os.Create(filepath.Join(dir, name))
 	if err != nil {
-		return nil, fmt.Errorf("保存照片失败: %w", err)
+		return "", "", fmt.Errorf("保存照片失败: %w", err)
 	}
 	_, err = io.Copy(out, io.MultiReader(strings.NewReader(string(head[:n])), f))
 	if cerr := out.Close(); err == nil {
 		err = cerr
 	}
 	if err != nil {
-		return nil, fmt.Errorf("保存照片失败: %w", err)
+		return "", "", fmt.Errorf("保存照片失败: %w", err)
 	}
-	return play.SubmitPhoto(adv, s, nodeID, "/uploads/"+s.ID+"/"+name, time.Now())
+	return nodeID, "/uploads/" + s.ID + "/" + name, nil
 }
 
 func (a *api) rankings(w http.ResponseWriter, r *http.Request) {
@@ -343,19 +402,19 @@ func (a *api) lobby(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, l)
 }
 
-func (a *api) archive(w http.ResponseWriter, r *http.Request) {
+func (a *api) me(w http.ResponseWriter, r *http.Request) {
 	var ids []string
 	for _, id := range strings.Split(r.URL.Query().Get("sessions"), ",") {
 		if id = strings.TrimSpace(id); id != "" && len(ids) < 100 {
 			ids = append(ids, id)
 		}
 	}
-	ar, err := a.Community.Archive(r.Context(), ids)
+	p, err := a.Community.Profile(r.Context(), ids)
 	if err != nil {
 		internal(w, err)
 		return
 	}
-	writeJSON(w, ar)
+	writeJSON(w, p)
 }
 
 func (a *api) share(w http.ResponseWriter, r *http.Request) {

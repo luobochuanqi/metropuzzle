@@ -1,0 +1,719 @@
+{
+ "user": {
+  "name": "城市漫游家·阿乐",
+  "level": 7,
+  "title": "资深城市探险家 · 双城通关",
+  "city": "上海",
+  "bio": "工作日写代码，周末在老城区找门牌号。相信走过的路都算数，拍过的墙都会说话。",
+  "following": 86,
+  "followers": 1243,
+  "likes": 5821
+ },
+ "sessions": [
+  {
+   "id": "seed-me-01",
+   "adventure_id": "bund-architecture-code",
+   "team_name": "阿乐和他的朋友们",
+   "team_size": 3,
+   "unlocked_nodes": [
+    "bund-n1-road",
+    "bund-n2-church",
+    "bund-n3-vertical",
+    "bund-n4-green",
+    "bund-n5-clock",
+    "bund-n6-dome",
+    "bund-n7-minute",
+    "bund-n8-bridge",
+    "bund-n9-post"
+   ],
+   "solved_nodes": [
+    "bund-n1-road",
+    "bund-n2-church",
+    "bund-n3-vertical",
+    "bund-n4-green",
+    "bund-n5-clock",
+    "bund-n6-dome",
+    "bund-n7-minute",
+    "bund-n8-bridge",
+    "bund-n9-post"
+   ],
+   "arrived_nodes": [
+    "bund-n1-road",
+    "bund-n2-church",
+    "bund-n3-vertical",
+    "bund-n4-green",
+    "bund-n5-clock",
+    "bund-n6-dome",
+    "bund-n7-minute",
+    "bund-n8-bridge",
+    "bund-n9-post"
+   ],
+   "hints_used": {},
+   "attempts": {
+    "bund-n2-church": 2,
+    "bund-n6-dome": 2
+   },
+   "score": 151,
+   "started_at": "2026-10-11T17:20:00+08:00",
+   "finished_at": "2026-10-11T19:52:00+08:00",
+   "elapsed_sec": 9120,
+   "photos": [
+    {
+     "node_id": "bund-n2-church",
+     "url": "https://dimg04.c-ctrip.com/images/0104m12000f6qbxfm3F92.jpg",
+     "at": "2026-10-11T09:50:24.000Z"
+    },
+    {
+     "node_id": "bund-n6-dome",
+     "url": "https://dimg04.c-ctrip.com/images/1me7412000t0r7sr691C8.jpg",
+     "at": "2026-10-11T10:51:12.000Z"
+    },
+    {
+     "node_id": "bund-n9-post",
+     "url": "https://dimg04.c-ctrip.com/images/0103s12000ilmfhs5FD2E.jpg",
+     "at": "2026-10-11T11:36:48.000Z"
+    }
+   ],
+   "memories": [
+    {
+     "node_id": "bund-n1-road",
+     "url": "https://dimg04.c-ctrip.com/images/fd/tg/g2/M04/70/83/CghzgVW4dNyABr7sAA-WlN4s3F8655.jpg",
+     "at": "2026-10-11T09:35:12.000Z"
+    },
+    {
+     "node_id": "bund-n4-green",
+     "url": "https://dimg04.c-ctrip.com/images/0104m12000f6qbxfm3F92.jpg",
+     "at": "2026-10-11T10:20:48.000Z"
+    },
+    {
+     "node_id": "bund-n7-minute",
+     "url": "https://dimg04.c-ctrip.com/images/1me4k12000tvg8fdcAC2B.jpg",
+     "at": "2026-10-11T11:06:24.000Z"
+    }
+   ],
+   "rating": 5,
+   "finale_done": true
+  },
+  {
+   "id": "seed-me-02",
+   "adventure_id": "laochengxiang-yanhuo",
+   "team_name": "早餐吃三顿",
+   "team_size": 4,
+   "unlocked_nodes": [
+    "lcx-n1-street",
+    "lcx-n2-wenmiao",
+    "lcx-n3-pavilion",
+    "lcx-n4-bridge",
+    "lcx-n5-temple",
+    "lcx-n6-teahouse",
+    "lcx-n7-final"
+   ],
+   "solved_nodes": [
+    "lcx-n1-street",
+    "lcx-n2-wenmiao",
+    "lcx-n3-pavilion",
+    "lcx-n4-bridge",
+    "lcx-n5-temple",
+    "lcx-n6-teahouse",
+    "lcx-n7-final"
+   ],
+   "arrived_nodes": [
+    "lcx-n1-street",
+    "lcx-n2-wenmiao",
+    "lcx-n3-pavilion",
+    "lcx-n4-bridge",
+    "lcx-n5-temple",
+    "lcx-n6-teahouse",
+    "lcx-n7-final"
+   ],
+   "hints_used": {
+    "lcx-n3-pavilion": 1
+   },
+   "attempts": {
+    "lcx-n1-street": 2,
+    "lcx-n5-temple": 2
+   },
+   "score": 123,
+   "started_at": "2026-10-04T08:50:00+08:00",
+   "finished_at": "2026-10-04T11:02:00+08:00",
+   "elapsed_sec": 7920,
+   "photos": [],
+   "memories": [
+    {
+     "node_id": "lcx-n3-pavilion",
+     "url": "https://dimg04.c-ctrip.com/images/01008120009vbrplw64CE.jpg",
+     "at": "2026-10-04T01:39:30.000Z"
+    },
+    {
+     "node_id": "lcx-n6-teahouse",
+     "url": "https://dimg04.c-ctrip.com/images/0100412000nuu1j2rA38E.jpg",
+     "at": "2026-10-04T02:29:00.000Z"
+    }
+   ],
+   "rating": 5,
+   "finale_done": true
+  },
+  {
+   "id": "seed-me-03",
+   "adventure_id": "suzhou-pingjiang-night",
+   "team_name": "高铁一小时",
+   "team_size": 2,
+   "unlocked_nodes": [
+    "pj-n1-pagoda",
+    "pj-n2-guanqian",
+    "pj-n3-pingjiang",
+    "pj-n4-kunqu",
+    "pj-n5-ouyuan",
+    "pj-n6-final"
+   ],
+   "solved_nodes": [
+    "pj-n1-pagoda",
+    "pj-n2-guanqian",
+    "pj-n3-pingjiang",
+    "pj-n4-kunqu",
+    "pj-n5-ouyuan",
+    "pj-n6-final"
+   ],
+   "arrived_nodes": [
+    "pj-n1-pagoda",
+    "pj-n2-guanqian",
+    "pj-n3-pingjiang",
+    "pj-n4-kunqu",
+    "pj-n5-ouyuan",
+    "pj-n6-final"
+   ],
+   "hints_used": {
+    "pj-n4-kunqu": 2
+   },
+   "attempts": {
+    "pj-n4-kunqu": 2
+   },
+   "score": 108,
+   "started_at": "2026-09-27T18:30:00+08:00",
+   "finished_at": "2026-09-27T22:05:00+08:00",
+   "elapsed_sec": 12900,
+   "photos": [
+    {
+     "node_id": "pj-n3-pingjiang",
+     "url": "https://dimg04.c-ctrip.com/images/0104012000rhskrjo39B5.jpg",
+     "at": "2026-09-27T12:02:08.571Z"
+    }
+   ],
+   "memories": [
+    {
+     "node_id": "pj-n2-guanqian",
+     "url": "https://dimg04.c-ctrip.com/images/0HJ2c12000spht0589205.jpg",
+     "at": "2026-09-27T11:31:25.714Z"
+    },
+    {
+     "node_id": "pj-n5-ouyuan",
+     "url": "https://dimg04.c-ctrip.com/images/0104u1200089dsde97F17.jpg",
+     "at": "2026-09-27T13:03:34.285Z"
+    }
+   ],
+   "rating": 5,
+   "finale_done": true
+  },
+  {
+   "id": "seed-me-04",
+   "adventure_id": "hengfu-wutong",
+   "team_name": "梧桐叶收集组",
+   "team_size": 4,
+   "unlocked_nodes": [
+    "hfg-a1",
+    "hfg-a2",
+    "hfg-a3",
+    "hfg-b1",
+    "hfg-b2",
+    "hfg-b3",
+    "hfg-x1",
+    "hfg-x2",
+    "hfg-final"
+   ],
+   "solved_nodes": [
+    "hfg-a1",
+    "hfg-a2",
+    "hfg-a3",
+    "hfg-b1",
+    "hfg-b2",
+    "hfg-b3",
+    "hfg-x1",
+    "hfg-x2",
+    "hfg-final"
+   ],
+   "arrived_nodes": [
+    "hfg-a1",
+    "hfg-a2",
+    "hfg-a3",
+    "hfg-b1",
+    "hfg-b2",
+    "hfg-b3",
+    "hfg-x1",
+    "hfg-x2",
+    "hfg-final"
+   ],
+   "hints_used": {
+    "hfg-x1": 1,
+    "hfg-b2": 1
+   },
+   "attempts": {
+    "hfg-a3": 2,
+    "hfg-x1": 2
+   },
+   "score": 145,
+   "started_at": "2026-09-13T14:00:00+08:00",
+   "finished_at": "2026-09-13T16:48:00+08:00",
+   "elapsed_sec": 10080,
+   "photos": [
+    {
+     "node_id": "hfg-b3",
+     "url": "https://dimg04.c-ctrip.com/images/1me3a12000twrjabf5DDC.jpg",
+     "at": "2026-09-13T07:40:48.000Z"
+    }
+   ],
+   "memories": [
+    {
+     "node_id": "hfg-a1",
+     "url": "https://dimg04.c-ctrip.com/images/0102e12000hyccmny78D3.jpg",
+     "at": "2026-09-13T06:16:48.000Z"
+    },
+    {
+     "node_id": "hfg-b1",
+     "url": "https://dimg04.c-ctrip.com/images/1lo6y12000dn2tjwc12E0.png",
+     "at": "2026-09-13T07:07:12.000Z"
+    },
+    {
+     "node_id": "hfg-x1",
+     "url": "https://dimg04.c-ctrip.com/images/100e1b000001ab1a4A391.jpg",
+     "at": "2026-09-13T07:57:36.000Z"
+    }
+   ],
+   "rating": 5,
+   "finale_done": true
+  },
+  {
+   "id": "seed-me-05",
+   "adventure_id": "lujiazui-finance",
+   "team_name": "阿乐",
+   "team_size": 1,
+   "unlocked_nodes": [
+    "ljz-n1-bridge",
+    "ljz-n2-pearl",
+    "ljz-n3-jinmao",
+    "ljz-n4-swfc",
+    "ljz-n5-shanghai-tower",
+    "ljz-n6-green",
+    "ljz-n7-binjiang",
+    "ljz-n8-final"
+   ],
+   "solved_nodes": [
+    "ljz-n1-bridge",
+    "ljz-n2-pearl",
+    "ljz-n3-jinmao",
+    "ljz-n4-swfc",
+    "ljz-n5-shanghai-tower",
+    "ljz-n6-green",
+    "ljz-n7-binjiang",
+    "ljz-n8-final"
+   ],
+   "arrived_nodes": [
+    "ljz-n1-bridge",
+    "ljz-n2-pearl",
+    "ljz-n3-jinmao",
+    "ljz-n4-swfc",
+    "ljz-n5-shanghai-tower",
+    "ljz-n6-green",
+    "ljz-n7-binjiang",
+    "ljz-n8-final"
+   ],
+   "hints_used": {},
+   "attempts": {
+    "ljz-n2-pearl": 2,
+    "ljz-n6-green": 2
+   },
+   "score": 138,
+   "started_at": "2026-08-30T16:10:00+08:00",
+   "finished_at": "2026-08-30T18:16:00+08:00",
+   "elapsed_sec": 7560,
+   "photos": [
+    {
+     "node_id": "ljz-n7-binjiang",
+     "url": "https://dimg04.c-ctrip.com/images/100f1d000001enrubAD5E.jpg",
+     "at": "2026-08-30T09:48:00.000Z"
+    }
+   ],
+   "memories": [
+    {
+     "node_id": "ljz-n3-jinmao",
+     "url": "https://dimg04.c-ctrip.com/images/1lo7212000cqlkfra75E5.jpg",
+     "at": "2026-08-30T08:52:00.000Z"
+    },
+    {
+     "node_id": "ljz-n6-green",
+     "url": "https://dimg04.c-ctrip.com/images/0HJ3q12000royqc6z0110.jpg",
+     "at": "2026-08-30T09:34:00.000Z"
+    }
+   ],
+   "rating": 4,
+   "finale_done": true
+  },
+  {
+   "id": "seed-me-06",
+   "adventure_id": "laochengxiang-yanhuo",
+   "team_name": "阿乐带爸妈",
+   "team_size": 3,
+   "unlocked_nodes": [
+    "lcx-n1-street",
+    "lcx-n2-wenmiao",
+    "lcx-n3-pavilion",
+    "lcx-n4-bridge",
+    "lcx-n5-temple",
+    "lcx-n6-teahouse",
+    "lcx-n7-final"
+   ],
+   "solved_nodes": [
+    "lcx-n1-street",
+    "lcx-n2-wenmiao",
+    "lcx-n3-pavilion",
+    "lcx-n4-bridge",
+    "lcx-n5-temple",
+    "lcx-n6-teahouse",
+    "lcx-n7-final"
+   ],
+   "arrived_nodes": [
+    "lcx-n1-street",
+    "lcx-n2-wenmiao",
+    "lcx-n3-pavilion",
+    "lcx-n4-bridge",
+    "lcx-n5-temple",
+    "lcx-n6-teahouse",
+    "lcx-n7-final"
+   ],
+   "hints_used": {
+    "lcx-n5-temple": 1,
+    "lcx-n7-final": 2
+   },
+   "attempts": {
+    "lcx-n1-street": 2,
+    "lcx-n5-temple": 2
+   },
+   "score": 117,
+   "started_at": "2026-08-16T09:30:00+08:00",
+   "finished_at": "2026-08-16T11:58:00+08:00",
+   "elapsed_sec": 8880,
+   "photos": [],
+   "memories": [
+    {
+     "node_id": "lcx-n2-wenmiao",
+     "url": "https://dimg04.c-ctrip.com/images/1me3h12000imm72dy590E.jpg",
+     "at": "2026-08-16T02:07:00.000Z"
+    },
+    {
+     "node_id": "lcx-n5-temple",
+     "url": "https://dimg04.c-ctrip.com/images/0106p12000fe37wcl8295.jpg",
+     "at": "2026-08-16T03:02:30.000Z"
+    }
+   ],
+   "rating": 5,
+   "finale_done": true
+  },
+  {
+   "id": "seed-me-07",
+   "adventure_id": "bund-architecture-code",
+   "team_name": "外滩第二夜",
+   "team_size": 2,
+   "unlocked_nodes": [
+    "bund-n1-road",
+    "bund-n2-church",
+    "bund-n3-vertical",
+    "bund-n4-green",
+    "bund-n5-clock",
+    "bund-n6-dome",
+    "bund-n7-minute",
+    "bund-n8-bridge",
+    "bund-n9-post"
+   ],
+   "solved_nodes": [
+    "bund-n1-road",
+    "bund-n2-church",
+    "bund-n3-vertical",
+    "bund-n4-green",
+    "bund-n5-clock",
+    "bund-n6-dome",
+    "bund-n7-minute",
+    "bund-n8-bridge",
+    "bund-n9-post"
+   ],
+   "arrived_nodes": [
+    "bund-n1-road",
+    "bund-n2-church",
+    "bund-n3-vertical",
+    "bund-n4-green",
+    "bund-n5-clock",
+    "bund-n6-dome",
+    "bund-n7-minute",
+    "bund-n8-bridge",
+    "bund-n9-post"
+   ],
+   "hints_used": {
+    "bund-n7-minute": 2,
+    "bund-n5-clock": 1
+   },
+   "attempts": {
+    "bund-n4-green": 2,
+    "bund-n8-bridge": 2
+   },
+   "score": 144,
+   "started_at": "2026-07-26T18:00:00+08:00",
+   "finished_at": "2026-07-26T20:41:00+08:00",
+   "elapsed_sec": 9660,
+   "photos": [
+    {
+     "node_id": "bund-n2-church",
+     "url": "https://dimg04.c-ctrip.com/images/1me6812000ly6ff2m119F.jpg",
+     "at": "2026-07-26T10:32:12.000Z"
+    },
+    {
+     "node_id": "bund-n6-dome",
+     "url": "https://dimg04.c-ctrip.com/images/1me6112000t0rgx6jE014.jpg",
+     "at": "2026-07-26T11:36:36.000Z"
+    },
+    {
+     "node_id": "bund-n9-post",
+     "url": "https://dimg04.c-ctrip.com/images/0105k12000ilmfhs9893E.jpg",
+     "at": "2026-07-26T12:24:54.000Z"
+    }
+   ],
+   "memories": [
+    {
+     "node_id": "bund-n1-road",
+     "url": "https://dimg04.c-ctrip.com/images/fd/tg/g2/M09/71/52/CghzgFW4dWCAHJ5YABPHLMzYIW0843.jpg",
+     "at": "2026-07-26T10:16:06.000Z"
+    },
+    {
+     "node_id": "bund-n4-green",
+     "url": "https://dimg04.c-ctrip.com/images/0104m12000f6qbxfm3F92.jpg",
+     "at": "2026-07-26T11:04:24.000Z"
+    },
+    {
+     "node_id": "bund-n7-minute",
+     "url": "https://dimg04.c-ctrip.com/images/100j1f000001gprvwD1FA.jpg",
+     "at": "2026-07-26T11:52:42.000Z"
+    }
+   ],
+   "rating": 4,
+   "finale_done": true
+  },
+  {
+   "id": "seed-me-08",
+   "adventure_id": "suzhou-pingjiang-night",
+   "team_name": "姑苏夜行",
+   "team_size": 3,
+   "unlocked_nodes": [
+    "pj-n1-pagoda",
+    "pj-n2-guanqian",
+    "pj-n3-pingjiang",
+    "pj-n4-kunqu",
+    "pj-n5-ouyuan",
+    "pj-n6-final"
+   ],
+   "solved_nodes": [
+    "pj-n1-pagoda",
+    "pj-n2-guanqian",
+    "pj-n3-pingjiang",
+    "pj-n4-kunqu",
+    "pj-n5-ouyuan",
+    "pj-n6-final"
+   ],
+   "arrived_nodes": [
+    "pj-n1-pagoda",
+    "pj-n2-guanqian",
+    "pj-n3-pingjiang",
+    "pj-n4-kunqu",
+    "pj-n5-ouyuan",
+    "pj-n6-final"
+   ],
+   "hints_used": {
+    "pj-n5-ouyuan": 1
+   },
+   "attempts": {
+    "pj-n3-pingjiang": 2
+   },
+   "score": 109,
+   "started_at": "2026-07-12T17:40:00+08:00",
+   "finished_at": "2026-07-12T21:26:00+08:00",
+   "elapsed_sec": 13560,
+   "photos": [
+    {
+     "node_id": "pj-n3-pingjiang",
+     "url": "https://dimg04.c-ctrip.com/images/0104012000rhskrjo39B5.jpg",
+     "at": "2026-07-12T11:16:51.428Z"
+    }
+   ],
+   "memories": [
+    {
+     "node_id": "pj-n3-pingjiang",
+     "url": "https://dimg04.c-ctrip.com/images/0104012000rhskrjo39B5.jpg",
+     "at": "2026-07-12T11:16:51.428Z"
+    },
+    {
+     "node_id": "pj-n6-final",
+     "url": "https://dimg04.c-ctrip.com/images/0100212000jtbwjzpB415.jpg",
+     "at": "2026-07-12T12:53:42.857Z"
+    }
+   ],
+   "rating": 5,
+   "finale_done": true
+  },
+  {
+   "id": "seed-me-09",
+   "adventure_id": "hengfu-wutong",
+   "team_name": "雨天也要走",
+   "team_size": 2,
+   "unlocked_nodes": [
+    "hfg-a1",
+    "hfg-a2",
+    "hfg-a3",
+    "hfg-b1",
+    "hfg-b2",
+    "hfg-b3",
+    "hfg-x1",
+    "hfg-x2",
+    "hfg-final"
+   ],
+   "solved_nodes": [
+    "hfg-a1",
+    "hfg-a2",
+    "hfg-a3",
+    "hfg-b1",
+    "hfg-b2",
+    "hfg-b3",
+    "hfg-x1",
+    "hfg-x2",
+    "hfg-final"
+   ],
+   "arrived_nodes": [
+    "hfg-a1",
+    "hfg-a2",
+    "hfg-a3",
+    "hfg-b1",
+    "hfg-b2",
+    "hfg-b3",
+    "hfg-x1",
+    "hfg-x2",
+    "hfg-final"
+   ],
+   "hints_used": {
+    "hfg-a3": 2,
+    "hfg-x2": 1
+   },
+   "attempts": {
+    "hfg-a2": 2,
+    "hfg-b3": 2
+   },
+   "score": 143,
+   "started_at": "2026-06-28T10:00:00+08:00",
+   "finished_at": "2026-06-28T12:51:00+08:00",
+   "elapsed_sec": 10260,
+   "photos": [
+    {
+     "node_id": "hfg-b3",
+     "url": "https://dimg04.c-ctrip.com/images/1me3a12000twrjabf5DDC.jpg",
+     "at": "2026-06-28T03:42:36.000Z"
+    }
+   ],
+   "memories": [
+    {
+     "node_id": "hfg-a2",
+     "url": "https://dimg04.c-ctrip.com/images/0101712000hk8rkej6180.jpg",
+     "at": "2026-06-28T02:34:12.000Z"
+    },
+    {
+     "node_id": "hfg-b2",
+     "url": "https://dimg04.c-ctrip.com/images/1me3r12000sqnbu9rC8E2.jpg",
+     "at": "2026-06-28T03:25:30.000Z"
+    },
+    {
+     "node_id": "hfg-x2",
+     "url": "https://dimg04.c-ctrip.com/images/1me1n12000fgjijcnC81D.jpg",
+     "at": "2026-06-28T04:16:48.000Z"
+    }
+   ],
+   "rating": 4,
+   "finale_done": true
+  },
+  {
+   "id": "seed-me-10",
+   "adventure_id": "lujiazui-finance",
+   "team_name": "夏至看灯",
+   "team_size": 2,
+   "unlocked_nodes": [
+    "ljz-n1-bridge",
+    "ljz-n2-pearl",
+    "ljz-n3-jinmao",
+    "ljz-n4-swfc",
+    "ljz-n5-shanghai-tower",
+    "ljz-n6-green",
+    "ljz-n7-binjiang",
+    "ljz-n8-final"
+   ],
+   "solved_nodes": [
+    "ljz-n1-bridge",
+    "ljz-n2-pearl",
+    "ljz-n3-jinmao",
+    "ljz-n4-swfc",
+    "ljz-n5-shanghai-tower",
+    "ljz-n6-green",
+    "ljz-n7-binjiang",
+    "ljz-n8-final"
+   ],
+   "arrived_nodes": [
+    "ljz-n1-bridge",
+    "ljz-n2-pearl",
+    "ljz-n3-jinmao",
+    "ljz-n4-swfc",
+    "ljz-n5-shanghai-tower",
+    "ljz-n6-green",
+    "ljz-n7-binjiang",
+    "ljz-n8-final"
+   ],
+   "hints_used": {
+    "ljz-n4-swfc": 1
+   },
+   "attempts": {
+    "ljz-n1-bridge": 2,
+    "ljz-n5-shanghai-tower": 2
+   },
+   "score": 136,
+   "started_at": "2026-06-21T19:00:00+08:00",
+   "finished_at": "2026-06-21T21:03:00+08:00",
+   "elapsed_sec": 7380,
+   "photos": [
+    {
+     "node_id": "ljz-n7-binjiang",
+     "url": "https://dimg04.c-ctrip.com/images/100f1d000001enrubAD5E.jpg",
+     "at": "2026-06-21T12:35:40.000Z"
+    }
+   ],
+   "memories": [
+    {
+     "node_id": "ljz-n1-bridge",
+     "url": "https://dimg04.c-ctrip.com/images/0105812000rphuonv943F.jpg",
+     "at": "2026-06-21T11:13:40.000Z"
+    },
+    {
+     "node_id": "ljz-n4-swfc",
+     "url": "https://dimg04.c-ctrip.com/images/01064120008tw8kyx1D1D.jpg",
+     "at": "2026-06-21T11:54:40.000Z"
+    },
+    {
+     "node_id": "ljz-n7-binjiang",
+     "url": "https://dimg04.c-ctrip.com/images/100f1d000001enrubAD5E.jpg",
+     "at": "2026-06-21T12:35:40.000Z"
+    }
+   ],
+   "rating": 5,
+   "finale_done": true
+  }
+ ]
+}

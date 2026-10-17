@@ -111,3 +111,18 @@ export function randomTeamName(): string {
 export function teamWord(size: number): string {
   return TEAM_WORDS[size] ?? `${size} 人`
 }
+
+/** 社会证明计数：过万写成 2.3w，与国内 App 的读法一致 */
+export function wan(n: number): string {
+  return n >= 10000 ? `${(n / 10000).toFixed(1).replace(/\.0$/, '')}w` : String(n)
+}
+
+const WEEK = ['日', '一', '二', '三', '四', '五', '六']
+
+/** 活动时间：10月18日 周六 14:00 */
+export function eventTime(at?: string): string {
+  if (!at) return ''
+  const d = new Date(at)
+  if (Number.isNaN(d.getTime())) return ''
+  return `${d.getMonth() + 1}月${d.getDate()}日 周${WEEK[d.getDay()]} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`
+}

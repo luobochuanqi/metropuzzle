@@ -1,0 +1,48 @@
+/* 签约页：外壳是 App 白卡，契约本体用纸境材质（仅此处与地图展开使用） */
+.ct-head { display: flex; gap: 12px; margin: 12px var(--pad-x) 0; padding: 12px; }
+.ct-head__img { flex: none; width: 96px; height: 96px; }
+.ct-head__main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.ct-head__title { font-size: var(--fs-m); font-weight: 700; line-height: 1.35; }
+.ct-head__meta { display: flex; flex-wrap: wrap; gap: 10px; font-size: var(--fs-xs); color: var(--text-3); }
+.ct-head__meta span { display: inline-flex; align-items: center; gap: 3px; }
+
+.ct-paper {
+  position: relative; margin: 12px var(--pad-x) 0; padding: 22px 18px 18px; border-radius: var(--r-s);
+  color: var(--ink); font-family: var(--font-display);
+  background: radial-gradient(120% 90% at 20% 0%, var(--paper-hi) 0%, var(--paper-lite) 45%, var(--paper) 100%);
+  box-shadow: 0 1px 0 var(--paper-edge) inset, 0 0 0 1px rgb(201 174 130/.5), var(--shadow-2);
+}
+.ct-paper::after { content: ''; position: absolute; inset: 8px; border: 1px solid rgb(122 29 21/.25); border-radius: 4px; pointer-events: none; }
+.ct-paper__title { text-align: center; font-size: var(--fs-title); font-weight: 900; letter-spacing: 8px; }
+.ct-paper__sub { margin-top: 2px; text-align: center; font: 500 var(--fs-micro)/1.4 var(--font-mono); color: var(--ink-faint); }
+.ct-paper__lead { margin: 14px 0 6px; font: 400 var(--fs-s)/1.8 var(--font-hand); color: var(--ink-muted); }
+
+.ct-field { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 6px; margin-top: 12px; font-size: var(--fs-s); font-weight: 700; }
+.ct-field--row { flex-direction: row; align-items: center; justify-content: space-between; }
+.ct-input { display: flex; align-items: center; height: 44px; border-bottom: 1.5px solid var(--ink-faint); }
+.ct-input input { flex: 1; min-width: 0; height: 100%; border: 0; background: transparent; font: 600 var(--fs-l) var(--font-hand); color: var(--ink); outline: none; }
+.ct-input button { flex: none; width: 36px; height: 36px; border: 0; background: none; color: var(--seal); }
+.ct-terms { margin: 16px 0 0; padding-left: 20px; font: 400 var(--fs-xs)/1.8 var(--font-body); color: var(--ink-muted); }
+.ct-agree { position: relative; z-index: 1; display: flex; align-items: center; gap: 6px; margin-top: 12px; font: 600 var(--fs-s) var(--font-body); color: var(--ok); }
+.ct-agree input { width: 16px; height: 16px; margin: 0; accent-color: var(--seal); }
+.ct-error { margin-top: 8px; font: 500 var(--fs-s) var(--font-body); color: var(--red); }
+.ct-foot { margin: 12px var(--pad-x) 0; font-size: var(--fs-xs); text-align: center; }
+
+.ct-bar { gap: 12px; }
+.ct-seal { flex: none; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: none; }
+.ct-seal__wax, .ct-stamp span {
+  display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%;
+  color: var(--paper-on-seal); font: 900 20px/1 var(--font-display);
+  background: radial-gradient(circle at 36% 30%, #C0402F, var(--seal) 55%, var(--seal-deep));
+  box-shadow: 0 0 0 3px rgb(160 44 34/.18), 0 4px 10px rgb(122 29 21/.35);
+}
+.ct-seal:active .ct-seal__wax, .ct-seal[data-press] .ct-seal__wax { transform: scale(.9); }
+
+/* 盖章瞬间：一枚大火漆从屏幕外砸下，压在契约上 */
+.ct-stamp { position: fixed; inset: 0; z-index: var(--z-modal); display: grid; place-items: center; background: rgb(18 14 10/.35); animation: k-fade var(--dur-3) var(--ease-out); }
+.ct-stamp span { width: 132px; height: 132px; font-size: 56px; animation: ct-press 700ms var(--ease-press) both; }
+@keyframes ct-press {
+  0% { opacity: 0; transform: scale(2.6) rotate(-24deg); }
+  60% { opacity: 1; transform: scale(.94) rotate(-8deg); }
+  100% { transform: scale(1) rotate(-10deg); box-shadow: 0 0 0 10px rgb(160 44 34/.18), 0 14px 30px rgb(0 0 0/.35); }
+}

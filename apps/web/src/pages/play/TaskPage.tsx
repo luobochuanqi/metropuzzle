@@ -1,23 +1,18 @@
-// S7 任务交互页 + S8 提示阶梯抽屉。
-//
-// 跨域规则（screens §7.0）：读题在纸境，用户第一次触碰输入区时纸面压上蓝图台面，
-// 一次转场后不再来回切。转场不阻断输入 —— 切的时候键盘直接起来。
+// 答题页：剧本杀线索卡。实景远景图做背景（再加模糊与暗化，避免图上细节泄题），
+// 中部毛玻璃线索卡，答案格弱化在底部；提示阶梯是底部弹层，答对后揭晓地点真名与碎片。
 
-import { ArrowRight, CaretDown, Lightbulb, Question } from '@phosphor-icons/react'
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { ArrowRight, Camera, Lightbulb, MapTrifold, SealCheck, Star } from '@phosphor-icons/react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate, useParams } from 'react-router'
 import { api } from '../../api/client'
-import type { AnswerResult, PlayState, Reveal } from '../../api/types'
-import { ActionBar } from '../../components/ui/ActionBar'
-import { Button } from '../../components/ui/Button'
-import { Screen } from '../../components/ui/Screen'
-import { ErrorState, Skeleton } from '../../components/ui/States'
-import { TopBar } from '../../components/ui/TopBar'
+import type { AnswerResult, PlayState } from '../../api/types'
+import { Button, ErrorState, NavBar, Page, Skeleton, Tag, toast } from '../../components/ui'
+import { imgUrl } from '../../lib/img'
+import { TASK_MODE } from '../../lib/labels'
 import { useAsync } from '../../lib/useAsync'
 import { AnswerCells, parseSpec } from './components/AnswerCells'
 import { HintLadder } from './components/HintLadder'
 import { TaskModeBody } from './components/TaskModes'
-import { ProgressCompass } from './components/ProgressCompass'
 import './play.css'
 
 export function Component() {
@@ -31,80 +26,76 @@ export function Component() {
   const [result, setResult] = useState<AnswerResult>()
   const [error, setError] = useState<string>()
   const [shake, setShake] = useState(false)
-  const [marks, setMarks] = useState<Record<number, 'wrong' | 'doubt'>>()
-  const [crossed, setCrossed] = useState(false)
+  const [wrong, setWrong] = useState(false)
   const [hintOpen, setHintOpen] = useState(false)
   const [hintPending, setHintPending] = useState(false)
   const [hintError, setHintError] = useState<string>()
   const [hintTexts, setHintTexts] = useState<string[]>([])
+  const [memoryBusy, setMemoryBusy] = useState(false)
+  const memoryInput = useRef<HTMLInputElement>(null)
 
   const data = live ?? state.data
-  const isFinalNode = data?.adventure.nodes.find((n) => n.id === nodeId)?.kind === 'final'
   const node = useMemo(() => data?.adventure.nodes.find((n) => n.id === nodeId), [data, nodeId])
   const checkpoints = (data?.adventure.nodes ?? []).filter((n) => n.kind !== 'final')
   const solved = data?.session.solved_nodes ?? []
-  const solvedIndex = checkpoints.filter((n) => solved.includes(n.id)).length
+  const solvedCount = checkpoints.filter((n) => solved.includes(n.id)).length
   const spec = parseSpec(node?.answer_spec)
   const task = node?.task
   const isPhoto = task?.answer_type === 'photo'
   const isAction = task?.answer_type === 'action'
-  const reveal: Reveal | undefined = data?.reveals[nodeId]
 
-  // final 的谜题就是终局口令：直接进 S9，不要在任务页撞 409
+  // final 的谜题就是终局口令：直接进终局页，不要在这里撞 409
   useEffect(() => {
-    if (isFinalNode) nav(`/play/${sid}/finale`, { replace: true })
-  }, [isFinalNode, nav, sid])
+    if (node?.kind === 'final') nav(`/play/${sid}/finale`, { replace: true })
+  }, [node, nav, sid])
 
   useEffect(() => {
     setAnswer('')
     setPhoto(undefined)
     setResult(undefined)
     setError(undefined)
-    setMarks(undefined)
-    setCrossed(false)
+    setWrong(false)
     setLive(undefined)
   }, [nodeId, sid])
 
-  // 队友在同会话里可能已经答过这一处：进入时回显已有揭示
+  // 队友可能已在另一台设备领过提示：进入时回显
   useEffect(() => {
     setHintTexts(data?.hints[nodeId] ?? [])
   }, [data, nodeId])
 
-  const onEnterSubmit = useCallback(() => setCrossed(true), [])
-
-  // override：自我声明类任务（social / experience）点按钮时先要落到 'done'，
-  // 而 setState 不会立刻反映到闭包里，所以调用方直接把值传进来
-  const submit = useCallback(async (override?: string) => {
-    if (!task) return
+  // override：自我声明类任务点按钮时直接把值传进来，setState 来不及反映到闭包
+  const submit = async (override?: string) => {
+    if (!task || !data) return
     setSubmitting(true)
     setError(undefined)
-    setMarks(undefined)
+    setWrong(false)
     try {
       if (isPhoto) {
         if (!photo) throw new Error('先拍一张或选一张照片。')
         const res = await api.uploadPhoto(sid, nodeId, photo)
         setResult(res)
-        setLive((prev) => (prev ? { ...prev, session: res.session } : prev))
+        setLive({ ...data, session: res.session })
         return
       }
       const value = isAction ? override || answer || 'done' : (override ?? answer)
-      if (!value.trim()) throw new Error('答案还是空的。先填一格再提交。')
+      if (!value.trim()) throw new Error('答案还是空的，先填一格再提交。')
       const res = await api.answer(sid, nodeId, value)
       setResult(res)
-      setLive((prev) => (prev ? { ...prev, session: res.session } : prev))
+      setLive({ ...data, session: res.session, reveals: res.reveal ? { ...data.reveals, [nodeId]: res.reveal } : data.reveals })
       if (!res.correct) {
         setShake(true)
+        setWrong(true)
         window.setTimeout(() => setShake(false), 600)
-        setMarks(Object.fromEntries(spec.length > 0 ? Array.from({ length: spec.length }, (_, i) => [i, 'wrong' as const]) : []))
       }
     } catch (e) {
       setError(e instanceof Error ? e.message : '没提交上去。答案还在，网络恢复后重试。')
     } finally {
       setSubmitting(false)
     }
-  }, [answer, isAction, isPhoto, nodeId, photo, sid, spec.length, task])
+  }
 
-  const unlockHint = useCallback(async () => {
+  const unlockHint = async () => {
+    if (!data) return
     setHintPending(true)
     setHintError(undefined)
     try {
@@ -114,215 +105,223 @@ export function Component() {
         next[res.level - 1] = res.text
         return next
       })
-      setLive((prev) => (prev ? { ...prev, session: res.session } : prev))
+      setLive({ ...data, session: res.session })
     } catch (e) {
-      setHintError(e instanceof Error ? e.message : '')
+      setHintError(e instanceof Error ? e.message : '网络异常')
     } finally {
       setHintPending(false)
     }
-  }, [nodeId, sid])
-
-  if (state.error) {
-    return (
-      <Screen surface="paper">
-        <TopBar title="任务" onBack={() => nav(`/play/${sid}`)} />
-        <div className="u-page" style={{ paddingTop: 20 }}>
-          <ErrorState message={state.error} hint="会话可能已过期。" onRetry={state.reload} />
-        </div>
-      </Screen>
-    )
   }
 
-  if (!data || !node) {
-    return (
-      <Screen surface="paper">
-        <TopBar title="任务" onBack={() => nav(`/play/${sid}`)} />
-        <div className="u-page" style={{ paddingTop: 20 }}>
-          <Skeleton count={2} height={120} />
-        </div>
-      </Screen>
-    )
+  const uploadMemory = async (file: File) => {
+    if (!data) return
+    setMemoryBusy(true)
+    try {
+      const s = await api.uploadMemory(sid, nodeId, file)
+      setLive({ ...data, session: s })
+      toast('已存入拍照记忆，会出现在纪念海报里')
+    } catch (e) {
+      toast(e instanceof Error ? e.message : '照片没传上去，稍后重试')
+    } finally {
+      setMemoryBusy(false)
+    }
   }
 
-  const already = solved.includes(node.id)
-  const shown = result ?? (already && reveal ? { correct: true, message: '', newly_unlocked: [], finished: false, session: data.session, reveal } : undefined)
-  const success = shown?.correct === true
+  if (state.error)
+    return (
+      <Page dark>
+        <NavBar title="线索" onBack={() => nav(`/play/${sid}`)} />
+        <ErrorState message={state.error} hint="会话可能已过期。" onRetry={state.reload} />
+      </Page>
+    )
+  if (!data || !node)
+    return (
+      <Page dark>
+        <NavBar title="线索" onBack={() => nav(`/play/${sid}`)} />
+        <div className="k-pad" style={{ paddingTop: 12 }}>
+          <Skeleton count={2} height={160} />
+        </div>
+      </Page>
+    )
+
+  const index = Math.max(0, checkpoints.indexOf(node))
+  const reveal = result?.reveal ?? data.reveals[nodeId]
+  const success = result ? result.correct : solved.includes(node.id)
+  const lastStop = Boolean(result?.finished || data.session.finished_at) || solvedCount >= checkpoints.length
+  const memories = data.session.memories.filter((m) => m.node_id === nodeId)
+  const bg = imgUrl(node.backdrop, 390, 844)
+  const showCells = !success && task && !isAction && !isPhoto && task.mode !== 'quiz' && task.mode !== 'gamified'
 
   return (
-    <Screen surface={crossed || success ? 'blueprint' : 'paper'}>
-      <TopBar
-        title={`第 ${Math.max(1, checkpoints.indexOf(node) + 1)} 处 · ${node.title}`}
+    <Page dark className="tp">
+      <div className="tp-bg" style={bg ? { backgroundImage: `url(${bg})` } : undefined} aria-hidden="true" />
+      <NavBar
+        clear
+        title={`第 ${index + 1} 章`}
         onBack={() => nav(`/play/${sid}`)}
-        right={<ProgressCompass total={checkpoints.length} done={solvedIndex} mode="compact" />}
+        right={
+          <button type="button" className="k-nav__btn" aria-label="拍照记忆" disabled={memoryBusy} onClick={() => memoryInput.current?.click()}>
+            <Camera size={20} />
+          </button>
+        }
       />
 
-      <div className="u-page play-task__page">
-        {task ? (
-          <TaskModeBody
-            task={task}
-            node={node}
-            spec={spec}
-            value={answer}
-            setValue={setAnswer}
-            onEnterSubmit={onEnterSubmit}
-            onFile={setPhoto}
-            media={node.media ?? []}
-          />
-        ) : (
-          <>
-            <p className="u-note">这一处只需要你看，不需要作答。</p>
-            <p className="u-story">{node.story}</p>
-          </>
-        )}
-
-        {task ? (
-          <>
-            <div>
-              <p className="play-answer-spec">
-                需要交：{node.answer_spec ?? (isPhoto ? '1 张照片' : isAction ? '完成声明' : `${spec.length} 位`)}
-                {task.difficulty ? ` · 难度 ${task.difficulty}` : ''}
-              </p>
-              {/* 故事前置：先读故事再读题（PRD 5.1.3），折叠起来不占版面 */}
-              <details className="play-story" open>
-                <summary>
-                  点位故事
-                  <CaretDown size={14} weight="bold" />
-                </summary>
-                <p className="u-story">{node.story}</p>
-              </details>
+      <div className="tp-body">
+        <article className="tp-clue">
+          <div className="tp-clue__top">
+            <span className="tp-clue__chapter">
+              CHAPTER <b className="k-num">{String(index + 1).padStart(2, '0')}</b>
+              <small>/ {String(checkpoints.length).padStart(2, '0')}</small>
+            </span>
+            {task ? (
+              <span className="tp-clue__diff" aria-label={`难度 ${task.difficulty}`}>
+                {Array.from({ length: 5 }, (_, i) => (
+                  <Star key={i} size={12} weight={i < task.difficulty ? 'fill' : 'regular'} />
+                ))}
+              </span>
+            ) : null}
+          </div>
+          <h1 className="tp-clue__code">{node.title}</h1>
+          <div className="tp-clue__tags">
+            {task ? <Tag tone="glass">{TASK_MODE[task.mode]}</Tag> : <Tag tone="glass">剧情</Tag>}
+            {node.zone ?? node.poi?.region ? <Tag tone="glass">{node.zone ?? node.poi?.region}</Tag> : null}
+            {node.points ? <Tag tone="gold" solid>+{node.points} 分</Tag> : null}
+          </div>
+          <p className="tp-clue__story">{node.story}</p>
+          {memories.length ? (
+            <div className="tp-mem">
+              {memories.slice(-4).map((m) => (
+                <img key={m.url} src={m.url} alt="拍照记忆" />
+              ))}
             </div>
+          ) : null}
+        </article>
 
-            {success && shown?.reveal ? (
-              <div className="play-reveal" data-fresh={result ? '1' : undefined}>
-                <span className="play-reveal__stamp" aria-hidden="true" />
-                <p className="u-micro">红线在这里收了一个结</p>
-                <h2 className="play-reveal__name">{shown.reveal.poi_name}</h2>
-                <p className="u-story" style={{ margin: 0 }}>
-                  {shown.reveal.rationale}
-                </p>
-                {shown.reveal.fragment ? (
-                  <span className="play-reveal__frag">
-                    碎片 · {shown.reveal.fragment}
-                  </span>
-                ) : null}
-              </div>
-            ) : null}
-
-            {shown && !shown.correct ? (
-              <div className={`play-result play-result--${shown.message.includes('未到场') ? 'note' : 'bad'}`} role="status">
-                <strong>{shown.message || '不对，再想想。'}</strong>
-                <span className="u-label">{shown.message.includes('未到场') ? '已记录。可以继续作答其他点位。' : '想不起来可以看提示。答案留在格子里，不用重打。'}</span>
-              </div>
-            ) : null}
-
-            {shown?.correct && isPhoto ? (
-              <div className="play-result play-result--note" role="status">
-                <strong>已存档 · 待人审</strong>
-                <span className="u-label">照片进了核验队列。现在看不到「已验证」这种字，我们看到就不写。</span>
-              </div>
-            ) : null}
-
-            {error ? (
-              <div className="play-result play-result--bad" role="alert">
-                <strong>{error}</strong>
-                <button className="play-linkbtn" onClick={() => void submit()}>
-                  重试
-                </button>
-              </div>
-            ) : null}
-
-            {/* 答案格与提交只出现在需要交东西的模式；读题与提交是两个材质域（§7.0） */}
-            {!success && !isAction && !isPhoto && task.mode !== 'quiz' && task.mode !== 'gamified' ? (
-              <div className="play-submit" data-shake={shake ? '1' : undefined}>
-                <AnswerCells
-                  spec={spec}
-                  value={answer}
-                  onChange={setAnswer}
-                  onSubmit={() => void submit()}
-                  onFocus={onEnterSubmit}
-                  disabled={submitting}
-                  marks={marks}
-                  autoFocus
-                />
-              </div>
-            ) : null}
-
-            {!success ? (
-              <div className="play-sheet__acts">
-                <button className="u-chip" onClick={() => setHintOpen(true)}>
-                  <Lightbulb size={15} weight="bold" />
-                  提示
-                </button>
-                <button className="u-chip" onClick={() => setHintOpen(true)}>
-                  <Question size={15} weight="bold" />
-                  我怎么找？
-                </button>
-              </div>
-            ) : null}
-          </>
+        {task && !success ? (
+          <div className="tp-task">
+            <TaskModeBody task={task} node={node} spec={spec} value={answer} setValue={setAnswer} onFile={setPhoto} media={node.media ?? []} />
+          </div>
         ) : null}
 
-        {success ? (
-          <p className="u-note">
-            答对了。{result?.newly_unlocked.length ? `新解锁了 ${result.newly_unlocked.length} 处。` : ''}
-            {result?.finished ? '整趟走完了。' : ''}
-          </p>
+        {!task && !success ? <p className="tp-note">这一站只需要你到现场看一看，读完故事即可前往下一站。</p> : null}
+
+        {success && reveal ? (
+          <section className="tp-reveal" data-fresh={result ? '' : undefined}>
+            <span className="tp-reveal__stamp">
+              <SealCheck size={34} weight="fill" />
+              已破解
+            </span>
+            <p className="tp-reveal__kicker">这里是</p>
+            <h2 className="tp-reveal__name">{reveal.poi_name}</h2>
+            {reveal.fragment ? (
+              <div className="tp-reveal__frag">
+                获得碎片 <b>{reveal.fragment}</b>
+              </div>
+            ) : null}
+            {reveal.rationale ? <p className="tp-reveal__why">{reveal.rationale}</p> : null}
+            {result?.newly_unlocked.length ? <p className="tp-reveal__more">新解锁 {result.newly_unlocked.length} 站</p> : null}
+          </section>
+        ) : null}
+
+        {success && isPhoto && !reveal ? (
+          <section className="tp-reveal" data-fresh="">
+            <span className="tp-reveal__stamp">
+              <SealCheck size={34} weight="fill" />
+              已存档
+            </span>
+            <h2 className="tp-reveal__name">照片已提交</h2>
+            <p className="tp-reveal__why">照片进入人工核验队列，可以先去下一站。</p>
+          </section>
         ) : null}
       </div>
 
-      {task && !success ? (
-        <ActionBar>
-          {isAction ? (
-            <Button
-              busy={submitting}
-              onClick={() => {
-                setAnswer('done')
-                onEnterSubmit()
-                void submit('done')
-              }}
-            >
-              {task.mode === 'social' ? '我完成了' : '完成声明'}
-            </Button>
-          ) : (
-            <Button busy={submitting} onClick={() => void submit()}>
-              {submitting ? '提交中' : isPhoto ? '提交照片' : '提交'}
-            </Button>
-          )}
-        </ActionBar>
-      ) : (
-        <ActionBar>
-          <Button variant="secondary" onClick={() => nav(`/play/${sid}`)}>
-            看地图
-          </Button>
-          <Button
-            onClick={() =>
-              nav(
-                data.session.finished_at || solvedIndex >= checkpoints.length
-                  ? `/play/${sid}/finale`
-                  : `/play/${sid}`,
-              )
-            }
-          >
-            去下一处
-            <ArrowRight size={16} weight="bold" style={{ marginLeft: 6, verticalAlign: -3 }} />
-          </Button>
-        </ActionBar>
-      )}
+      <div className="tp-dock" data-shake={shake || undefined}>
+        {result && !result.correct ? (
+          <p className="tp-msg" role="status">
+            {result.message || '不对，再想想。'}
+            <span>{result.message.includes('未到场') ? '已记录，可以继续作答。' : '答案留在格子里，不用重打；卡住可以看提示。'}</span>
+          </p>
+        ) : null}
+        {error ? (
+          <p className="tp-msg" role="alert">
+            {error}
+          </p>
+        ) : null}
 
-      {task && !success ? (
+        {showCells ? (
+          <div className="tp-answer">
+            <span className="tp-answer__spec">答案格式 · {node.answer_spec ?? `${spec.length} 位`}</span>
+            <AnswerCells
+              spec={spec}
+              value={answer}
+              onChange={setAnswer}
+              onSubmit={() => void submit()}
+              disabled={submitting}
+              marks={wrong ? Object.fromEntries(Array.from({ length: spec.length }, (_, i) => [i, 'wrong' as const])) : undefined}
+            />
+          </div>
+        ) : null}
+
+        {task && !success ? (
+          <div className="tp-dock__acts">
+            <button type="button" className="tp-hint" onClick={() => setHintOpen(true)}>
+              <Lightbulb size={18} weight="fill" />
+              提示 <small>{data.session.hints_used[node.id] ?? 0}/{task.hints_count || 4}</small>
+            </button>
+            {isAction ? (
+              <Button
+                block
+                busy={submitting}
+                onClick={() => {
+                  setAnswer('done')
+                  void submit('done')
+                }}
+              >
+                {task.mode === 'social' ? '我完成了' : '完成声明'}
+              </Button>
+            ) : (
+              <Button block busy={submitting} onClick={() => void submit()}>
+                {submitting ? '提交中…' : isPhoto ? '提交照片' : '提交答案'}
+              </Button>
+            )}
+          </div>
+        ) : (
+          <div className="tp-dock__acts">
+            <Button variant="secondary" onClick={() => nav(`/play/${sid}`)}>
+              <MapTrifold size={16} /> 地图
+            </Button>
+            <Button block variant={lastStop ? 'warm' : 'primary'} onClick={() => nav(lastStop ? `/play/${sid}/finale` : `/play/${sid}`)}>
+              {lastStop ? '前往终局' : '前往下一站'} <ArrowRight size={16} weight="bold" />
+            </Button>
+          </div>
+        )}
+      </div>
+
+      <input
+        ref={memoryInput}
+        hidden
+        type="file"
+        accept="image/*"
+        capture="environment"
+        onChange={(e) => {
+          const f = e.target.files?.[0]
+          e.target.value = ''
+          if (f) void uploadMemory(f)
+        }}
+      />
+
+      {task ? (
         <HintLadder
-          open={hintOpen}
+          open={hintOpen && !success}
           onClose={() => setHintOpen(false)}
-          nodeId={node.id}
-          used={(data.session.hints_used[node.id] ?? 0)}
+          used={data.session.hints_used[node.id] ?? 0}
           texts={hintTexts}
           maxLevel={task.hints_count || 4}
           pending={hintPending}
           error={hintError}
           onUnlock={() => void unlockHint()}
-          onRetry={() => void unlockHint()}
         />
       ) : null}
-    </Screen>
+    </Page>
   )
 }

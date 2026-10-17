@@ -5,3 +5,5 @@
 *.jpg binary
 *.jpeg binary
 *.webp binary
+*.pmtiles binary
+*.pbf binary

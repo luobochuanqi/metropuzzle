@@ -1,0 +1,1030 @@
+[
+ {
+  "id": "ev-bund-night-cipher",
+  "title": "「外滩建筑密码」夜间解谜赛 · 第 12 期",
+  "cover": "https://dimg04.c-ctrip.com/images/0104m12000f6qbxfm3F92.jpg",
+  "images": [
+   "https://dimg04.c-ctrip.com/images/0104m12000f6qbxfm3F92.jpg",
+   "https://dimg04.c-ctrip.com/images/100k0b0000005c8ws000E.jpg",
+   "https://dimg04.c-ctrip.com/images/1me1y12000tvg7t4d7619.jpg",
+   "https://dimg04.c-ctrip.com/images/0106r120008c4jpndBFFF.jpg"
+  ],
+  "kind": "night",
+  "tags": [
+   "官方",
+   "夜游",
+   "外滩",
+   "限定纪念章"
+  ],
+  "city": "上海",
+  "region": "外滩源·外滩",
+  "venue": "圆明园路口（近南苏州路）",
+  "lng": 121.48809,
+  "lat": 31.242572,
+  "start_at": "2026-10-24T18:00:00+08:00",
+  "end_at": "2026-10-24T21:00:00+08:00",
+  "signup_deadline": "2026-10-24T12:00:00+08:00",
+  "price": 69,
+  "original_price": 99,
+  "quota": 120,
+  "enrolled": 87,
+  "organizer": {
+   "name": "都市谜境官方",
+   "verified": true,
+   "desc": "城市解谜探险平台官方账号，定期举办线下主题赛",
+   "events_count": 36,
+   "followers": 28600
+  },
+  "summary": "在海关钟声里出发，跟着一百年前测量员的手记读懂外滩的建筑顺序。官方线下场，现场有工作人员与限定纪念章。",
+  "details": [
+   {
+    "title": "玩法介绍",
+    "body": "线下场使用「外滩建筑密码」线上探险作为玩法载体，报名后凭核销码在 App 内开局。队伍 1–4 人，全程约 3.4 公里，九处点位，需要到现场观察建筑特征解题。"
+   },
+   {
+    "title": "活动流程",
+    "body": "18:00 签到领手记 → 18:15 规则讲解 → 18:30 整点钟声出发 → 20:30 前抵达终点 → 21:00 颁奖合影。"
+   },
+   {
+    "title": "费用包含",
+    "body": "活动组织费、限定火漆纪念章一枚、终点热饮一杯、活动意外险。"
+   },
+   {
+    "title": "奖励说明",
+    "body": "零提示完赛的队伍额外获得「不看地图的人」实体徽章，用时前三名获得下期活动免费名额。"
+   }
+  ],
+  "notices": [
+   "活动为户外步行，请穿着舒适的鞋子",
+   "请提前 15 分钟到达集合点签到，出示核销码",
+   "遇恶劣天气将提前一天短信通知改期或全额退款",
+   "外滩夜间人流较大，请勿在机动车道停留"
+  ],
+  "route": [
+   {
+    "name": "圆明园路",
+    "lng": 121.48809,
+    "lat": 31.242572,
+    "note": "集合签到，领取测量员手记"
+   },
+   {
+    "name": "江海关大楼",
+    "lng": 121.490127,
+    "lat": 31.236667,
+    "note": "整点钟声后出发"
+   },
+   {
+    "name": "陈毅广场",
+    "lng": 121.4906,
+    "lat": 31.2391
+   },
+   {
+    "name": "外白渡桥",
+    "lng": 121.490228,
+    "lat": 31.243338
+   },
+   {
+    "name": "上海邮政博物馆",
+    "lng": 121.485256,
+    "lat": 31.244452,
+    "note": "终点颁发限定纪念章"
+   }
+  ],
+  "adventure_id": "bund-architecture-code",
+  "attrs": {
+   "distance_km": 3.4,
+   "duration_hours": 2.5,
+   "difficulty": 3,
+   "team_size": "1-4人",
+   "age": "12岁以上",
+   "intensity": "轻松步行"
+  },
+  "status": "open",
+  "official": true,
+  "created_at": "2026-10-08T10:00:00+08:00"
+ },
+ {
+  "id": "ev-wukang-citywalk",
+  "title": "梧桐区慢走 · 武康路老洋房 Citywalk",
+  "cover": "https://dimg04.c-ctrip.com/images/0102e12000hyccmny78D3.jpg",
+  "images": [
+   "https://dimg04.c-ctrip.com/images/0102e12000hyccmny78D3.jpg",
+   "https://dimg04.c-ctrip.com/images/0102k12000mkhq37c6E2C.jpg",
+   "https://dimg04.c-ctrip.com/images/1me0c12000rdgwphxEA90.jpg",
+   "https://dimg04.c-ctrip.com/images/0101v12000mpxs5y6F4DC.jpg"
+  ],
+  "kind": "citywalk",
+  "tags": [
+   "免费",
+   "老洋房",
+   "梧桐",
+   "讲解"
+  ],
+  "city": "上海",
+  "region": "衡复·武康路",
+  "venue": "武康大楼东侧广场",
+  "lng": 121.438352,
+  "lat": 31.204388,
+  "start_at": "2026-11-01T14:00:00+08:00",
+  "end_at": "2026-11-01T16:30:00+08:00",
+  "signup_deadline": "2026-10-31T20:00:00+08:00",
+  "price": 0,
+  "quota": 30,
+  "enrolled": 30,
+  "organizer": {
+   "name": "城市漫步研究所",
+   "verified": false,
+   "desc": "每周一条上海老街区漫步线路，讲建筑、讲人、讲故事",
+   "events_count": 58,
+   "followers": 9200
+  },
+  "summary": "一位在衡复住了三十年的建筑爱好者带路，走一段秋天的梧桐区，讲每栋老房子的来历。",
+  "details": [
+   {
+    "title": "路线亮点",
+    "body": "从武康大楼出发，沿武康路一路向北，途经多处优秀历史建筑，最后在安福路结束，可自由逛街。"
+   },
+   {
+    "title": "领队介绍",
+    "body": "领队老周是退休中学老师，业余研究衡复历史风貌区十余年，出版过两本街区随笔。"
+   },
+   {
+    "title": "适合人群",
+    "body": "喜欢建筑、拍照、慢节奏散步的朋友，全程平路，老人和孩子都可参加。"
+   }
+  ],
+  "notices": [
+   "活动为户外步行，请穿着舒适的鞋子",
+   "请提前 15 分钟到达集合点签到，出示核销码",
+   "本场为公益活动，名额有限，报名后无法参加请提前取消"
+  ],
+  "route": [
+   {
+    "name": "武康大楼",
+    "lng": 121.438352,
+    "lat": 31.204388
+   },
+   {
+    "name": "武康路",
+    "lng": 121.439204,
+    "lat": 31.206094
+   },
+   {
+    "name": "宋庆龄故居",
+    "lng": 121.439039,
+    "lat": 31.203899
+   },
+   {
+    "name": "安福路",
+    "lng": 121.442651,
+    "lat": 31.213747
+   }
+  ],
+  "attrs": {
+   "distance_km": 2.2,
+   "duration_hours": 2.5,
+   "difficulty": 1,
+   "team_size": "不限",
+   "age": "不限",
+   "intensity": "轻松"
+  },
+  "status": "full",
+  "created_at": "2026-10-12T09:00:00+08:00"
+ },
+ {
+  "id": "ev-ljz-orienteering",
+  "title": "陆家嘴天际线城市定向赛 · 秋季站",
+  "cover": "https://dimg04.c-ctrip.com/images/100f1d000001enrubAD5E.jpg",
+  "images": [
+   "https://dimg04.c-ctrip.com/images/100f1d000001enrubAD5E.jpg",
+   "https://dimg04.c-ctrip.com/images/100g0m000000dkcdtA113.jpg",
+   "https://dimg04.c-ctrip.com/images/1lo3512000cqlkhs3C0C6.jpg",
+   "https://dimg04.c-ctrip.com/images/1lo4t12000c9r2belE445.jpg"
+  ],
+  "kind": "orienteering",
+  "tags": [
+   "计时赛",
+   "定向越野",
+   "新手友好",
+   "完赛奖牌"
+  ],
+  "city": "上海",
+  "region": "陆家嘴",
+  "venue": "陆家嘴环形天桥（东方明珠一侧）",
+  "lng": 121.500483,
+  "lat": 31.237617,
+  "start_at": "2026-11-08T09:00:00+08:00",
+  "end_at": "2026-11-08T12:00:00+08:00",
+  "signup_deadline": "2026-11-06T22:00:00+08:00",
+  "price": 49,
+  "original_price": 69,
+  "quota": 200,
+  "enrolled": 132,
+  "organizer": {
+   "name": "魔都定向越野俱乐部",
+   "verified": true,
+   "desc": "上海老牌定向越野俱乐部，成立于 2012 年",
+   "events_count": 142,
+   "followers": 15400
+  },
+  "summary": "以线上探险「陆家嘴天际线」为赛道的计时定向赛，含罚时规则：每领一级提示加 5 分钟。",
+  "details": [
+   {
+    "title": "赛制说明",
+    "body": "个人或 2–4 人组队，统一出发计时。App 内开局后按顺序解开点位，终点提交口令即停表，提示罚时计入成绩。"
+   },
+   {
+    "title": "组别设置",
+    "body": "设公开组、亲子组、新手组三个组别，各取前三名颁发奖牌与俱乐部年卡。"
+   },
+   {
+    "title": "费用包含",
+    "body": "完赛奖牌、号码布、补给（水与能量胶）、赛事保险、赛后照片直播。"
+   }
+  ],
+  "notices": [
+   "活动为户外步行，请穿着舒适的鞋子",
+   "请提前 15 分钟到达集合点签到，出示核销码",
+   "遇恶劣天气将提前一天短信通知改期或全额退款",
+   "比赛途中请遵守交通信号，闯红灯取消成绩",
+   "请携带身份证件用于检录"
+  ],
+  "route": [
+   {
+    "name": "陆家嘴环形天桥",
+    "lng": 121.500483,
+    "lat": 31.237617,
+    "note": "起点签到与检录"
+   },
+   {
+    "name": "东方明珠",
+    "lng": 121.49971,
+    "lat": 31.239947
+   },
+   {
+    "name": "金茂大厦",
+    "lng": 121.505846,
+    "lat": 31.23523
+   },
+   {
+    "name": "上海中心大厦",
+    "lng": 121.505677,
+    "lat": 31.233625
+   },
+   {
+    "name": "陆家嘴中心绿地",
+    "lng": 121.5044,
+    "lat": 31.2369,
+    "note": "补给点"
+   },
+   {
+    "name": "滨江大道",
+    "lng": 121.505145,
+    "lat": 31.243482,
+    "note": "终点计时"
+   }
+  ],
+  "adventure_id": "lujiazui-finance",
+  "attrs": {
+   "distance_km": 3.4,
+   "duration_hours": 2,
+   "difficulty": 3,
+   "team_size": "1-4人",
+   "age": "10岁以上",
+   "intensity": "中等"
+  },
+  "status": "open",
+  "created_at": "2026-10-05T15:00:00+08:00"
+ },
+ {
+  "id": "ev-pingjiang-night-special",
+  "title": "平江路夜游解谜 · 双城特别场",
+  "cover": "https://dimg04.c-ctrip.com/images/0104012000rhskrjo39B5.jpg",
+  "images": [
+   "https://dimg04.c-ctrip.com/images/0104012000rhskrjo39B5.jpg",
+   "https://dimg04.c-ctrip.com/images/0100t12000r8027865ED9.jpg",
+   "https://dimg04.c-ctrip.com/images/1me2i12000u3pncif5C22.jpg",
+   "https://dimg04.c-ctrip.com/images/0104s12000f6qw0bz9564.jpg"
+  ],
+  "kind": "night",
+  "tags": [
+   "官方",
+   "跨城",
+   "夜游",
+   "评弹快闪"
+  ],
+  "city": "苏州",
+  "region": "平江路·姑苏",
+  "venue": "北寺塔正门广场",
+  "lng": 120.619823,
+  "lat": 31.319739,
+  "start_at": "2026-11-15T17:30:00+08:00",
+  "end_at": "2026-11-15T21:30:00+08:00",
+  "signup_deadline": "2026-11-13T20:00:00+08:00",
+  "price": 128,
+  "original_price": 168,
+  "quota": 60,
+  "enrolled": 41,
+  "organizer": {
+   "name": "都市谜境官方",
+   "verified": true,
+   "desc": "城市解谜探险平台官方账号，定期举办线下主题赛",
+   "events_count": 36,
+   "followers": 28600
+  },
+  "summary": "从上海坐高铁来苏州，在水巷与园林之间解一场夜色里的谜。特别场在平江路安排评弹快闪，终点有苏式点心。",
+  "details": [
+   {
+    "title": "交通建议",
+    "body": "推荐乘坐 16:00 前后上海虹桥—苏州的高铁，苏州站打车约 15 分钟到北寺塔。活动结束后可赶 22:30 前的返沪高铁。"
+   },
+   {
+    "title": "玩法介绍",
+    "body": "使用「平江路夜游」线上探险，六处点位，4.9 公里，平均用时 3.5 小时。适合 2–3 人同行。"
+   },
+   {
+    "title": "费用包含",
+    "body": "活动组织、评弹快闪、终点苏式点心一份、限定书签、活动保险。不含往返高铁票。"
+   }
+  ],
+  "notices": [
+   "活动为户外步行，请穿着舒适的鞋子",
+   "请提前 15 分钟到达集合点签到，出示核销码",
+   "遇恶劣天气将提前一天短信通知改期或全额退款",
+   "平江路夜间为步行街，请勿骑行",
+   "高铁票请自行购买，可在活动详情页一键查询"
+  ],
+  "route": [
+   {
+    "name": "北寺塔",
+    "lng": 120.619823,
+    "lat": 31.319739,
+    "note": "集合签到"
+   },
+   {
+    "name": "观前街",
+    "lng": 120.628557,
+    "lat": 31.31154
+   },
+   {
+    "name": "平江路",
+    "lng": 120.63388,
+    "lat": 31.312768,
+    "note": "评弹快闪"
+   },
+   {
+    "name": "中国昆曲博物馆",
+    "lng": 120.635703,
+    "lat": 31.313038
+   },
+   {
+    "name": "耦园",
+    "lng": 120.638296,
+    "lat": 31.316211
+   },
+   {
+    "name": "拙政园",
+    "lng": 120.628896,
+    "lat": 31.32419,
+    "note": "终点合影"
+   }
+  ],
+  "adventure_id": "suzhou-pingjiang-night",
+  "attrs": {
+   "distance_km": 4.9,
+   "duration_hours": 4,
+   "difficulty": 3,
+   "team_size": "2-3人",
+   "age": "12岁以上",
+   "intensity": "中等"
+  },
+  "status": "open",
+  "official": true,
+  "created_at": "2026-10-10T11:00:00+08:00"
+ },
+ {
+  "id": "ev-yuyuan-kids",
+  "title": "老城厢亲子寻宝 · 豫园周末场",
+  "cover": "https://dimg04.c-ctrip.com/images/0100412000nuu1j2rA38E.jpg",
+  "images": [
+   "https://dimg04.c-ctrip.com/images/0100412000nuu1j2rA38E.jpg",
+   "https://dimg04.c-ctrip.com/images/0100712000fe38juk78BB.jpg",
+   "https://dimg04.c-ctrip.com/images/1me5f12000t3abm0c4994.jpg",
+   "https://dimg04.c-ctrip.com/images/0100i12000jthb4b7261D.jpg"
+  ],
+  "kind": "puzzle",
+  "tags": [
+   "亲子",
+   "寻宝",
+   "研学",
+   "小学生"
+  ],
+  "city": "上海",
+  "region": "老城厢·豫园",
+  "venue": "上海老街东入口",
+  "lng": 121.486271,
+  "lat": 31.223109,
+  "start_at": "2026-10-25T09:30:00+08:00",
+  "end_at": "2026-10-25T12:00:00+08:00",
+  "signup_deadline": "2026-10-24T18:00:00+08:00",
+  "price": 39,
+  "quota": 40,
+  "enrolled": 18,
+  "organizer": {
+   "name": "小脚丫亲子研学",
+   "verified": false,
+   "desc": "面向 6–12 岁家庭的城市研学活动",
+   "events_count": 27,
+   "followers": 4800
+  },
+  "summary": "给 6–12 岁孩子设计的寻宝任务卡：数屋檐、找图案、问老字号，在老城厢里上一堂会走路的历史课。",
+  "details": [
+   {
+    "title": "活动内容",
+    "body": "每个家庭领取一套寻宝任务卡和放大镜，在老师带领下完成 8 个小任务，集齐印章兑换小礼物。"
+   },
+   {
+    "title": "带队老师",
+    "body": "由持证研学导师带队，每 8 个家庭配一名老师，全程讲解老城厢的历史与民俗。"
+   },
+   {
+    "title": "费用包含",
+    "body": "任务卡、放大镜、印章册、结业证书、儿童意外险（每个家庭限 1 名儿童 + 2 名家长）。"
+   }
+  ],
+  "notices": [
+   "请家长全程陪同，看护好孩子",
+   "豫园景区周末人多，请勿离开队伍",
+   "建议自备水和小零食",
+   "如孩子身体不适可随时退出"
+  ],
+  "route": [
+   {
+    "name": "上海老街",
+    "lng": 121.486271,
+    "lat": 31.223109
+   },
+   {
+    "name": "上海城隍庙",
+    "lng": 121.492665,
+    "lat": 31.225894
+   },
+   {
+    "name": "九曲桥",
+    "lng": 121.491876,
+    "lat": 31.226732
+   },
+   {
+    "name": "豫园",
+    "lng": 121.492449,
+    "lat": 31.226944
+   }
+  ],
+  "attrs": {
+   "distance_km": 1.6,
+   "duration_hours": 2.5,
+   "difficulty": 1,
+   "team_size": "1大1小起",
+   "age": "6-12岁",
+   "intensity": "轻松"
+  },
+  "status": "open",
+  "created_at": "2026-10-09T08:30:00+08:00"
+ },
+ {
+  "id": "ev-suzhou-creek-heritage",
+  "title": "苏州河工业遗产 Citywalk",
+  "cover": "https://dimg04.c-ctrip.com/images/1me1712000rz29dza78DE.jpg",
+  "images": [
+   "https://dimg04.c-ctrip.com/images/1me6s12000rz20tyn95FC.jpg",
+   "https://dimg04.c-ctrip.com/images/1me2e12000stybystD01F.jpg",
+   "https://dimg04.c-ctrip.com/images/0105k12000ilmfhs9893E.jpg",
+   "https://dimg04.c-ctrip.com/images/1me0b12000u44xy3d7C3A.jpg"
+  ],
+  "kind": "citywalk",
+  "tags": [
+   "免费",
+   "工业遗产",
+   "苏州河",
+   "建筑讲解"
+  ],
+  "city": "上海",
+  "region": "北外滩·苏州河",
+  "venue": "四行仓库抗战纪念馆门口",
+  "lng": 121.471032,
+  "lat": 31.240259,
+  "start_at": "2026-11-22T14:00:00+08:00",
+  "end_at": "2026-11-22T17:00:00+08:00",
+  "signup_deadline": "2026-11-21T20:00:00+08:00",
+  "price": 0,
+  "quota": 50,
+  "enrolled": 23,
+  "organizer": {
+   "name": "沪上建筑漫游社",
+   "verified": false,
+   "desc": "建筑系师生发起的公益漫步社群",
+   "events_count": 33,
+   "followers": 6100
+  },
+  "summary": "沿苏州河向东，从仓库、公寓到邮政大楼与铁桥，看一条河如何塑造了上海的近代城市。",
+  "details": [
+   {
+    "title": "路线说明",
+    "body": "全程沿苏州河南北岸步道行走约 4 公里，途经五处历史建筑，每站停留 15–20 分钟讲解。"
+   },
+   {
+    "title": "讲解嘉宾",
+    "body": "同济大学建筑与城市规划学院在读研究生志愿讲解，专业方向为近代建筑保护。"
+   },
+   {
+    "title": "报名须知",
+    "body": "公益活动不收费，报名成功后请准时到场，连续两次无故缺席将无法报名后续活动。"
+   }
+  ],
+  "notices": [
+   "活动为户外步行，请穿着舒适的鞋子",
+   "请提前 15 分钟到达集合点签到，出示核销码",
+   "遇恶劣天气将提前一天短信通知改期或全额退款"
+  ],
+  "route": [
+   {
+    "name": "四行仓库",
+    "lng": 121.471032,
+    "lat": 31.240259
+   },
+   {
+    "name": "河滨大楼",
+    "lng": 121.483972,
+    "lat": 31.243629
+   },
+   {
+    "name": "上海邮政博物馆",
+    "lng": 121.485256,
+    "lat": 31.244452
+   },
+   {
+    "name": "乍浦路桥",
+    "lng": 121.487784,
+    "lat": 31.244184
+   },
+   {
+    "name": "外白渡桥",
+    "lng": 121.490228,
+    "lat": 31.243338
+   }
+  ],
+  "attrs": {
+   "distance_km": 4.1,
+   "duration_hours": 3,
+   "difficulty": 2,
+   "team_size": "不限",
+   "age": "不限",
+   "intensity": "轻松步行"
+  },
+  "status": "open",
+  "created_at": "2026-10-14T19:00:00+08:00"
+ },
+ {
+  "id": "ev-sinan-literary",
+  "title": "思南文学漫步 · 书店与老洋房",
+  "cover": "https://dimg04.c-ctrip.com/images/0101012000pk93rty74A6.jpg",
+  "images": [
+   "https://dimg04.c-ctrip.com/images/0101012000pk93rty74A6.jpg",
+   "https://dimg04.c-ctrip.com/images/1me0g12000todae1wC7AB.jpg",
+   "https://dimg04.c-ctrip.com/images/100810000000ossos5836.jpg",
+   "https://dimg04.c-ctrip.com/images/0107112000apwpzn6AB68.jpg"
+  ],
+  "kind": "citywalk",
+  "tags": [
+   "文学",
+   "书店",
+   "老洋房",
+   "读书会"
+  ],
+  "city": "上海",
+  "region": "新天地·思南",
+  "venue": "思南公馆 · 思南路复兴中路路口",
+  "lng": 121.468982,
+  "lat": 31.214137,
+  "start_at": "2026-11-01T15:00:00+08:00",
+  "end_at": "2026-11-01T17:30:00+08:00",
+  "signup_deadline": "2026-10-31T22:00:00+08:00",
+  "price": 29,
+  "quota": 25,
+  "enrolled": 9,
+  "organizer": {
+   "name": "思南读书会",
+   "verified": true,
+   "desc": "思南公馆旁的公益读书会，每周六固定活动",
+   "events_count": 210,
+   "followers": 32000
+  },
+  "summary": "读一段在这条街上写下的文字，再走到它被写下的地方。结束后在书局二楼有半小时的读书分享。",
+  "details": [
+   {
+    "title": "活动流程",
+    "body": "15:00 集合 → 思南路洋房群漫步与朗读 → 16:30 书局二楼读书分享 → 17:30 结束。"
+   },
+   {
+    "title": "共读书目",
+    "body": "本期共读近代上海作家的散文选段，活动前会在群里发放电子版。"
+   },
+   {
+    "title": "费用包含",
+    "body": "书局饮品一杯、定制书签一枚、活动组织费。"
+   }
+  ],
+  "notices": [
+   "书局内请保持安静",
+   "活动为户外步行，请穿着舒适的鞋子",
+   "请提前 15 分钟到达集合点签到，出示核销码",
+   "活动名额少，请确认能参加再报名"
+  ],
+  "route": [
+   {
+    "name": "思南公馆",
+    "lng": 121.468982,
+    "lat": 31.214137
+   },
+   {
+    "name": "思南书局",
+    "lng": 121.4695,
+    "lat": 31.2132
+   },
+   {
+    "name": "中国共产党代表团驻沪办事处纪念馆",
+    "lng": 121.4682,
+    "lat": 31.2146
+   },
+   {
+    "name": "复兴公园",
+    "lng": 121.469199,
+    "lat": 31.216738
+   }
+  ],
+  "attrs": {
+   "distance_km": 1.5,
+   "duration_hours": 2.5,
+   "difficulty": 1,
+   "team_size": "不限",
+   "age": "16岁以上",
+   "intensity": "轻松"
+  },
+  "status": "open",
+  "created_at": "2026-10-13T10:20:00+08:00"
+ },
+ {
+  "id": "ev-1933-light-puzzle",
+  "title": "1933 老场坊光影解谜夜",
+  "cover": "https://dimg04.c-ctrip.com/images/100s1f000001gx5dl1B24.jpg",
+  "images": [
+   "https://dimg04.c-ctrip.com/images/100s1f000001gx5dl1B24.jpg",
+   "https://dimg04.c-ctrip.com/images/1me6w12000tmdjgsxB7D0.jpg",
+   "https://dimg04.c-ctrip.com/images/100c0t000000idlv86E65.jpg"
+  ],
+  "kind": "puzzle",
+  "tags": [
+   "沉浸式",
+   "光影",
+   "工业遗产",
+   "夜场"
+  ],
+  "city": "上海",
+  "region": "北外滩·苏州河",
+  "venue": "1933 老场坊 · 溧阳路入口",
+  "lng": 121.4928,
+  "lat": 31.2537,
+  "start_at": "2026-10-10T19:00:00+08:00",
+  "end_at": "2026-10-10T21:30:00+08:00",
+  "signup_deadline": "2026-10-09T20:00:00+08:00",
+  "price": 88,
+  "quota": 80,
+  "enrolled": 74,
+  "organizer": {
+   "name": "光影实验室",
+   "verified": false,
+   "desc": "夜间沉浸式解谜活动策划团队",
+   "events_count": 12,
+   "followers": 2300
+  },
+  "summary": "在混凝土迷宫一样的老屠宰场里，跟着光影线索找到出口，再沿苏州河走向外白渡桥的终点。",
+  "details": [
+   {
+    "title": "玩法介绍",
+    "body": "分组进入老场坊，利用手电与投影寻找隐藏在廊桥与天井里的光影线索，解开三道机关后前往终点。"
+   },
+   {
+    "title": "费用包含",
+    "body": "道具手电、线索卡、终点饮品、活动保险。"
+   },
+   {
+    "title": "活动回顾",
+    "body": "本场已于 10 月 10 日圆满结束，共 74 位玩家参与，平均用时 2 小时 12 分钟。下一期敬请关注。"
+   }
+  ],
+  "notices": [
+   "场馆内部分区域光线较暗，请注意脚下",
+   "不建议恐高与幽闭恐惧者参加",
+   "请勿触碰场馆内的历史构件"
+  ],
+  "route": [
+   {
+    "name": "1933老场坊",
+    "lng": 121.4928,
+    "lat": 31.2537
+   },
+   {
+    "name": "上海大厦",
+    "lng": 121.489975,
+    "lat": 31.244355
+   },
+   {
+    "name": "外白渡桥",
+    "lng": 121.490228,
+    "lat": 31.243338
+   }
+  ],
+  "attrs": {
+   "distance_km": 2.3,
+   "duration_hours": 2.5,
+   "difficulty": 4,
+   "team_size": "3-5人",
+   "age": "14岁以上",
+   "intensity": "中等"
+  },
+  "status": "open",
+  "created_at": "2026-09-20T12:00:00+08:00"
+ },
+ {
+  "id": "ev-suzhou-garden-run",
+  "title": "姑苏园林晨跑定向",
+  "cover": "https://dimg04.c-ctrip.com/images/0104012000rhskrjo39B5.jpg",
+  "images": [
+   "https://dimg04.c-ctrip.com/images/0104012000rhskrjo39B5.jpg",
+   "https://dimg04.c-ctrip.com/images/0100412000jtbwf6bC21A.jpg",
+   "https://dimg04.c-ctrip.com/images/01018120008iclhsc3E26.jpg",
+   "https://dimg04.c-ctrip.com/images/1lo5i12000ddckw9a044A.jpg"
+  ],
+  "kind": "orienteering",
+  "tags": [
+   "免费",
+   "晨跑",
+   "园林",
+   "苏式早餐"
+  ],
+  "city": "苏州",
+  "region": "平江路·姑苏",
+  "venue": "北寺塔东侧人民路口",
+  "lng": 120.619823,
+  "lat": 31.319739,
+  "start_at": "2026-11-29T07:00:00+08:00",
+  "end_at": "2026-11-29T09:30:00+08:00",
+  "signup_deadline": "2026-11-27T22:00:00+08:00",
+  "price": 0,
+  "quota": 100,
+  "enrolled": 64,
+  "organizer": {
+   "name": "苏州古城跑团",
+   "verified": false,
+   "desc": "在古城墙与园林之间晨跑的人",
+   "events_count": 64,
+   "followers": 5600
+  },
+  "summary": "在游客到来之前跑过古城：塔、园林、博物馆与水巷，终点是一碗热乎的苏式汤面。",
+  "details": [
+   {
+    "title": "赛事说明",
+    "body": "约 5 公里轻松跑，非竞速，按打卡点顺序完成即可。配速 6–8 分钟均可完赛。"
+   },
+   {
+    "title": "终点福利",
+    "body": "终点平江路合作面馆提供苏式汤面一碗（需自付 10 元面钱，跑团补贴其余部分）。"
+   },
+   {
+    "title": "装备建议",
+    "body": "跑鞋、轻薄外套，清晨气温较低注意保暖。"
+   }
+  ],
+  "notices": [
+   "请根据自身身体状况参加，心血管疾病患者不建议参加",
+   "古城道路较窄，请靠右侧跑",
+   "请提前 15 分钟到达集合点签到，出示核销码",
+   "遇恶劣天气将提前一天短信通知改期或全额退款"
+  ],
+  "route": [
+   {
+    "name": "北寺塔",
+    "lng": 120.619823,
+    "lat": 31.319739,
+    "note": "起点"
+   },
+   {
+    "name": "拙政园",
+    "lng": 120.628896,
+    "lat": 31.32419,
+    "note": "打卡点 1"
+   },
+   {
+    "name": "苏州博物馆",
+    "lng": 120.627751,
+    "lat": 31.323085,
+    "note": "打卡点 2"
+   },
+   {
+    "name": "狮子林",
+    "lng": 120.629061,
+    "lat": 31.320964,
+    "note": "打卡点 3"
+   },
+   {
+    "name": "平江路",
+    "lng": 120.63388,
+    "lat": 31.312768,
+    "note": "终点早餐"
+   }
+  ],
+  "attrs": {
+   "distance_km": 5.2,
+   "duration_hours": 2.5,
+   "difficulty": 2,
+   "team_size": "个人",
+   "age": "16岁以上",
+   "intensity": "中高"
+  },
+  "status": "open",
+  "created_at": "2026-10-15T07:30:00+08:00"
+ },
+ {
+  "id": "ev-red-footprints",
+  "title": "初心之路 · 红色足迹城市定向",
+  "cover": "https://dimg04.c-ctrip.com/images/1me2g12000t3jg0wwDAA8.jpg",
+  "images": [
+   "https://dimg04.c-ctrip.com/images/1me2g12000t3jg0wwDAA8.jpg",
+   "https://dimg04.c-ctrip.com/images/fd/tg/g2/M0B/8B/D6/Cghzf1Ww6IyANdo7ABQPvOnOAJw066.jpg",
+   "https://dimg04.c-ctrip.com/images/1mm5a12000rxb56q3827A.jpg",
+   "https://dimg04.c-ctrip.com/images/0107112000apwpzn6AB68.jpg"
+  ],
+  "kind": "orienteering",
+  "tags": [
+   "免费",
+   "红色教育",
+   "团建",
+   "志愿者讲解"
+  ],
+  "city": "上海",
+  "region": "新天地·思南",
+  "venue": "兴业路黄陂南路口",
+  "lng": 121.475225,
+  "lat": 31.220125,
+  "start_at": "2026-11-09T09:00:00+08:00",
+  "end_at": "2026-11-09T11:30:00+08:00",
+  "signup_deadline": "2026-11-07T18:00:00+08:00",
+  "price": 0,
+  "quota": 150,
+  "enrolled": 97,
+  "organizer": {
+   "name": "青年志愿者联盟",
+   "verified": true,
+   "desc": "城市公益与红色教育志愿服务组织",
+   "events_count": 88,
+   "followers": 12700
+  },
+  "summary": "以小组定向的形式走访新天地与思南路一带的红色地标，每站有志愿者讲解与知识问答。",
+  "details": [
+   {
+    "title": "活动形式",
+    "body": "5–8 人一组，领取任务地图，按顺序到达各站完成知识问答与合影打卡，积分最高的小组获得荣誉证书。"
+   },
+   {
+    "title": "适合对象",
+    "body": "企事业单位党团活动、学生社团、亲子家庭均可报名，团体报名请在报名人数中填写总人数。"
+   },
+   {
+    "title": "费用说明",
+    "body": "公益活动，全程免费，纪念馆需提前预约，组织方统一安排。"
+   }
+  ],
+  "notices": [
+   "请着装整洁，纪念馆内保持肃静",
+   "请携带身份证件入馆",
+   "请提前 15 分钟到达集合点签到，出示核销码",
+   "遇恶劣天气将提前一天短信通知改期或全额退款"
+  ],
+  "route": [
+   {
+    "name": "中共一大会址",
+    "lng": 121.475225,
+    "lat": 31.220125
+   },
+   {
+    "name": "新天地",
+    "lng": 121.475235,
+    "lat": 31.217389
+   },
+   {
+    "name": "中国共产党代表团驻沪办事处纪念馆",
+    "lng": 121.4682,
+    "lat": 31.2146
+   },
+   {
+    "name": "复兴公园",
+    "lng": 121.469199,
+    "lat": 31.216738
+   }
+  ],
+  "attrs": {
+   "distance_km": 2.4,
+   "duration_hours": 2.5,
+   "difficulty": 2,
+   "team_size": "5-8人",
+   "age": "不限",
+   "intensity": "轻松"
+  },
+  "status": "open",
+  "created_at": "2026-10-11T14:00:00+08:00"
+ },
+ {
+  "id": "ev-shantang-lantern",
+  "title": "山塘夜色 · 灯船与老街 Citywalk",
+  "cover": "https://dimg04.c-ctrip.com/images/1lo6t12000hp2q74yD0AB.jpg",
+  "images": [
+   "https://dimg04.c-ctrip.com/images/1lo6t12000hp2q74yD0AB.jpg",
+   "https://dimg04.c-ctrip.com/images/1me2i12000u3pncif5C22.jpg",
+   "https://dimg04.c-ctrip.com/images/0HJ4z12000spht9teA105.jpg"
+  ],
+  "kind": "night",
+  "tags": [
+   "夜游",
+   "水街",
+   "本地向导",
+   "小众"
+  ],
+  "city": "苏州",
+  "region": "平江路·姑苏",
+  "venue": "山塘街东口（近阊门）",
+  "lng": 120.601956,
+  "lat": 31.319625,
+  "start_at": "2026-11-21T18:30:00+08:00",
+  "end_at": "2026-11-21T21:00:00+08:00",
+  "signup_deadline": "2026-11-20T20:00:00+08:00",
+  "price": 59,
+  "original_price": 79,
+  "quota": 40,
+  "enrolled": 12,
+  "organizer": {
+   "name": "江南慢游记",
+   "verified": false,
+   "desc": "苏州本地向导团队，专做夜游和小众水巷",
+   "events_count": 41,
+   "followers": 3900
+  },
+  "summary": "本地向导带你避开人潮，走七里山塘最安静的一段，看灯船从水面滑过，再穿过古城去观前街吃夜宵。",
+  "details": [
+   {
+    "title": "路线亮点",
+    "body": "山塘街东段老宅与古桥 → 北寺塔夜景 → 观前街老字号夜宵，全程约 4 公里。"
+   },
+   {
+    "title": "向导介绍",
+    "body": "向导阿芸是土生土长的苏州人，做了八年本地夜游向导，会讲吴语老故事。"
+   },
+   {
+    "title": "费用包含",
+    "body": "向导讲解、山塘街游船一段（约 20 分钟）、夜宵小食一份。"
+   }
+  ],
+  "notices": [
+   "活动为户外步行，请穿着舒适的鞋子",
+   "请提前 15 分钟到达集合点签到，出示核销码",
+   "遇恶劣天气将提前一天短信通知改期或全额退款",
+   "游船环节如遇大风将取消并退还差价"
+  ],
+  "route": [
+   {
+    "name": "山塘街",
+    "lng": 120.601956,
+    "lat": 31.319625
+   },
+   {
+    "name": "北寺塔",
+    "lng": 120.619823,
+    "lat": 31.319739
+   },
+   {
+    "name": "观前街",
+    "lng": 120.628557,
+    "lat": 31.31154
+   }
+  ],
+  "attrs": {
+   "distance_km": 4,
+   "duration_hours": 2.5,
+   "difficulty": 2,
+   "team_size": "不限",
+   "age": "不限",
+   "intensity": "轻松步行"
+  },
+  "status": "open",
+  "created_at": "2026-10-16T16:00:00+08:00"
+ }
+]

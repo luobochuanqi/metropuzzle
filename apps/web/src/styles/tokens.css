@@ -1,67 +1,61 @@
-/* MetroPuzzle Design Tokens v1.0 —— 来源 docs/design/experience/design-system.md §1.4 / §8 */
+/* 都市谜境 v2 设计令牌：对齐国内主流出行 App 的版式语言（灰底白卡、品牌蓝、橙色转化、信息密集） */
 :root {
-  --paper:#E7D6B6; --paper-lite:#F0E2C8; --paper-dim:#DCC69F; --paper-hi:#F5EDDC;
-  --paper-edge:#C9AE82;
-  --ink:#2A241C; --ink-muted:#5C5245; --ink-faint:#7D7263;
-  --seal:#A02C22; --seal-deep:#7A1D15; --seal-hi:#E9B87A;
-  --thread:#9E2418; --paper-on-seal:#F3E7CE;
-  --ok:#3F6B4A; --warn:#8A5A12; --err:#7A1D15;
+  /* 品牌：靠近携程蓝，让产品读起来像携程生态里的一个频道 */
+  --brand:#1677FF; --brand-deep:#0B5CD9; --brand-soft:#E8F1FF; --brand-2:#6A5CFF;
+  --grad-brand:linear-gradient(135deg,#2B8CFF 0%,#5B62FF 100%);
+  --grad-hero:linear-gradient(180deg,rgb(9 22 48/0) 0%,rgb(9 22 48/.72) 100%);
+  --grad-warm:linear-gradient(135deg,#FF8A3D 0%,#FF5A4E 100%);
+  --grad-gold:linear-gradient(135deg,#FFD36B 0%,#FF9F1A 100%);
 
-  --bp:#0B1826; --bp-panel:#10344C; --bp-hi:#143F5C;
-  --bp-grid:#33546F; --bp-rule:#A9C9E3;
-  --bp-ink:#E6EFF6; --bp-ink-muted:#8FA8BE; --bp-ink-faint:#67809B;
-  --bp-hot:#E4553F;
+  /* 转化色：价格、优惠、主行动 */
+  --orange:#FF6A1A; --orange-soft:#FFF1E8;
+  --red:#F5483B; --red-soft:#FFECEA;
+  --gold:#FFA51F; --gold-soft:#FFF6E3;
+  --green:#12B76A; --green-soft:#E7F8EF;
+  --purple:#7B61FF; --purple-soft:#F0EDFF;
 
-  /* 语义层：组件只读这一层，切域只换 [data-surface] 映射 */
-  --surface:var(--paper); --surface-raised:var(--paper-lite); --surface-sunken:var(--paper-dim); --surface-overlay:var(--paper-hi);
-  --border-hairline:var(--paper-edge); --border-strong:var(--ink);
-  --text-primary:var(--ink); --text-secondary:var(--ink-muted); --text-tertiary:var(--ink-faint); --text-on-accent:var(--paper-on-seal);
-  --accent:var(--seal); --accent-pressed:var(--seal-deep); --thread-color:var(--thread);
-  --shadow-1:0 1px 0 rgb(42 36 28/.10), 0 2px 10px rgb(42 36 28/.08);
-  --shadow-2:0 2px 0 rgb(42 36 28/.12), 0 12px 32px rgb(42 36 28/.16);
-  --shadow-inset:inset 0 1px 2px rgb(42 36 28/.18);
-  --scrim:rgb(42 36 28/.48);
+  --bg:#F4F6FA; --card:#FFFFFF; --card-sunken:#F7F8FA; --line:#EDEFF3; --line-strong:#DCE0E8;
+  --text-1:#111827; --text-2:#4B5563; --text-3:#8A93A3; --text-4:#B7BECA; --on-brand:#FFFFFF;
 
-  --font-display:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
-  --font-body:"Noto Sans SC","PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",sans-serif;
-  --font-hand:"LXGW WenKai","Kaiti SC","STKaiti","KaiTi",serif;
+  /* 游玩域：深色沉浸（答题、终局、展开） */
+  --night:#0B1220; --night-2:#141D2F; --night-3:#1D2840; --night-text:#F3F6FB; --night-text-2:#A8B3C7;
+
+  --shadow-1:0 1px 2px rgb(17 24 39/.04), 0 2px 8px rgb(17 24 39/.05);
+  --shadow-2:0 4px 16px rgb(17 24 39/.08), 0 1px 3px rgb(17 24 39/.06);
+  --shadow-3:0 12px 32px rgb(17 24 39/.16);
+  --shadow-brand:0 8px 20px rgb(22 119 255/.32);
+  --scrim:rgb(9 14 26/.52);
+
+  --font-body:"PingFang SC","HarmonyOS Sans SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;
+  --font-num:"DIN Alternate","Barlow","Helvetica Neue",Arial,var(--font-body);
   --font-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  /* 纸境材质：只用于签约仪式与地图展开 */
+  --font-display:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
+  --font-hand:"LXGW WenKai","Kaiti SC","STKaiti","KaiTi",serif;
 
-  --fs-display-1:40px; --lh-display-1:1.15;
-  --fs-display-2:30px; --lh-display-2:1.2;
-  --fs-title:22px;     --lh-title:1.35;
-  --fs-heading:18px;   --lh-heading:1.5;
-  --fs-body:15px;      --lh-body:1.75;
-  --fs-story:17px;     --lh-story:1.9;
-  --fs-label:13px;     --lh-label:1.5;
-  --fs-micro:11px;     --lh-micro:1.4;
+  --fs-xxl:26px; --fs-xl:20px; --fs-l:17px; --fs-m:15px; --fs-s:13px; --fs-xs:12px; --fs-xxs:10px;
 
+  --r-xs:4px; --r-s:8px; --r-m:12px; --r-l:16px; --r-xl:20px; --r-round:9999px;
+  --pad-x:16px; --gap:10px;
+  --tap-min:44px; --navbar-h:44px; --tabbar-h:56px; --actionbar-h:64px;
+  --safe-b:env(safe-area-inset-bottom,0px); --safe-t:env(safe-area-inset-top,0px);
+
+  --ease-out:cubic-bezier(0.16,1,0.3,1);
+  --ease-spring:cubic-bezier(0.34,1.56,0.64,1);
   --ease-paper:cubic-bezier(0.22,0.61,0.36,1);
   --ease-ink:cubic-bezier(0.16,1,0.30,1);
   --ease-press:cubic-bezier(0.34,1.56,0.64,1);
   --ease-measure:cubic-bezier(0.65,0.05,0.36,1);
   --dur-1:100ms; --dur-2:180ms; --dur-3:280ms; --dur-4:420ms; --dur-5:900ms;
 
-  --r-card:8px; --r-control:4px; --r-cell:2px; --r-round:9999px;
-
-  --tap-min:48px; --actionbar-h:72px; --tabbar-h:56px;
   /* z 刻度：对应 lib/z.ts，组件不写裸数字 */
   --z-base:0; --z-map:10; --z-map-overlay:20; --z-sticky:30; --z-drawer:40; --z-modal:50; --z-toast:60; --z-grain:70;
-  --pad-x:20px;
-}
 
-@media (min-width: 480px) {
-  :root { --pad-x:24px; }
-}
-
-[data-surface="blueprint"] {
-  --surface:var(--bp); --surface-raised:var(--bp-panel); --surface-sunken:var(--bp); --surface-overlay:var(--bp-hi);
-  --border-hairline:var(--bp-grid); --border-strong:var(--bp-rule);
-  --text-primary:var(--bp-ink); --text-secondary:var(--bp-ink-muted); --text-tertiary:var(--bp-ink-faint); --text-on-accent:var(--paper-on-seal);
-  --accent:var(--seal); --accent-pressed:var(--seal-deep); --thread-color:var(--bp-hot);
-  --shadow-1:0 1px 0 rgb(0 0 0/.40), 0 2px 12px rgb(0 0 0/.32);
-  --shadow-2:0 2px 0 rgb(0 0 0/.48), 0 14px 36px rgb(0 0 0/.44);
-  --scrim:rgb(4 10 18/.60);
+  /* 纸境调色板：牛皮纸地图展开场景专用 */
+  --paper:#E7D6B6; --paper-lite:#F0E2C8; --paper-dim:#DCC69F; --paper-hi:#F5EDDC; --paper-edge:#C9AE82;
+  --ink:#2A241C; --ink-muted:#5C5245; --ink-faint:#7D7263;
+  --seal:#A02C22; --seal-deep:#7A1D15; --seal-hi:#E9B87A; --thread:#9E2418; --paper-on-seal:#F3E7CE; --ok:#3F6B4A;
+  --fs-micro:11px; --fs-label:13px; --fs-title:22px; --lh-title:1.35;
 }
 
 @media (prefers-reduced-motion: reduce) {

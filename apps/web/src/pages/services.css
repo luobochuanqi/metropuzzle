@@ -1,0 +1,48 @@
+/* 探险后勤：携程频道式分区卡 */
+.sv-hero { margin: 12px var(--pad-x) 0; border-radius: var(--r-m); overflow: hidden; box-shadow: var(--shadow-2); }
+.sv-hero__img { height: 132px; }
+.sv-hero__cap { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; padding: 14px; background: linear-gradient(90deg, rgb(9 22 48/.78), rgb(9 22 48/.15)); color: #fff; }
+.sv-hero__cap .k-tag { align-self: flex-start; }
+.sv-hero__title { font-size: var(--fs-xl); font-weight: 800; }
+.sv-hero__sub { font-size: var(--fs-xs); opacity: .9; }
+
+.sv-kinds { display: flex; gap: 4px; margin: 10px var(--pad-x) 0; padding: 12px 6px; overflow-x: auto; scrollbar-width: none; }
+.sv-kinds__item { flex: 1 0 58px; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: var(--fs-xs); color: var(--text-2); text-decoration: none; }
+.sv-kinds__item i { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 13px; color: #fff; }
+
+.sv-list { display: flex; flex-direction: column; gap: 12px; padding: 12px var(--pad-x) calc(24px + var(--safe-b)); }
+.sv-tip { font-size: var(--fs-xs); color: var(--text-3); }
+.sv-sec { overflow: hidden; scroll-margin-top: calc(var(--navbar-h) + var(--safe-t) + 8px); }
+.sv-sec__head { display: flex; align-items: center; gap: 10px; width: 100%; padding: 12px 14px; border: 0; background: none; text-align: left; color: var(--text-1); }
+.sv-sec__head > i { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; color: #fff; }
+.sv-sec__title { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.sv-sec__title b { font-size: var(--fs-m); }
+.sv-sec__title small { font-size: var(--fs-xs); color: var(--brand); }
+.sv-sec__count { flex: none; font-size: var(--fs-xs); color: var(--text-3); }
+.sv-sec__narr { margin: -4px 14px 4px; padding: 8px 10px; border-radius: var(--r-s); background: var(--card-sunken); font-size: var(--fs-xs); line-height: 1.6; color: var(--text-2); }
+.sv-stale { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 4px 14px; padding: 6px 10px; border-radius: var(--r-s); background: var(--gold-soft); color: #8A5A00; font-size: var(--fs-xs); }
+.sv-stale button { flex: none; display: inline-flex; align-items: center; gap: 2px; border: 0; background: none; color: var(--brand); font-size: var(--fs-xs); }
+
+.sv-item { display: flex; gap: 10px; padding: 12px 14px; }
+.sv-item + .sv-item { box-shadow: inset 0 1px 0 var(--line); }
+.sv-item__img { flex: none; width: 88px; height: 88px; }
+.sv-item__main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.sv-item__title { font-size: var(--fs-m); font-weight: 600; line-height: 1.35; }
+.sv-item__sub { font-size: var(--fs-xs); color: var(--text-3); }
+.sv-item__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: var(--fs-xxs); color: var(--text-3); }
+.sv-item__meta span { display: inline-flex; align-items: center; gap: 2px; }
+.sv-item__tags { display: flex; flex-wrap: wrap; gap: 4px; }
+.sv-item__foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 4px; }
+.sv-item__note { min-width: 0; font-size: var(--fs-xxs); color: var(--text-3); line-height: 1.5; }
+.sv-price { color: var(--orange); line-height: 1; white-space: nowrap; }
+.sv-price b { font-size: 20px; }
+.sv-price small { font-size: 11px; font-weight: 600; }
+.sv-price small:last-child { margin-left: 1px; color: var(--text-3); font-weight: 400; }
+.sv-more, .sv-src { margin: 0 14px; font-size: var(--fs-xxs); color: var(--text-3); }
+.sv-src { padding: 6px 0 12px; }
+
+.sv-handoff { display: flex; gap: 12px; padding-bottom: 8px; }
+.sv-handoff__img { flex: none; width: 72px; height: 72px; }
+.sv-handoff b { font-size: var(--fs-m); }
+.sv-handoff p { margin-top: 4px; font-size: var(--fs-s); color: var(--text-2); }
+.sv-copy { margin-top: 6px; padding: 0; border: 0; background: none; color: var(--brand); font-size: var(--fs-xs); }

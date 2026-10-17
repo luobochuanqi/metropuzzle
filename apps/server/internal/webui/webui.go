@@ -20,10 +20,10 @@ func Handler() http.Handler {
 		p := strings.TrimPrefix(path.Clean(r.URL.Path), "/")
 		if p != "" {
 			if st, err := fs.Stat(sub, p); err == nil && !st.IsDir() {
-				if strings.HasPrefix(p, "assets/") {
-					// Vite 产物文件名带内容哈希，可永久缓存
-					w.Header().Set("Cache-Control", "public, max-age=31536000, immutable")
+				if cc := cacheControl(p); cc != "" {
+					w.Header().Set("Cache-Control", cc)
 				}
+				// FileServerFS 原生支持 Range（pmtiles 按字节区间取瓦片，返回 206）
 				files.ServeHTTP(w, r)
 				return
 			}
@@ -37,4 +37,19 @@ func Handler() http.Handler {
 		w.Header().Set("Cache-Control", "no-cache")
 		w.Write(index)
 	})
+}
+
+// cacheControl 带哈希或按版本发布的资源长缓存；Service Worker 与 manifest 必须每次校验，否则发版后用户卡在旧版。
+func cacheControl(p string) string {
+	switch {
+	case p == "sw.js" || p == "manifest.webmanifest":
+		return "no-cache"
+	case strings.HasPrefix(p, "assets/"):
+		// Vite 产物文件名带内容哈希，可永久缓存
+		return "public, max-age=31536000, immutable"
+	case strings.HasPrefix(p, "map/") && strings.HasSuffix(p, ".pmtiles"),
+		strings.HasPrefix(p, "map/fonts/"), strings.HasPrefix(p, "map/sprites/"), strings.HasPrefix(p, "icons/"):
+		return "public, max-age=2592000"
+	}
+	return ""
 }

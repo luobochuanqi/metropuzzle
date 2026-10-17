@@ -47,8 +47,6 @@ interface Props {
   value: string
   onChange: (v: string) => void
   onSubmit?: () => void
-  /** 第一次触碰输入区：由调用方切材质域（screens §7.0） */
-  onFocus?: () => void
   disabled?: boolean
   /** 提交后的标记：格子索引 → 状态 */
   marks?: Record<number, 'wrong' | 'doubt' | 'ok'>
@@ -63,13 +61,15 @@ function cellsOf(value: string, n: number): string[] {
   return out
 }
 
-export function AnswerCells({ spec, value, onChange, onSubmit, onFocus, disabled, marks, autoFocus }: Props) {
+export function AnswerCells({ spec, value, onChange, onSubmit, disabled, marks, autoFocus }: Props) {
   const refs = useRef<(HTMLInputElement | null)[]>([])
   const [active, setActive] = useState(0)
   // 焦点推进一律走 effect：在 onChange 里直接 focus 会在 React 提交前移动焦点，
   // 下一击就落在还没更新的格子上，字符会丢
+  // 未声明 autoFocus 时首帧不抢焦点：输入区在答题页是弱化的，键盘不该一进页就弹
+  const armed = useRef(Boolean(autoFocus))
   useLayoutEffect(() => {
-    refs.current[Math.min(spec.length - 1, active)]?.focus()
+    if (armed.current) refs.current[Math.min(spec.length - 1, active)]?.focus()
   }, [active, spec.length])
 
   useEffect(() => {
@@ -133,7 +133,7 @@ export function AnswerCells({ spec, value, onChange, onSubmit, onFocus, disabled
   }
 
   return (
-    <div className="play-cells" role="group" aria-label={`${spec.length} 格答案输入`}>
+    <div className="play-cells" role="group" aria-label={`${spec.length} 格答案输入`} style={{ gridTemplateColumns: `repeat(${Math.min(spec.length, 10)}, minmax(0, 42px))` }}>
       {cells.map((c, i) => (
         <input
           key={i}
@@ -154,32 +154,12 @@ export function AnswerCells({ spec, value, onChange, onSubmit, onFocus, disabled
           onPaste={(e) => onPaste(i, e)}
           onKeyDown={(e) => onKeyDown(i, e)}
           onFocus={(e) => {
+            armed.current = true
             e.currentTarget.select()
             if (active !== i) setActive(i)
-            onFocus?.()
           }}
         />
       ))}
     </div>
-  )
-}
-
-/** 单行自由文本（social 的「对方怎么回答的」用这个，不占答案格） */
-export function FreeLine({
-  value,
-  onChange,
-  placeholder,
-  label,
-}: {
-  value: string
-  onChange: (v: string) => void
-  placeholder: string
-  label: string
-}) {
-  return (
-    <label className="play-free">
-      <span className="u-label">{label}</span>
-      <input className="u-input" value={value} placeholder={placeholder} maxLength={60} onChange={(e) => onChange(e.target.value)} />
-    </label>
   )
 }

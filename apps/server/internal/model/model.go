@@ -58,27 +58,29 @@ const (
 )
 
 type Adventure struct {
-	ID            string    `json:"id"`
-	Title         string    `json:"title"`
-	Subtitle      string    `json:"subtitle"`
-	Theme         string    `json:"theme"`
-	Worldview     string    `json:"worldview"`
-	Format        Format    `json:"format"`
-	Scope         Scope     `json:"scope"`
-	City          string    `json:"city"`
-	Region        string    `json:"region"`
-	DurationHours float64   `json:"duration_hours"`
-	DistanceKm    float64   `json:"distance_km"`
-	TeamSize      string    `json:"team_size"`
-	Difficulty    int       `json:"difficulty"` // 1-5
-	BestTime      string    `json:"best_time,omitempty"`
-	Tags          []string  `json:"tags,omitempty"`
-	Origin        Origin    `json:"origin"`
-	Quality       Quality   `json:"quality"`
-	Stats         Stats     `json:"stats"`
-	Nodes         []Node    `json:"nodes"`
-	Unlocks       []Unlock  `json:"unlocks"`
-	Segments      []Segment `json:"segments"`
+	ID            string   `json:"id"`
+	Title         string   `json:"title"`
+	Subtitle      string   `json:"subtitle"`
+	Theme         string   `json:"theme"`
+	Worldview     string   `json:"worldview"`
+	Format        Format   `json:"format"`
+	Scope         Scope    `json:"scope"`
+	City          string   `json:"city"`
+	Region        string   `json:"region"`
+	DurationHours float64  `json:"duration_hours"`
+	DistanceKm    float64  `json:"distance_km"`
+	TeamSize      string   `json:"team_size"`
+	Difficulty    int      `json:"difficulty"` // 1-5
+	BestTime      string   `json:"best_time,omitempty"`
+	Tags          []string `json:"tags,omitempty"`
+	Origin        Origin   `json:"origin"`
+	// Cover 人工指定封面；为空时取首个 checkpoint 点位主图
+	Cover    string    `json:"cover,omitempty"`
+	Quality  Quality   `json:"quality"`
+	Stats    Stats     `json:"stats"`
+	Nodes    []Node    `json:"nodes"`
+	Unlocks  []Unlock  `json:"unlocks"`
+	Segments []Segment `json:"segments"`
 	// Finale 终局：玩家收集各点位碎片后拼出的终极口令
 	Finale    *Finale   `json:"finale,omitempty"`
 	CreatedAt time.Time `json:"created_at"`
@@ -205,6 +207,8 @@ type POI struct {
 	VerifiableFeatures []Feature `json:"verifiable_features"`
 	Source             string    `json:"source"` // curated / mcp_content / mcp_rank
 	ContentRefs        []string  `json:"content_refs,omitempty"`
+	// Images 携程图床原图 URL；[0] 为全景/外观主图，答题背景与封面都取它
+	Images []string `json:"images,omitempty"`
 }
 
 type Session struct {
@@ -223,8 +227,10 @@ type Session struct {
 	FinishedAt  *time.Time     `json:"finished_at,omitempty"`
 	ElapsedSec  int            `json:"elapsed_sec"`
 	Photos      []Photo        `json:"photos"`
-	Rating      int            `json:"rating,omitempty"`
-	FinaleDone  bool           `json:"finale_done"`
+	// Memories 点位拍照记忆：与任务判定无关，只进行程记录与海报
+	Memories   []Photo `json:"memories"`
+	Rating     int     `json:"rating,omitempty"`
+	FinaleDone bool    `json:"finale_done"`
 }
 
 type Photo struct {
@@ -252,4 +258,130 @@ type GenEvent struct {
 	Detail string    `json:"detail,omitempty"`
 	Data   any       `json:"data,omitempty"`
 	At     time.Time `json:"at"`
+}
+
+// ThemeTag 主题标签：label 必含 agent 词库触发词，前端选中后拼成 theme。
+type ThemeTag struct {
+	Key   string `json:"key"`
+	Label string `json:"label"`
+	Group string `json:"group"`
+	Hot   bool   `json:"hot,omitempty"`
+}
+
+type Author struct {
+	ID       string `json:"id"`
+	Name     string `json:"name"`
+	Avatar   string `json:"avatar,omitempty"`
+	Level    int    `json:"level"`
+	Verified bool   `json:"verified,omitempty"`
+}
+
+// Post 社区行程档案卡；adventure 卡片在读取时按 adventure_id 实时拼装。
+type Post struct {
+	ID          string    `json:"id"`
+	Author      Author    `json:"author"`
+	Title       string    `json:"title"`
+	Content     string    `json:"content"`
+	Images      []string  `json:"images"`
+	AdventureID string    `json:"adventure_id"`
+	SessionID   string    `json:"session_id,omitempty"`
+	ElapsedSec  int       `json:"elapsed_sec,omitempty"`
+	Score       int       `json:"score,omitempty"`
+	Rating      int       `json:"rating,omitempty"`
+	City        string    `json:"city"`
+	Tags        []string  `json:"tags"`
+	Likes       int       `json:"likes"`
+	Remixes     int       `json:"remixes"`
+	Featured    bool      `json:"featured,omitempty"`
+	CreatedAt   time.Time `json:"created_at"`
+}
+
+type Organizer struct {
+	Name        string `json:"name"`
+	Avatar      string `json:"avatar,omitempty"`
+	Verified    bool   `json:"verified"`
+	Desc        string `json:"desc,omitempty"`
+	EventsCount int    `json:"events_count"`
+	Followers   int    `json:"followers"`
+}
+
+type EventStop struct {
+	Name string  `json:"name"`
+	Lng  float64 `json:"lng"`
+	Lat  float64 `json:"lat"`
+	Note string  `json:"note,omitempty"`
+}
+
+type EventSection struct {
+	Title string `json:"title"`
+	Body  string `json:"body"`
+}
+
+type EventAttrs struct {
+	DistanceKm    float64 `json:"distance_km"`
+	DurationHours float64 `json:"duration_hours"`
+	Difficulty    int     `json:"difficulty"`
+	TeamSize      string  `json:"team_size"`
+	Age           string  `json:"age"`
+	Intensity     string  `json:"intensity"`
+}
+
+const (
+	EventOpen  = "open"
+	EventFull  = "full"
+	EventEnded = "ended"
+)
+
+// CityEvent 线下活动（定向赛 / Citywalk / 解谜夜游），可关联一场线上探险作为玩法载体。
+type CityEvent struct {
+	ID             string         `json:"id"`
+	Title          string         `json:"title"`
+	Cover          string         `json:"cover"`
+	Images         []string       `json:"images"`
+	Kind           string         `json:"kind"` // orienteering / citywalk / puzzle / night
+	Tags           []string       `json:"tags"`
+	City           string         `json:"city"`
+	Region         string         `json:"region"`
+	Venue          string         `json:"venue"`
+	Lng            float64        `json:"lng"`
+	Lat            float64        `json:"lat"`
+	StartAt        time.Time      `json:"start_at"`
+	EndAt          time.Time      `json:"end_at"`
+	SignupDeadline time.Time      `json:"signup_deadline"`
+	Price          float64        `json:"price"`
+	OriginalPrice  float64        `json:"original_price,omitempty"`
+	Quota          int            `json:"quota"`
+	Enrolled       int            `json:"enrolled"`
+	Organizer      Organizer      `json:"organizer"`
+	Summary        string         `json:"summary"`
+	Details        []EventSection `json:"details"`
+	Notices        []string       `json:"notices"`
+	Route          []EventStop    `json:"route"`
+	AdventureID    string         `json:"adventure_id,omitempty"`
+	Attrs          EventAttrs     `json:"attrs"`
+	Status         string         `json:"status"`
+	Official       bool           `json:"official,omitempty"`
+	CreatedAt      time.Time      `json:"created_at"`
+}
+
+type Enrollment struct {
+	ID      string    `json:"id"`
+	EventID string    `json:"event_id"`
+	Code    string    `json:"code"`
+	Name    string    `json:"name"`
+	Count   int       `json:"count"`
+	At      time.Time `json:"at"`
+}
+
+// ProfileUser 个人主页的用户卡。无账号体系：展示的是演示用户。
+type ProfileUser struct {
+	Name      string `json:"name"`
+	Avatar    string `json:"avatar,omitempty"`
+	Level     int    `json:"level"`
+	Title     string `json:"title"`
+	City      string `json:"city"`
+	Bio       string `json:"bio"`
+	Following int    `json:"following"`
+	Followers int    `json:"followers"`
+	Likes     int    `json:"likes"`
 }

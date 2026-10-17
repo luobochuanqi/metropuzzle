@@ -36,7 +36,7 @@ func NewSession(a *model.Adventure, id, token, team string, size int, now time.T
 	s := &model.Session{
 		ID: id, Token: token, AdventureID: a.ID, TeamName: team, TeamSize: size,
 		Unlocked: []string{}, Solved: []string{}, Arrived: []string{},
-		HintsUsed: map[string]int{}, Attempts: map[string]int{}, Photos: []model.Photo{},
+		HintsUsed: map[string]int{}, Attempts: map[string]int{}, Photos: []model.Photo{}, Memories: []model.Photo{},
 		StartedAt: now,
 	}
 	for _, u := range a.Unlocks {
@@ -230,6 +230,17 @@ func Arrive(a *model.Adventure, s *model.Session, nodeID string) error {
 	}
 	s.Arrived = appendUnique(s.Arrived, nodeID)
 	Propagate(a, s)
+	return nil
+}
+
+// CheckMemory 拍照记忆只允许在已解锁的点位留下；完赛后仍可补拍。
+func CheckMemory(a *model.Adventure, s *model.Session, nodeID string) error {
+	if _, err := findNode(a, nodeID); err != nil {
+		return err
+	}
+	if !slices.Contains(s.Unlocked, nodeID) {
+		return ErrNodeLocked
+	}
 	return nil
 }
 

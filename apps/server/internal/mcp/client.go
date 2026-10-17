@@ -58,7 +58,8 @@ type Result struct {
 func (c *Client) Call(ctx context.Context, tool string, args map[string]any, ttl time.Duration) (Result, error) {
 	argb, _ := json.Marshal(args) // map 序列化按 key 排序，可作缓存键
 	key := tool + ":" + string(argb)
-	if b, ok := c.cache.CacheGet(ctx, key); ok {
+	// 旧版本曾把限流文本当结果缓存，命中这类条目视为未命中
+	if b, ok := c.cache.CacheGet(ctx, key); ok && string(b) != rateLimitText {
 		return decodeCached(b, "cache")
 	}
 	if !c.Enabled() {
@@ -98,6 +99,11 @@ func (c *Client) CallJSON(ctx context.Context, tool string, args map[string]any,
 }
 
 const noResultText = "查询无结果"
+
+const rateLimitText = "超出频次限制"
+
+// ErrRateLimited 对应上游纯文本 "超出频次限制"。
+var ErrRateLimited = errors.New("mcp: 超出频次限制")
 
 func decodeCached(b []byte, source string) (Result, error) {
 	if string(b) == noResultText {
@@ -175,6 +181,10 @@ func (c *Client) do(ctx context.Context, tool string, args map[string]any) (stri
 	slog.Info("mcp call", "tool", tool, "bytes", len(text), "ms", time.Since(start).Milliseconds())
 	if r.Result.IsError {
 		return "", fmt.Errorf("mcp %s: tool error: %.200s", tool, text)
+	}
+	if text == rateLimitText {
+		// 上游限流时以纯文本 200 返回；当作失败处理，绝不能写进缓存
+		return "", ErrRateLimited
 	}
 	if text == noResultText {
 		return noResultText, ErrNoResult

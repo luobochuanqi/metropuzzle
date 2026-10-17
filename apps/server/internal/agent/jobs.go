@@ -10,6 +10,7 @@ import (
 	"sync"
 	"time"
 
+	"github.com/luobochuanqi/metropuzzle/apps/server/internal/geo"
 	"github.com/luobochuanqi/metropuzzle/apps/server/internal/llm"
 	"github.com/luobochuanqi/metropuzzle/apps/server/internal/mcp"
 	"github.com/luobochuanqi/metropuzzle/apps/server/internal/model"
@@ -21,6 +22,7 @@ type Generator struct {
 	st *store.Store
 	mc *mcp.Client
 	lm *llm.Client
+	rt *geo.Router
 
 	mu   sync.Mutex
 	jobs map[string]*job
@@ -40,8 +42,8 @@ const jobTTL = time.Hour
 // pipelineTimeout 整条流水线的硬上限，超时按失败收尾而不是悬挂。
 const pipelineTimeout = 150 * time.Second
 
-func New(st *store.Store, mc *mcp.Client, lm *llm.Client) *Generator {
-	return &Generator{st: st, mc: mc, lm: lm, jobs: map[string]*job{}}
+func New(st *store.Store, mc *mcp.Client, lm *llm.Client, rt *geo.Router) *Generator {
+	return &Generator{st: st, mc: mc, lm: lm, rt: rt, jobs: map[string]*job{}}
 }
 
 func (g *Generator) Start(req model.GenerateRequest) (string, error) {

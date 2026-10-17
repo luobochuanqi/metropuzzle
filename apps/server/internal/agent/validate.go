@@ -27,7 +27,7 @@ func (p *pipeline) s6Validate(ctx context.Context) error {
 	for _, s := range p.route {
 		pois[s.p.ID] = s.p
 	}
-	if err := play.Prepare(a, pois); err != nil {
+	if err := play.Prepare(ctx, a, pois, p.g.rt); err != nil {
 		return err
 	}
 	rules := p.rules()

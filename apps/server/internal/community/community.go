@@ -1,4 +1,4 @@
-// Package community 聚合货架、榜单、大厅、档案与分享：社区让已生成的内容被反复消费。
+// Package community 聚合货架、榜单、大厅、个人主页、分享、帖子与线下活动：社区让已生成的内容被反复消费。
 package community
 
 import (
@@ -9,7 +9,6 @@ import (
 	"strings"
 	"time"
 
-	"github.com/luobochuanqi/metropuzzle/apps/server/internal/geo"
 	"github.com/luobochuanqi/metropuzzle/apps/server/internal/model"
 	"github.com/luobochuanqi/metropuzzle/apps/server/internal/play"
 	"github.com/luobochuanqi/metropuzzle/apps/server/internal/seed"
@@ -272,9 +271,9 @@ func teams(ss []model.Session) []TeamEntry {
 	return out
 }
 
-// TeamRank 返回某会话在同活动疾风分榜中的名次（0 表示未上榜）。
+// TeamRank 返回某会话在同活动疾风分榜中的名次（0 表示未上榜）；与榜单同口径，用时不可信的完赛不参与排名。
 func (c *Service) TeamRank(ctx context.Context, s *model.Session) int {
-	if s.FinishedAt == nil {
+	if s.FinishedAt == nil || s.ElapsedSec < MinPlausibleSec {
 		return 0
 	}
 	ss, err := c.st.ListFinishedSessions(ctx, s.AdventureID)
@@ -284,7 +283,7 @@ func (c *Service) TeamRank(ctx context.Context, s *model.Session) int {
 	key := s.ElapsedSec + totalHints(s)*HintPenaltySec
 	rank := 1
 	for _, o := range ss {
-		if o.ID != s.ID && o.ElapsedSec+totalHints(&o)*HintPenaltySec < key {
+		if o.ID != s.ID && o.ElapsedSec >= MinPlausibleSec && o.ElapsedSec+totalHints(&o)*HintPenaltySec < key {
 			rank++
 		}
 	}
@@ -327,119 +326,5 @@ func (c *Service) Lobby(ctx context.Context) ([]LobbyActivity, error) {
 		})
 	}
 	slices.SortFunc(out, func(x, y LobbyActivity) int { return y.StartedAt.Compare(x.StartedAt) })
-	return out, nil
-}
-
-type ArchiveSession struct {
-	Session   *model.Session `json:"session"`
-	Adventure play.Card      `json:"adventure"`
-}
-
-type Badge struct {
-	Key    string `json:"key"`
-	Title  string `json:"title"`
-	Desc   string `json:"desc"`
-	Earned bool   `json:"earned"`
-}
-
-type Totals struct {
-	Adventures int      `json:"adventures"`
-	Finished   int      `json:"finished"`
-	Km         float64  `json:"km"`
-	Hours      float64  `json:"hours"`
-	Points     int      `json:"points"`
-	Cities     []string `json:"cities"`
-}
-
-type Archive struct {
-	Sessions   []ArchiveSession `json:"sessions"`
-	Totals     Totals           `json:"totals"`
-	Badges     []Badge          `json:"badges"`
-	Footprints [][][2]float64   `json:"footprints"`
-}
-
-func (c *Service) Archive(ctx context.Context, ids []string) (*Archive, error) {
-	out := &Archive{Sessions: []ArchiveSession{}, Footprints: [][][2]float64{}, Totals: Totals{Cities: []string{}}}
-	var zeroHintFinish, night, region, generated, team bool
-	formats := map[model.Format]bool{}
-	for _, id := range ids {
-		s, err := c.st.GetSession(ctx, id)
-		if err != nil {
-			continue
-		}
-		a, err := c.st.GetAdventure(ctx, s.AdventureID)
-		if err != nil {
-			continue
-		}
-		out.Sessions = append(out.Sessions, ArchiveSession{Session: s, Adventure: play.CardOf(a)})
-		out.Totals.Adventures++
-		out.Totals.Points += s.Score
-		if !slices.Contains(out.Totals.Cities, a.City) {
-			out.Totals.Cities = append(out.Totals.Cities, a.City)
-		}
-		var fp [][2]float64
-		var prev *model.POI
-		for _, n := range a.Nodes {
-			if n.POI == nil || !slices.Contains(s.Solved, n.ID) {
-				continue
-			}
-			fp = append(fp, [2]float64{n.POI.Lng, n.POI.Lat})
-			if prev != nil {
-				out.Totals.Km += geo.WalkMeters(prev.Lng, prev.Lat, n.POI.Lng, n.POI.Lat) / 1000
-			}
-			prev = n.POI
-		}
-		if len(fp) > 0 {
-			out.Footprints = append(out.Footprints, fp)
-		}
-		if s.FinishedAt != nil {
-			out.Totals.Finished++
-			out.Totals.Hours += float64(s.ElapsedSec) / 3600
-			formats[a.Format] = true
-			zeroHintFinish = zeroHintFinish || totalHints(s) == 0
-			night = night || s.FinishedAt.Hour() >= 19 || s.FinishedAt.Hour() < 5
-			region = region || a.Format == model.FormatRegionUnlock
-			generated = generated || a.Origin == model.OriginGenerated
-			team = team || s.TeamSize >= 3
-		}
-	}
-	out.Totals.Km = round1(out.Totals.Km)
-	out.Totals.Hours = round1(out.Totals.Hours)
-	out.Badges = []Badge{
-		{"first_seal", "第一枚火漆", "完成第一场探险", out.Totals.Finished >= 1},
-		{"no_hint", "不看地图的人", "零提示完赛一场", zeroHintFinish},
-		{"night_owl", "亮灯以后", "在 19 点后完赛", night},
-		{"nonlinear", "迷宫里的地图", "完成一场区域解锁赛制", region},
-		{"genesis", "第一读者", "完赛一场 Agent 现场生成的探险", generated},
-		{"party", "四人成局", "三人以上组队完赛", team},
-		{"ten_km", "十公里的城", "累计探索步行 10 公里", out.Totals.Km >= 10},
-		{"two_cities", "双城记", "在两座城市完成探险", len(out.Totals.Cities) >= 2},
-	}
-	return out, nil
-}
-
-type ShareCard struct {
-	Session   *model.Session `json:"session"`
-	Adventure play.Card      `json:"adventure"`
-	Rank      int            `json:"rank,omitempty"`
-	Footprint [][2]float64   `json:"footprint"`
-}
-
-func (c *Service) Share(ctx context.Context, sid string) (*ShareCard, error) {
-	s, err := c.st.GetSession(ctx, sid)
-	if err != nil {
-		return nil, err
-	}
-	a, err := c.st.GetAdventure(ctx, s.AdventureID)
-	if err != nil {
-		return nil, err
-	}
-	a.Stats = c.Stats(ctx, a)
-	out := &ShareCard{Session: s, Adventure: play.CardOf(a), Rank: c.TeamRank(ctx, s), Footprint: [][2]float64{}}
-	for _, n := range a.Nodes {
-		if n.POI != nil && slices.Contains(s.Solved, n.ID) {
-			out.Footprint = append(out.Footprint, [2]float64{n.POI.Lng, n.POI.Lat})
-		}
-	}
 	return out, nil
 }

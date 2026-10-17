@@ -1,22 +1,24 @@
 import type { ButtonHTMLAttributes } from 'react'
 
-type Variant = 'primary' | 'secondary' | 'ghost'
+type Variant = 'primary' | 'warm' | 'secondary' | 'ghost' | 'text'
 
 interface Props extends ButtonHTMLAttributes<HTMLButtonElement> {
+  /** primary 品牌渐变；warm 橙色转化（报名/下单）；secondary 描边；ghost 浅底；text 纯文字 */
   variant?: Variant
+  size?: 'l' | 'm' | 's'
   block?: boolean
   /** 进行中：按钮文案自己负责说清在做什么，这里只锁交互 */
   busy?: boolean
 }
 
-/** 主/次/幽灵三档。主按钮 = 火漆红 + 纸白字，全产品唯一强调色（design-system §1.2） */
-export function Button({ variant = 'primary', block, busy, className = '', children, ...rest }: Props) {
+export function Button({ variant = 'primary', size = 'l', block, busy, className = '', children, ...rest }: Props) {
   return (
     <button
       type="button"
       {...rest}
       disabled={rest.disabled || busy}
-      className={`u-btn u-btn--${variant}${block ? ' u-btn--block' : ''} ${className}`}
+      data-busy={busy || undefined}
+      className={`k-btn k-btn--${variant} k-btn--${size}${block ? ' k-btn--block' : ''} ${className}`}
     >
       {children}
     </button>

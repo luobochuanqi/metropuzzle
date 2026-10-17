@@ -1,0 +1,22 @@
+.tl { list-style: none; margin: 0; padding: 0; }
+.tl-item { position: relative; display: grid; grid-template-columns: 40px 1fr; gap: 10px; padding-bottom: 14px; }
+/* 竖线贯穿节点之间，最后一项不再向下延伸 */
+.tl-item::before { content: ''; position: absolute; left: 19px; top: 40px; bottom: 0; width: 2px; background: linear-gradient(var(--line-strong), var(--line)); }
+.tl-item:last-child::before { display: none; }
+.tl-date { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: var(--card); box-shadow: 0 0 0 2px var(--brand-soft), var(--shadow-1); line-height: 1; }
+.tl-item[data-done] .tl-date { background: var(--grad-brand); color: #fff; box-shadow: 0 0 0 3px var(--brand-soft); }
+.tl-date b { font-size: 16px; }
+.tl-date small { margin-top: 2px; font-size: 9px; opacity: .8; }
+.tl-card { min-width: 0; overflow: hidden; border-radius: var(--r-m); background: var(--card); box-shadow: var(--shadow-1); }
+.tl-cover { position: relative; display: grid; gap: 2px; height: 132px; grid-template-columns: 2fr 1fr; grid-template-rows: 1fr 1fr; }
+.tl-cover > .k-img { width: 100%; height: 100%; }
+.tl-cover > .k-img:first-child { grid-row: 1 / 3; }
+.tl-cover[data-n='1'] { grid-template-columns: 1fr; }
+.tl-cover[data-n='2'] { grid-template-columns: 1fr 1fr; }
+.tl-cover[data-n='2'] > .k-img:last-of-type { grid-row: 1 / 3; }
+.tl-state { position: absolute; top: 8px; left: 8px; }
+.tl-body { display: flex; flex-direction: column; gap: 7px; padding: 10px 12px 12px; }
+.tl-title { margin: 0; font-size: var(--fs-m); font-weight: 700; }
+.tl-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+.tl-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.tl-team { min-width: 0; font-size: var(--fs-xs); color: var(--text-3); }

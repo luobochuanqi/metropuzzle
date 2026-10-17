@@ -178,7 +178,18 @@ func (p *pipeline) s2Recall(ctx context.Context) error {
 		return fmt.Errorf("%s 的地点库只有 %d 处，还不够生成一场探险；目前覆盖上海与苏州", p.req.City, len(pois))
 	}
 	p.pois = pois
-	p.emit("S2", "progress", "检索地点库", fmt.Sprintf("%s 共 %d 处精调点位，覆盖 %d 个片区", p.req.City, len(pois), countRegions(pois)), nil)
+	// 指定了片区时如实说明：召回仍面向全城（跨片区借点由 S3 的 2.5km 半径控制），但用户关心的是自己选的片区
+	if r := p.req.Region; r != "" {
+		inRegion := 0
+		for i := range pois {
+			if pois[i].Region == r {
+				inRegion++
+			}
+		}
+		p.emit("S2", "progress", "检索地点库", fmt.Sprintf("%s 有 %d 处精调点位，周边 2.5 公里内一并纳入候选", r, inRegion), nil)
+	} else {
+		p.emit("S2", "progress", "检索地点库", fmt.Sprintf("%s 共 %d 处精调点位，覆盖 %d 个片区", p.req.City, len(pois), countRegions(pois)), nil)
+	}
 
 	// 笔记召回：查询三元组 = 地名 + 主题 + 内容形态词（content-grounding §3）
 	notes := p.recallNotes(ctx)

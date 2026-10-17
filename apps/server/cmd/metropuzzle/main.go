@@ -16,6 +16,7 @@ import (
 
 	"github.com/luobochuanqi/metropuzzle/apps/server/internal/agent"
 	"github.com/luobochuanqi/metropuzzle/apps/server/internal/community"
+	"github.com/luobochuanqi/metropuzzle/apps/server/internal/geo"
 	"github.com/luobochuanqi/metropuzzle/apps/server/internal/httpapi"
 	"github.com/luobochuanqi/metropuzzle/apps/server/internal/llm"
 	"github.com/luobochuanqi/metropuzzle/apps/server/internal/mcp"
@@ -51,7 +52,12 @@ func run() error {
 
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
-	if err := seed.Load(ctx, st); err != nil {
+	routes, err := seed.Routes()
+	if err != nil {
+		return err
+	}
+	router := geo.NewRouter(routes, st)
+	if err := seed.Load(ctx, st, router); err != nil {
 		return err
 	}
 
@@ -65,8 +71,8 @@ func run() error {
 	}
 
 	h := httpapi.New(httpapi.Deps{
-		Store: st, Community: community.New(st), Services: services.New(mc), Generator: agent.New(st, mc, lm),
-		UploadDir: uploads, LLMEnabled: lm.Enabled(), MCPEnabled: mc.Enabled(), Version: version, Web: webui.Handler(),
+		Store: st, Community: community.New(st), Services: services.New(mc), Generator: agent.New(st, mc, lm, router),
+		Tags: agent.ThemeTags, UploadDir: uploads, LLMEnabled: lm.Enabled(), MCPEnabled: mc.Enabled(), Version: version, Web: webui.Handler(),
 	})
 	srv := &http.Server{Addr: addr, Handler: h, ReadHeaderTimeout: 10 * time.Second}
 	errc := make(chan error, 1)

@@ -1,16 +1,13 @@
-// S8 提示阶梯抽屉（screens §8 / design-system §6.5）。
-//
-// 四级固定（方向 → 特征 → 接近 → 答案与设计原理）。代价必须常显 —— 这是
-// design-philosophy §3.2 的硬规则：看过就是看过，不给用户「不知不觉花了分」的机会。
-// 第 ④ 级是唯一需要二次确认的动作，因为不可逆。
+// 提示阶梯：四级固定（方向 → 特征 → 接近 → 答案与设计原理），代价领取前常显。
+// 第④级不可逆，在弹层内二次确认，不用系统 confirm。
 
-import { WarningCircle, X } from '@phosphor-icons/react'
-import { useEffect, useRef } from 'react'
+import { LockSimpleOpen, WarningCircle } from '@phosphor-icons/react'
+import { useEffect, useState } from 'react'
+import { Button, Sheet } from '../../../components/ui'
 
 export interface HintLadderProps {
   open: boolean
   onClose: () => void
-  nodeId: string
   /** hints_used[nodeId]：已领取到第几级 */
   used: number
   /** PlayState.hints[nodeId]：已领取的正文，回显用 */
@@ -18,125 +15,83 @@ export interface HintLadderProps {
   maxLevel: number
   pending: boolean
   error?: string
-  onUnlock: (level: number) => void
-  onRetry: () => void
+  onUnlock: () => void
 }
 
 const LEVEL_LABEL = ['方向', '特征', '接近', '答案与设计原理']
-const LEVEL_HINT = ['看哪儿', '看什么', '哪几个字', '答案 + 这道题考什么']
-const COST = ['完整度 A → A', '完整度 A → B', '完整度 B → C', '完整度记为 C，不可逆']
+const LEVEL_HINT = ['该往哪儿看', '要找什么特征', '具体到哪几个字', '直接给出答案 + 这道题考什么']
+const COST = ['不影响完整度', '完整度 A → B', '完整度 B → C', '完整度记为 C，不可逆']
 
-export function HintLadder({
-  open,
-  onClose,
-  nodeId,
-  used,
-  texts,
-  maxLevel,
-  pending,
-  error,
-  onUnlock,
-  onRetry,
-}: HintLadderProps) {
-  const sheetRef = useRef<HTMLDivElement | null>(null)
-  const touchY = useRef(0)
-
+export function HintLadder({ open, onClose, used, texts, maxLevel, pending, error, onUnlock }: HintLadderProps) {
+  const [confirming, setConfirming] = useState(false)
   useEffect(() => {
-    if (!open) return
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose()
-    }
-    document.addEventListener('keydown', onKey)
-    return () => document.removeEventListener('keydown', onKey)
-  }, [open, onClose])
-
-  if (!open) return null
+    if (!open) setConfirming(false)
+  }, [open])
 
   return (
-    <>
-      <div className="play-hint-scrim" onClick={onClose} />
-      <div
-        className="play-hint"
-        ref={sheetRef}
-        role="dialog"
-        aria-modal="true"
-        aria-label={`${nodeId} 的提示阶梯`}
-        onTouchStart={(e) => {
-          touchY.current = e.touches[0].clientY
-        }}
-        onTouchMove={(e) => {
-          // 下滑关闭，保留点亮状态（screens §8 关键交互）
-          if (e.touches[0].clientY - touchY.current > 70) onClose()
-        }}
-      >
-        <div className="play-hint__inner">
-          <div className="play-hint__grip" />
-          <div className="play-hint__head">
-            <span className="u-heading">提示</span>
-            <button className="u-iconbtn" aria-label="关闭" onClick={onClose}>
-              <X size={20} weight="bold" />
-            </button>
-          </div>
-
-          {error ? (
-            <p className="u-banner u-banner--err">
-              <WarningCircle size={16} weight="bold" />
-              <span>提示没加载出来，可能是网络问题。{error}</span>
-              <button className="play-linkbtn" onClick={onRetry}>
-                重试
-              </button>
-            </p>
-          ) : null}
-
-          {LEVEL_LABEL.slice(0, Math.max(1, maxLevel || 4)).map((label, i) => {
-            const level = i + 1
-            const lit = used >= level
-            const text = texts[i]
-            const confirmNeeded = level === 4
-            return (
-              <div className="play-hint__rung" key={label}>
-                <span className="play-hint__dot" data-lit={lit ? '1' : '0'} />
-                <span className="play-hint__label">
-                  {label}
-                  <span className="u-micro" style={{ marginLeft: 8 }}>
-                    {LEVEL_HINT[i]}
+    <Sheet open={open} onClose={onClose} title="线索提示">
+      <p className="hl-intro">提示按级领取，越往后代价越大。已领取的不能撤回——看过就是看过。</p>
+      {error ? (
+        <p className="hl-err">
+          <WarningCircle size={15} weight="fill" /> 提示没加载出来：{error}
+        </p>
+      ) : null}
+      <ol className="hl">
+        {LEVEL_LABEL.slice(0, Math.max(1, maxLevel || 4)).map((label, i) => {
+          const level = i + 1
+          const lit = used >= level
+          const next = used === level - 1
+          const last = level === 4
+          return (
+            <li key={label} className="hl-rung" data-lit={lit || undefined} data-next={next || undefined}>
+              <span className="hl-rung__no k-num">{level}</span>
+              <div className="hl-rung__main">
+                <div className="hl-rung__head">
+                  <b>{label}</b>
+                  <span className="hl-rung__cost" data-hard={last || undefined}>
+                    {COST[i]}
                   </span>
-                </span>
-                <span className="play-hint__cost">{COST[i]}</span>
-                {lit && text ? (
-                  <p className="play-hint__text" data-last={confirmNeeded ? '1' : undefined}>
-                    {text}
-                  </p>
-                ) : lit ? (
-                  <p className="play-hint__text" data-last={confirmNeeded ? '1' : undefined}>
-                    这一级已经点亮，正文在另一台设备上领取过。下拉刷新看看。
+                </div>
+                {lit ? (
+                  <p className="hl-rung__text" data-last={last || undefined}>
+                    {texts[i] ?? '这一级已在队友的设备上领取过，刷新页面即可看到正文。'}
                   </p>
                 ) : (
-                  <button
-                    className="u-btn u-btn--secondary u-btn--sm"
-                    disabled={pending || used !== level - 1}
-                    onClick={() => {
-                      if (confirmNeeded && !window.confirm('看了答案，本次完整度会记为 C。确定要看吗？')) return
-                      onUnlock(level)
-                    }}
-                  >
-                    {used !== level - 1 ? `先点亮第 ${used + 1} 级` : '点亮'}
-                  </button>
+                  <>
+                    <span className="hl-rung__sub">{LEVEL_HINT[i]}</span>
+                    {next && last && confirming ? (
+                      <div className="hl-confirm">
+                        <span>查看答案后本站完整度记为 C，且无法撤回。</span>
+                        <div className="k-row">
+                          <Button variant="secondary" size="s" onClick={() => setConfirming(false)}>
+                            再想想
+                          </Button>
+                          <Button variant="warm" size="s" busy={pending} onClick={onUnlock}>
+                            确认查看答案
+                          </Button>
+                        </div>
+                      </div>
+                    ) : (
+                      <Button
+                        variant={next ? (last ? 'warm' : 'primary') : 'secondary'}
+                        size="s"
+                        busy={pending && next}
+                        disabled={!next}
+                        onClick={() => (last ? setConfirming(true) : onUnlock())}
+                      >
+                        <LockSimpleOpen size={13} weight="bold" /> {next ? `领取第 ${level} 级` : `先领取第 ${used + 1} 级`}
+                      </Button>
+                    )}
+                  </>
                 )}
               </div>
-            )
-          })}
-
-          <div className="play-hint__foot">
-            <p className="u-note">
-              提示按级领取，越往后代价越大。已点亮的档位不能取消 —— 看过就是看过。
-            </p>
-            <a className="u-btn u-btn--ghost u-btn--block" href="tel:12345">
-              卡住了？联系工作人员
-            </a>
-          </div>
-        </div>
-      </div>
-    </>
+            </li>
+          )
+        })}
+      </ol>
+      <a className="hl-help" href="tel:12345">
+        卡住了？联系现场工作人员
+      </a>
+    </Sheet>
   )
 }
