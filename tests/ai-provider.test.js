@@ -12,9 +12,27 @@ const narrative = {
   stories: route.stops.map(({ id }) => ({ id, story: '【虚构剧情】信封里留下了一张空白的记录卡。你将用眼前固定景观中的细节，补全这段城市记忆。' })),
 };
 const quiet = { warn() {} };
+const textResponse = (content) => new Response(JSON.stringify({ choices: [{ finish_reason: 'stop', message: { content } }] }));
 function response(finishReason = 'stop') {
   return new Response(JSON.stringify({ choices: [{ finish_reason: finishReason, message: { content: JSON.stringify(narrative) } }], usage: { total_tokens: 123 } }));
 }
+
+test('兼容接口的完整 JSON 代码块可解析，额外文字和非法地点仍被拒绝', async () => {
+  const json = JSON.stringify(narrative);
+  for (const content of [`\`\`\`json\n${json}\n\`\`\``, `\`\`\`\n${json}\n\`\`\``]) {
+    const result = await addAiNarrative(route, { env, logger: quiet, fetchImpl: async () => textResponse(content) });
+    assert.equal(result.narrativeSource, 'ai');
+  }
+  for (const content of [`说明\n\`\`\`json\n${json}\n\`\`\``, `\`\`\`json\n${json}\n\`\`\`\n额外说明`, `\`\`\`js\n${json}\n\`\`\``, `\`\`\`json\n${json}\n\`\`\`\n\`\`\`json\n{}\n\`\`\``]) {
+    const result = await addAiNarrative(route, { env, logger: quiet, fetchImpl: async () => textResponse(content) });
+    assert.equal(result.generationMeta.failureCode, 'invalid_json');
+    assert.equal(result.narrativeSource, 'curated');
+  }
+  const invalid = JSON.stringify({ ...narrative, startStopId: 'unknown-hidden-place' });
+  const rejected = await addAiNarrative(route, { env, logger: quiet, fetchImpl: async () => textResponse(`\`\`\`json\n${invalid}\n\`\`\``) });
+  assert.equal(rejected.generationMeta.failureCode, 'constraint');
+  assert.equal(rejected.narrativeSource, 'curated');
+});
 
 test('AI configuration validates provider options and includes them in the cache fingerprint input', () => {
   const defaults = getAiConfig(env);

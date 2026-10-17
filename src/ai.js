@@ -205,7 +205,11 @@ export async function addAiNarrative(route, {
       const content = payload?.choices?.[0]?.message?.content;
       if (typeof content !== 'string' || content.length > 20_000) throw new AiProviderError('invalid_response');
       let narrative;
-      try { narrative = JSON.parse(content); }
+      try {
+        // 部分兼容接口仍包裹 JSON 代码块；只接受完整单块，后续约束校验保持不变。
+        const fenced = content.trim().match(/^```(?:json)?\s*\n([\s\S]*?)\n```$/i);
+        narrative = JSON.parse(fenced ? fenced[1] : content);
+      }
       catch { throw new AiProviderError('invalid_json'); }
       if (!validateNarrative(narrative, route)) throw new AiProviderError('constraint');
       return narrative;
