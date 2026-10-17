@@ -1,4 +1,4 @@
-const CACHE = 'metropuzzle-shell-v8';
+const CACHE = 'metropuzzle-shell-v9';
 const SHELL = ['/', '/index.html', '/src/app.js', '/src/styles.css', '/src/travel-theme.css', '/src/home.css', '/src/api.js', '/src/offline.js', '/src/map.js', '/src/engine.js', '/src/adventure.js', '/src/catalog.js', '/src/data.js', '/src/icons.js', '/src/storage.js', '/src/community.js', '/public/favicon.svg', '/public/covers/skyline.jpg', '/public/covers/home-riverside.jpg', '/public/covers/history.jpg', '/public/covers/red.jpg', '/public/covers/local.jpg'];
 self.addEventListener('install', (event) => { event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(SHELL))); self.skipWaiting(); });
 self.addEventListener('activate', (event) => { event.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((key) => key.startsWith('metropuzzle-shell-') && key !== CACHE).map((key) => caches.delete(key)))).then(() => self.clients.claim())); });

@@ -83,3 +83,16 @@ A premium editorial travel photograph of a quiet Shanghai lane with charming old
 ### 首页背景生成提示词
 
 Use case: photorealistic-natural. Asset type: wide landscape photograph for the hero background of a sophisticated Shanghai city exploration website. Create a new editorial travel photograph, not a website mockup. Scene: a tranquil Shanghai Huangpu riverside promenade with muted sage green ornamental grasses and an elegant pale stone walkway in the lower foreground, a low weathered stone parapet following the river into the distance, soft green-gray river water, distant Shanghai skyline with the Oriental Pearl Tower and slender Pudong towers emerging softly through gentle haze in the center-right. Eye level, calm lived-in city landscape. Composition: panoramic 16:9, wide generous pale warm gray sky in the upper half; foreground foliage across bottom, skyline moderately sized and positioned in middle-right, open calm visual space on the left for large website copy. Soft late afternoon light, natural muted sage, warm stone, pale ivory sky, subdued teal water, subtle fine photographic texture, understated European travel magazine mood. Keep saturation restrained and shadows soft, no orange sunset, no bright blue sky, no dramatic HDR. No text, no graphics, no logos, no frames, no website components, no people in the foreground. Decorative city mood imagery, not a precise geographic map or puzzle evidence.
+
+
+## 移动端简约卡片版（2026-10-17，替代上方杂志版首页）
+- 按最新手机旅行界面参考，将首页整理为问候、继续探索、主题图标、横滑路线卡片和轻量定制入口。手机保留下一张卡片露出；桌面显示三张卡片，方向按钮和键盘可用于浏览。
+- 主题图标可实际筛选路线，选中项显示简短名称。出发时间排序放入筛选图标，沿用既有排序规则。
+- 底部导航改为五个图标，中央突出 AI 定制。图标按钮补齐可访问名称、悬停提示和键盘焦点；路线名称、剧情和“开始探索”等主要操作保留文字。
+- 路线卡片用图标加数字表示时长、估算距离、公开地点和待解锁地点。继续探索以圆环显示现有进度，不新增虚构评分或玩家人数。
+- 详情采用大幅主题封面与白色圆角面板；地点列表保留名称和地址，地图及规则按需展开。仅公开地点进入详情地图，隐藏地点继续通过原有解谜流程解锁。
+- 沿用白色、浅青、深青配色和已有 AI 装饰封面，本次未生成或引入新图片。加深辅助文字、放大手机行程数字，避免过浅或过小的信息。
+- 去掉首页已不再显示的榜单请求，榜单入口和对应页面保留。离线缓存升级至 v9。
+- 验证：130 项测试全部通过；37 个 JavaScript 文件语法检查通过；差异格式检查通过。浏览器检查 1280px 桌面、390px 和 320px 手机宽度，无页面横向溢出，图片正常加载，未观察到控制台警告或错误。
+- 交互实测：历史主题筛选、恢复全部、出发时间排序、横滑方向按钮、详情跳转、展开公开地图、演示入口及取消、中央定制入口、键盘导航、继续已有 2/6 进度。测试使用独立 localhost 存档，未重置用户 127.0.0.1 存档；未验证真实携程 App WebView 或户外操作。
+- 截图：[桌面首页](qa/minimal-home-desktop.png)、[手机首页](qa/minimal-home-mobile.png)、[手机详情](qa/minimal-detail-mobile.png)。
