@@ -4,11 +4,13 @@
   "private": true,
   "type": "module",
   "description": "城境探谜：上海单人城市解谜探索 MVP",
-  "engines": { "node": ">=22.9.0" },
+  "engines": { "node": ">=24.0.0" },
   "scripts": {
     "dev": "node --env-file-if-exists=.env server.mjs",
     "start": "node --env-file-if-exists=.env server.mjs",
     "check": "node scripts/check.mjs",
-    "test": "node --test tests/*.test.js"
+    "test": "node --test tests/*.test.js",
+    "evaluate": "node scripts/evaluate-agent.mjs --matrix",
+    "evaluate:live": "node --env-file-if-exists=.env scripts/evaluate-agent.mjs --matrix --live"
   }
 }

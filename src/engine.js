@@ -156,7 +156,8 @@ export function reorderRoute(route, startStopId) {
   const publicStops = nearestOrder(graph.stops.filter((stop) => stop.initiallyVisible), startStopId);
   const hiddenStops = graph.stops.filter((stop) => !stop.initiallyVisible);
   // 保留隐藏点与具体线索点的关系；AI 改变推荐起点不会改变解锁条件。
-  const stops = assignClues([...publicStops, ...hiddenStops], graph.duration);
+  const ordered = [...publicStops, ...hiddenStops];
+  const stops = graph.finale.kind === 'location' ? ordered : assignClues(ordered, graph.duration);
   return {
     ...graph, stops, initialVisibleIds: publicStops.map((stop) => stop.id), recommendedStartId: startStopId,
     ...estimate(stops, graph.duration, graph.transport),
@@ -172,6 +173,12 @@ function validateRouteContent(route) {
   if (!Array.isArray(route.stops) || route.stops.length !== count || new Set(route.stops.map((s) => s?.id)).size !== count) throw new TypeError('路线点位数量不正确或存在重复。');
   for (const stop of route.stops) {
     if (!stop?.id || !Array.isArray(stop.answers) || !stop.answers.length || !stop.answers.every((a) => normalizeAnswer(a)) || !Array.isArray(stop.hints) || stop.hints.length !== 3 || !stop.clue?.symbol || !Number.isFinite(stop.coordinates?.lat) || !Number.isFinite(stop.coordinates?.lng)) throw new TypeError('路线点位信息不完整。');
+  }
+  for (const stop of route.stops) {
+    if (!stop.task) continue; // 旧存档没有 task，继续使用原有验答字段。
+    const task = stop.task;
+    if (!['observe', 'text_complete', 'quiz', 'photo_replicate', 'gamified'].includes(task.mode) || task.interaction !== 'self_only' || !Array.isArray(task.answerSpec?.answers) || !task.answerSpec.answers.length || task.answerSpec.answers.some((value) => !stop.answers.some((answer) => normalizeAnswer(value) === normalizeAnswer(answer))) || !stop.features?.some((feature) => feature.id === task.featureRef)) throw new TypeError('地点任务或事实引用不正确。');
+    if (task.mode === 'photo_replicate' && (!task.alternative?.answerSpec?.answers?.length || task.verification !== 'self_reported')) throw new TypeError('摄影任务必须提供文字备选并标注本人确认。');
   }
   if (!route.finale?.answers?.length || !Array.isArray(route.finale.hints) || route.finale.hints.length !== 3) throw new TypeError('缺少终局谜题。');
 }
@@ -190,7 +197,16 @@ function validateRoute(route) {
         new Set(stop.unlockRequires).size !== stop.unlockRequires.length ||
         stop.unlockRequires.some((id) => !ids.has(id) || id === stop.id)) throw new TypeError('地点解锁依赖不正确。');
     if (stop.initiallyVisible ? stop.unlockRequires.length !== 0 : stop.unlockRequires.length === 0) throw new TypeError('公开地点不能设置依赖，隐藏地点必须设置解锁依赖。');
+    if (stop.unlockRule) {
+      const rule = stop.unlockRule;
+      if (rule.condition !== 'on_any_k_of' || !Number.isInteger(rule.k) || rule.k < 1 || rule.k > stop.unlockRequires.length || !Array.isArray(rule.of) || new Set(rule.of).size !== rule.of.length || rule.of.length !== stop.unlockRequires.length || rule.of.some((id) => !stop.unlockRequires.includes(id))) throw new TypeError('k-of 解锁规则不正确。');
+    }
     if (typeof stop.lockedLabel !== 'string' || (!stop.initiallyVisible && !stop.lockedLabel.trim())) throw new TypeError('隐藏地点缺少显示名称。');
+  }
+  if (route.finale.kind === 'location') {
+    const finale = route.finale;
+    const target = route.stops.find((stop) => stop.id === finale.targetStopId);
+    if (route.stops.filter((stop) => stop.requiresFinale).length !== 1 || !target || target !== route.stops.at(-1) || target.initiallyVisible || !target.requiresFinale || !Array.isArray(finale.prerequisiteIds) || finale.prerequisiteIds.length !== route.stops.length - 1 || new Set(finale.prerequisiteIds).size !== finale.prerequisiteIds.length || finale.prerequisiteIds.some((id) => !ids.has(id) || id === target.id)) throw new TypeError('物理终点或终局前置地点配置不正确。');
   }
   const visiting = new Set();
   const visited = new Set();
@@ -205,7 +221,7 @@ function validateRoute(route) {
   route.stops.forEach((stop) => visit(stop.id));
   const reachable = new Set(visibleIds);
   for (let pass = 0; pass < route.stops.length; pass += 1) {
-    for (const stop of route.stops) if (stop.unlockRequires.every((id) => reachable.has(id))) reachable.add(stop.id);
+    for (const stop of route.stops) if (dependencySatisfied(stop, reachable)) reachable.add(stop.id);
   }
   if (reachable.size !== route.stops.length) throw new TypeError('存在无法解锁的地点。');
 }
@@ -221,22 +237,30 @@ export function migrateRoute(route) {
 
 export function createGame(route) {
   const graph = migrateRoute(route);
-  return { route: graph, index: graph.stops.findIndex((stop) => stop.id === graph.recommendedStartId), arrived: true, solved: [], hintCounts: {}, attempts: 0, startedAt: new Date().toISOString(), completedAt: null, finaleHints: 0 };
+  return { route: graph, index: graph.stops.findIndex((stop) => stop.id === graph.recommendedStartId), arrived: true, solved: [], hintCounts: {}, attempts: 0, startedAt: new Date().toISOString(), completedAt: null, finaleHints: 0, finaleStage: 'locked', finaleRevealed: false, finaleAssisted: false };
 }
 
 function currentStop(game) { return game.route.stops[game.index]; }
 function isSolved(game, stop) { return game.solved.some((item) => item.id === stop?.id); }
 function allSolved(game) { return game.route.stops.every((stop) => isSolved(game, stop)); }
+function dependencySatisfied(stop, completed) {
+  const required = stop.unlockRule?.k ?? stop.unlockRequires.length;
+  return stop.unlockRequires.filter((id) => completed.has(id)).length >= required;
+}
+
+export function canBeginFinale(game) {
+  if (game.route.finale.kind !== 'location') return allSolved(game);
+  return game.route.finale.prerequisiteIds.every((id) => game.solved.some((item) => item.id === id));
+}
 
 export function isUnlocked(game, stopId) {
   const stop = game.route.stops.find((item) => item.id === stopId);
   if (!stop) return false;
-  return stop.initiallyVisible || stop.unlockRequires.every((id) => game.solved.some((item) => item.id === id));
+  if (stop.requiresFinale && !game.finaleRevealed) return false;
+  return stop.initiallyVisible || dependencySatisfied(stop, new Set(game.solved.map((item) => item.id)));
 }
 
-export function availableStops(game) {
-  return game.route.stops.filter((stop) => isUnlocked(game, stop.id));
-}
+export function availableStops(game) { return game.route.stops.filter((stop) => isUnlocked(game, stop.id)); }
 
 export function selectStop(game, stopId) {
   if (game.completedAt || !isUnlocked(game, stopId)) return game;
@@ -253,7 +277,7 @@ export function hint(game) {
   if (game.completedAt) return game;
   const stop = currentStop(game);
   if (!stop) {
-    if (game.index !== game.route.stops.length || !allSolved(game) || game.finaleHints >= 4) return game;
+    if (game.index !== game.route.stops.length || !canBeginFinale(game) || game.finaleHints >= 4) return game;
     return { ...game, finaleHints: game.finaleHints + 1 };
   }
   if (!isUnlocked(game, stop.id) || isSolved(game, stop)) return game;
@@ -262,34 +286,102 @@ export function hint(game) {
   return { ...game, hintCounts: { ...game.hintCounts, [stop.id]: count + 1 } };
 }
 
+function reject(game, message) { return { game, correct: false, message, unlockedIds: [] }; }
+function completeStop(game, stop, verification = 'text', assisted = false) {
+  const next = { ...game, solved: [...game.solved, { id: stop.id, answer: stop.answers[0], assisted: assisted || (game.hintCounts[stop.id] || 0) > 0, verification, clue: { ...stop.clue } }] };
+  if (game.route.finale.kind === 'location' && stop.id === game.route.finale.targetStopId && allSolved(next)) {
+    next.completedAt = new Date().toISOString();
+    next.finaleStage = 'complete';
+  }
+  const unlockedIds = availableStops(next).filter((item) => !isUnlocked(game, item.id)).map((item) => item.id);
+  return { game: next, correct: true, message: next.completedAt ? '终点观察已完成，这次城市探索结束了。' : unlockedIds.length ? '线索已找到，隐藏地点已解锁。' : '线索已找到，新的字卡收入你的手记。', unlockedIds };
+}
+
 export function answer(game, text) {
   const stop = currentStop(game);
-  if (game.completedAt || !stop) return { game, correct: false, message: '当前不在点位解谜阶段。', unlockedIds: [] };
-  if (!isUnlocked(game, stop.id)) return { game, correct: false, message: '这个地点尚未解锁，请先完成对应线索。', unlockedIds: [] };
+  if (game.completedAt || !stop) return reject(game, '当前不在点位解谜阶段。');
+  if (!isUnlocked(game, stop.id)) return reject(game, '这个地点尚未解锁，请先完成对应线索。');
   if (isSolved(game, stop)) return { game, correct: true, message: '这个地点已完成，可以自由选择其他地点。', unlockedIds: [] };
   const normalized = normalizeAnswer(text);
-  if (!normalized) return { game, correct: false, message: '先写下你的答案吧。', unlockedIds: [] };
+  if (!normalized) return reject(game, '先写下你的答案吧。');
   const attempted = { ...game, attempts: game.attempts + 1 };
-  if (!stop.answers.some((value) => normalizeAnswer(value) === normalized)) return { game: attempted, correct: false, message: '还差一点。再观察一下眼前的细节，也可以打开下一条提示。', unlockedIds: [] };
-  const next = { ...attempted, solved: [...game.solved, { id: stop.id, answer: stop.answers[0], assisted: (game.hintCounts[stop.id] || 0) > 0, clue: { ...stop.clue } }] };
-  const unlockedIds = availableStops(next).filter((item) => !isUnlocked(game, item.id)).map((item) => item.id);
-  return { game: next, correct: true, message: unlockedIds.length ? '线索已找到，隐藏地点已解锁。' : '线索已找到，新的字卡收入你的手记。', unlockedIds };
+  const accepted = stop.task?.answerSpec?.answers || stop.answers;
+  if (!accepted.some((value) => normalizeAnswer(value) === normalized)) return reject(attempted, '还差一点。再观察一下眼前的细节，也可以打开下一条提示。');
+  return completeStop(attempted, stop);
+}
+
+// 摄影只记录游客自证，不冒充图像识别或到场核验；文字备选与普通任务同样验答。
+export function completeTask(game, payload = {}) {
+  if (typeof payload.answer === 'string') return answer(game, payload.answer);
+  const stop = currentStop(game);
+  if (game.completedAt || !stop || !isUnlocked(game, stop.id)) return reject(game, '当前地点尚未开放。');
+  if (isSolved(game, stop)) return { game, correct: true, message: '这项任务已完成。', unlockedIds: [] };
+  if (stop.task?.mode !== 'photo_replicate' || payload.kind !== 'self_reported' || payload.confirmed !== true) return reject(game, '请完成文字答案，或按摄影任务要求确认自己的记录。');
+  const result = completeStop({ ...game, attempts: game.attempts + 1 }, stop, 'self_reported', true);
+  result.message = '已记录本人确认的摄影任务；未进行 AI 图像或到场验证。';
+  return result;
+}
+
+export function beginFinale(game) {
+  if (game.completedAt || !canBeginFinale(game)) return game;
+  if (game.route.finale.kind === 'location' && game.finaleRevealed) return selectStop(game, game.route.finale.targetStopId);
+  return { ...game, index: game.route.stops.length, arrived: true, finaleStage: 'deduction' };
 }
 
 export function advance(game) {
   const stop = currentStop(game);
   if (game.completedAt || !stop || !isSolved(game, stop)) return game;
-  if (allSolved(game)) return { ...game, index: game.route.stops.length, arrived: true };
+  if (canBeginFinale(game)) return beginFinale(game);
   const next = availableStops(game).find((item) => !isSolved(game, item));
   return next ? selectStop(game, next.id) : game;
 }
 
+function openFinaleLocation(game, assisted) {
+  const target = game.route.finale.targetStopId;
+  return { ...game, finaleRevealed: true, finaleAssisted: Boolean(game.finaleAssisted || assisted), finaleStage: 'travel', index: game.route.stops.findIndex((stop) => stop.id === target), arrived: true };
+}
+
 export function solveFinale(game, text) {
-  if (game.completedAt) return { game, correct: true, message: '城市来信已经读完。' };
-  if (game.index !== game.route.stops.length || !allSolved(game)) return { game, correct: false, message: '先完成所有点位，收齐字卡后再开启终局。' };
+  if (game.completedAt) return { game, correct: true, message: '城市来信已经读完。', unlockedIds: [] };
+  if (game.index !== game.route.stops.length || !canBeginFinale(game)) return reject(game, '先完成终局需要的地点，再收集字卡开启终局。');
   const normalized = normalizeAnswer(text);
-  if (!normalized) return { game, correct: false, message: '把字卡连成一句话，写在这里。' };
+  if (!normalized) return reject(game, '按线索写下你的终局答案。');
   const attempted = { ...game, attempts: game.attempts + 1 };
-  if (!game.route.finale.answers.some((value) => normalizeAnswer(value) === normalized)) return { game: attempted, correct: false, message: '字卡的顺序还需要调整。请按字卡编号再读一遍。' };
-  return { game: { ...attempted, completedAt: new Date().toISOString() }, correct: true, message: '来信完整了。恭喜你完成这次城市探索！' };
+  if (!game.route.finale.answers.some((value) => normalizeAnswer(value) === normalized)) return reject(attempted, '线索还没有完全对上，请按字卡编号和终局规则再读一遍。');
+  if (game.route.finale.kind === 'location') return { game: openFinaleLocation(attempted, game.finaleHints > 0), correct: true, message: '终点已揭晓。前往该地点完成最后的观察任务。', unlockedIds: [game.route.finale.targetStopId] };
+  return { game: { ...attempted, completedAt: new Date().toISOString(), finaleStage: 'complete' }, correct: true, message: '来信完整了。恭喜你完成这次城市探索！', unlockedIds: [] };
+}
+
+export function revealFinale(game) {
+  if (game.completedAt || !canBeginFinale(game) || game.route.finale.kind !== 'location') return game;
+  return openFinaleLocation(game, true);
+}
+
+export function finishAssisted(game) {
+  if (game.completedAt || !canBeginFinale(game)) return game;
+  if (game.route.finale.kind === 'location') return revealFinale(game);
+  return { ...game, index: game.route.stops.length, finaleAssisted: true, finaleStage: 'complete', completedAt: new Date().toISOString() };
+}
+
+export function verifyFinale(game, text) {
+  if (game.route.finale.kind !== 'location' || currentStop(game)?.id !== game.route.finale.targetStopId || !game.finaleRevealed) return reject(game, '请先解出并前往终点。');
+  return answer(game, text);
+}
+
+export function calculateScore(game) {
+  const earned = game.solved.reduce((sum, record) => {
+    const stop = game.route.stops.find((item) => item.id === record.id);
+    const base = stop?.points || 100;
+    const hintPenalty = Math.min(40, (game.hintCounts[record.id] || 0) * 10);
+    return sum + Math.max(0, base - hintPenalty - (record.verification === 'self_reported' ? 20 : 0));
+  }, 0);
+  const possible = game.route.stops.reduce((sum, stop) => sum + (stop.points || 100), 0) + 100;
+  const finale = game.completedAt ? Math.max(0, 100 - (game.finaleHints || 0) * 10 - (game.finaleAssisted ? 50 : 0)) : 0;
+  return { total: earned + finale, earned, finale, possible };
+}
+
+export function getIntegrity(game) {
+  const selfReported = game.solved.filter((item) => item.verification === 'self_reported').length;
+  const assisted = game.solved.filter((item) => item.assisted).length + (game.finaleAssisted || game.finaleHints > 0 ? 1 : 0);
+  return { selfReported, assisted, evidence: selfReported ? 'self_reported' : 'text_answers', verifiedOnSite: false, eligibleForRanking: false, mode: game.mode || 'demo' };
 }

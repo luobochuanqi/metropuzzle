@@ -7,6 +7,8 @@ import http from 'node:http';
 import { createServer } from '../server.mjs';
 import { addAiNarrative } from '../src/ai.js';
 import { planRoute, createGame, selectStop, answer, isUnlocked } from '../src/engine.js';
+import { createStore } from '../services/store.js';
+import { boardBoundary } from '../src/community.js';
 
 const preferences = { themeId: 'history', duration: 'half', transport: 'walk', interest: '建筑' };
 const aiEnv = { AI_BASE_URL: 'https://provider.example/v1', AI_MODEL: 'narrative-model', AI_API_KEY: 'test-server-only-secret' };
@@ -50,7 +52,7 @@ function providerResponse(value) {
 }
 
 async function startServer(t, options = {}) {
-  const server = createServer({ env: {}, logger, routePlanner: () => structuredClone(route), ...options });
+  const server = createServer({ env: {}, logger, dbPath: ':memory:', routePlanner: () => structuredClone(route), ...options });
   await new Promise((resolve, reject) => {
     server.once('error', reject);
     server.listen(0, '127.0.0.1', resolve);
@@ -72,7 +74,10 @@ test('config exposes capability and theme start policy, never server credentials
   assert.equal(response.status, 200);
   assert.equal(response.headers.get('Cache-Control'), 'no-store');
   const body = await response.json();
-  assert.deepEqual(body, { aiEnabled: true, startPolicy: 'theme' });
+  assert.equal(body.aiEnabled, true);
+  assert.equal(body.startPolicy, 'theme');
+  assert.equal(body.accountMode, 'anonymous-local');
+  assert.equal(body.teamsEnabled, false);
   assert.ok(!JSON.stringify(body).includes(aiEnv.AI_API_KEY));
 });
 
@@ -348,4 +353,206 @@ test('routes API falls back when AI chooses a hidden start instead of revealing 
   assert.equal(body.narrativeSource, 'curated');
   assert.equal(body.recommendedStartId, planned.recommendedStartId);
   assert.deepEqual(body.stops, planned.stops);
+});
+
+const explorerA = 'explorer-a-0123456789';
+const explorerB = 'explorer-b-0123456789';
+async function api(base, pathname, value, explorer = explorerA) {
+  const headers = { 'X-Explorer-Id': explorer };
+  if (value !== undefined) headers['Content-Type'] = 'application/json';
+  const response = await fetch(`${base}${pathname}`, { method: value === undefined ? 'GET' : 'POST', headers, ...(value === undefined ? {} : { body: JSON.stringify(value) }) });
+  return { status: response.status, body: await response.json() };
+}
+async function startAdventure(base, mode = 'onsite') {
+  const shelf = await api(base, '/api/shelf');
+  const adventureId = shelf.body.items[0].id;
+  const result = await api(base, '/api/sessions', { adventureId, mode });
+  assert.equal(result.status, 201);
+  return result.body.session;
+}
+async function completeViaApi(base, session) {
+  for (let i = 0; i < 20 && !session.game.completedAt; i++) {
+    const next = session.game.route.stops.find((s) => isUnlocked(session.game, s.id) && !session.game.solved.some((n) => n.id === s.id));
+    if (next) {
+      const result = await api(base, `/api/sessions/${session.id}/answer`, { nodeId: next.id, answer: next.answers[0], opId: `answer-${i}` });
+      assert.equal(result.status, 200); assert.equal(result.body.correct, true); session = result.body.session;
+    } else {
+      session = (await api(base, `/api/sessions/${session.id}/finish`, { opId: `begin-${i}` })).body.session;
+      const result = await api(base, `/api/sessions/${session.id}/finish`, { answer: session.game.route.finale.answers[0], opId: `finale-${i}` });
+      assert.equal(result.status, 200); assert.equal(result.body.correct, true); session = result.body.session;
+    }
+  }
+  assert.ok(session.game.completedAt); return session;
+}
+
+test('匿名隔离：未提供标识不能改进度，其他用户不能读取或写入会话', async (t) => {
+  const base = await startServer(t);
+  assert.equal((await fetch(`${base}/api/me`)).status, 401);
+  const session = await startAdventure(base);
+  for (const path of [`/api/sessions/${session.id}`, `/api/sessions/${session.id}/rank`]) assert.equal((await api(base, path, undefined, explorerB)).status, 404);
+  assert.equal((await api(base, `/api/sessions/${session.id}/hint`, {}, explorerB)).status, 404);
+  assert.equal((await api(base, '/api/me', undefined, explorerB)).body.sessions.length, 0);
+});
+
+test('服务器验答、特定隐藏点权限、版本冲突及操作幂等', async (t) => {
+  const base = await startServer(t); const session = await startAdventure(base);
+  const hidden = session.game.route.stops.find((s) => !s.initiallyVisible);
+  assert.equal((await api(base, `/api/sessions/${session.id}/select`, { nodeId: hidden.id })).status, 403);
+  const stop = session.game.route.stops.find((s) => s.initiallyVisible);
+  const body = { nodeId: stop.id, answer: stop.answers[0], opId: 'solve-first', version: session.version };
+  const first = await api(base, `/api/sessions/${session.id}/answer`, body);
+  assert.equal(first.body.correct, true); assert.equal(first.body.session.game.solved.length, 1);
+  const repeated = await api(base, `/api/sessions/${session.id}/answer`, body);
+  assert.equal(repeated.body.session.version, first.body.session.version);
+  assert.equal(repeated.body.session.game.attempts, first.body.session.game.attempts);
+  assert.equal((await api(base, `/api/sessions/${session.id}/answer`, { ...body, answer: 'changed' })).status, 409);
+  const stale = await api(base, `/api/sessions/${session.id}/hint`, { nodeId: stop.id, version: session.version });
+  assert.equal(stale.status, 409); assert.equal(stale.body.session.version, first.body.session.version);
+  assert.equal((await api(base, `/api/sessions/${session.id}/rating`, { score: 5 })).status, 409);
+});
+
+test('完整终局、一次评分、本机榜与档案持久化，演示记录不混入现场榜', async (t) => {
+  const base = await startServer(t);
+  const finished = await completeViaApi(base, await startAdventure(base));
+  assert.equal((await api(base, `/api/sessions/${finished.id}/rating`, { score: 4, opId: 'rating-1' })).status, 200);
+  assert.equal((await api(base, `/api/sessions/${finished.id}/rating`, { score: 1 })).status, 409);
+  const me = (await api(base, '/api/me')).body;
+  assert.equal(me.stats.completedCount, 1); assert.equal(me.sessions[0].rating, 4);
+  const heat = (await api(base, '/api/board?type=heat&period=day&view=personal')).body;
+  assert.equal(heat.entries[0].score, 1); assert.equal(heat.source, 'local');
+  assert.equal((await api(base, `/api/sessions/${finished.id}/rank`)).body.rank, 1);
+  const demo = await completeViaApi(base, await startAdventure(base, 'demo'));
+  assert.equal((await api(base, `/api/sessions/${demo.id}/rank`)).body.eligible, false);
+  assert.equal((await api(base, '/api/board?type=heat&period=day&view=personal')).body.entries[0].score, 1);
+});
+
+test('公开货架、活动和分享不泄露隐藏题目、答案、照片或其他人的会话', async (t) => {
+  const base = await startServer(t); const current = await startAdventure(base);
+  const hidden = current.game.route.stops.filter((s) => !s.initiallyVisible);
+  const shelfText = JSON.stringify((await api(base, '/api/shelf')).body);
+  const detail = (await api(base, `/api/adventures/${current.adventureId}`)).body;
+  for (const point of hidden) { assert.ok(!shelfText.includes(point.name)); assert.ok(!JSON.stringify(detail).includes(point.name)); }
+  const finished = await completeViaApi(base, current);
+  const share = await api(base, '/api/share', { sessionId: finished.id }); assert.equal(share.status, 201);
+  const shared = (await api(base, `/api/share/${share.body.slug}`, undefined, explorerB)).body;
+  assert.ok(!('session' in shared)); assert.ok(!('photos' in shared));
+  for (const point of hidden) assert.ok(!JSON.stringify(shared).includes(point.name));
+  assert.equal((await fetch(`${base}/a/${share.body.slug}`)).status, 200);
+});
+
+test('旧浏览器记录导入去重、保留内容，并隔离为未核验记录', async (t) => {
+  const base = await startServer(t); const old = createGame(planRoute(preferences));
+  const first = await api(base, '/api/sessions/import', { games: [old, null] });
+  assert.equal(first.status, 200); assert.equal(first.body.imported, 1); assert.equal(first.body.skipped, 1);
+  const again = await api(base, '/api/sessions/import', { games: [old] });
+  assert.equal(again.body.sessions[0].id, first.body.sessions[0].id);
+  assert.equal(again.body.sessions[0].game.route.id, old.route.id);
+  assert.equal(again.body.sessions[0].game.startedAt, old.startedAt);
+  assert.equal(again.body.sessions[0].mode, 'demo');
+});
+
+test('SSE生成只发送真实阶段，活动和审计报告私有；失败报告可复核', async (t) => {
+  const base = await startServer(t, { adventureGenerator: async (preferences, options) => {
+    options.onStage({ id: 'S1', status: 'running' });
+    options.onStage({ id: 'S1', status: 'complete' });
+    return { route: planRoute(preferences), report: { status: 'complete', stages: ['S1'] } };
+  } });
+  const response = await fetch(`${base}/api/adventures/generate`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Explorer-Id': explorerA }, body: JSON.stringify(preferences) });
+  const text = await response.text(); assert.match(response.headers.get('Content-Type'), /event-stream/); assert.match(text, /event: stage/);
+  const result = JSON.parse(text.split('event: result\ndata: ')[1].split('\n')[0]);
+  assert.equal((await api(base, `/api/agent/runs/${result.runId}`)).status, 200);
+  assert.equal((await api(base, `/api/agent/runs/${result.runId}`, undefined, explorerB)).status, 404);
+  assert.equal((await api(base, `/api/adventures/${result.adventure.id}`, undefined, explorerB)).status, 404);
+  assert.equal((await api(base, '/api/sessions', { adventureId: result.adventure.id, mode: 'demo' })).status, 201);
+});
+
+test('服务未配置诚实降级，事件只接受真实交互类型，服务端模块与数据库不公开', async (t) => {
+  const base = await startServer(t); const current = await startAdventure(base);
+  const result = await api(base, `/api/adventures/${current.adventureId}/services`);
+  assert.equal(result.status, 200); assert.equal(result.body.configured, false);
+  assert.equal((await api(base, '/api/events', { name: 'payment_success', payload: {} })).status, 400);
+  assert.equal((await api(base, '/api/events', { name: 'service_handoff', payload: { kind: 'ticket', secret: 'not-stored' } })).status, 201);
+  for (const pathname of ['/agent/pipeline.js', '/services/store.js', '/services/mcp.js', '/tests/server.test.js', '/.local/metropuzzle.sqlite', '/.env.example', '/public/../services/store.js']) assert.equal((await fetch(`${base}${pathname}`)).status, 404, pathname);
+});
+
+test('真实Agent与SQLite缓存串联，玩法偏好保留且重复生成复用校验结果', async (t) => {
+  const base = await startServer(t, { fetchImpl() { assert.fail('未配置模型和MCP时不可访问外网'); } });
+  const input = { ...preferences, format: 'score_rogaine', scope: 'district', groupSize: 1, city: '上海' };
+  async function generate() {
+    const response = await fetch(`${base}/api/adventures/generate`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Explorer-Id': explorerA }, body: JSON.stringify(input) });
+    const text = await response.text(); assert.ok(!text.includes('event: error'), text);
+    return JSON.parse(text.split('event: result\ndata: ')[1].split('\n')[0]);
+  }
+  const first = await generate(); const second = await generate();
+  assert.equal(first.adventure.format, input.format); assert.equal(first.adventure.scope, input.scope);
+  assert.equal(first.report.playable, true); assert.equal(first.report.productionApproved, false);
+  assert.equal(second.report.cacheHit, true); assert.notEqual(first.adventure.id, second.adventure.id);
+  assert.ok(second.report.stages.some((stage) => stage.status === 'cached'));
+  assert.equal((await api(base, '/api/adventures/generate', { ...input, groupSize: 4 })).status, 400);
+});
+
+test('生成质量拒绝保留私有审计报告，不发布失败活动或供应商错误', async (t) => {
+  const base = await startServer(t, { adventureGenerator: async () => { throw Object.assign(new Error('private provider detail'), { code: 'QUALITY_REJECTED', report: { status: 'rejected', playable: false } }); } });
+  const response = await fetch(`${base}/api/adventures/generate`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Explorer-Id': explorerA }, body: JSON.stringify(preferences) });
+  const text = await response.text(); assert.ok(!text.includes('private provider detail')); assert.ok(!text.includes('event: result'));
+  const error = JSON.parse(text.split('event: error\ndata: ')[1].split('\n')[0]);
+  assert.equal(error.code, 'QUALITY_REJECTED'); assert.ok(error.runId);
+  assert.equal((await api(base, `/api/agent/runs/${error.runId}`)).body.report.playable, false);
+  assert.equal((await api(base, `/api/agent/runs/${error.runId}`, undefined, explorerB)).status, 404);
+});
+
+test('分享私有生成路线只按slug授权副本开局，原活动与其他私人数据仍隔离', async (t) => {
+  const store = createStore(); const base = await startServer(t, { store }); t.after(() => store.close());
+  const owner = store.visitor(explorerA); const privateRoute = planRoute(preferences); privateRoute.id = 'generated-private-test';
+  store.putAdventure(privateRoute, owner);
+  let original = (await api(base, '/api/sessions', { adventureId: privateRoute.id })).body.session;
+  original = await completeViaApi(base, original);
+  const shared = (await api(base, '/api/share', { sessionId: original.id })).body;
+  assert.equal((await api(base, '/api/sessions', { adventureId: privateRoute.id }, explorerB)).status, 404);
+  const publicData = (await api(base, `/api/share/${shared.slug}`, undefined, explorerB)).body;
+  assert.ok(!JSON.stringify(publicData).includes(privateRoute.stops.find((s) => !s.initiallyVisible).name));
+  assert.ok(!('adventureSnapshot' in publicData));
+  store.putAdventure({ ...privateRoute, title: '原活动后来改名' }, owner);
+  const clone = await api(base, '/api/sessions', { shareSlug: shared.slug, mode: 'demo' }, explorerB);
+  assert.equal(clone.status, 201); assert.notEqual(clone.body.session.adventureId, privateRoute.id);
+  assert.equal(clone.body.session.game.route.title, privateRoute.title);
+  assert.equal(clone.body.session.game.solved.length, 0);
+  assert.equal((await api(base, `/api/sessions/${clone.body.session.id}`, undefined, explorerA)).status, 404);
+  assert.equal((await api(base, '/api/sessions', { shareSlug: 'missing', mode: 'demo' }, explorerB)).status, 404);
+});
+
+test('周一04:00快照冻结并可重启恢复，当前周个人视图独立且匿名身份隔离', async (t) => {
+  const directory = await mkdtemp(path.join(tmpdir(), 'metropuzzle-snapshots-')); t.after(() => rm(directory, { recursive: true, force: true }));
+  const filename = path.join(directory, 'snapshots.sqlite'); let store = createStore(filename);
+  const base = await startServer(t, { store }); const owner = store.visitor(explorerA); const boundary = boardBoundary(Date.now(), 'week');
+  const official = store.publicAdventures()[0];
+  const fixture = (finishedAt = boundary - 3600000) => ({ ...createGame(official), startedAt: new Date(finishedAt - 2 * 3600000).toISOString(), completedAt: new Date(finishedAt).toISOString(), solved: official.stops.map((s) => ({ id: s.id, clue: s.clue })) });
+  for (let i = 0; i < 20; i++) store.createSession(owner, official.id, fixture());
+  const snapshot = (await api(base, '/api/board?type=heat&period=week')).body;
+  assert.equal(snapshot.view, 'snapshot'); assert.equal(snapshot.entries[0].score, 20); assert.equal(snapshot.entries[0].rank, 1); assert.equal(Date.parse(snapshot.snapshotAt), boundary);
+  store.createSession(owner, official.id, fixture());
+  assert.deepEqual((await api(base, '/api/board?type=heat&period=week')).body, snapshot);
+  store.createSession(owner, official.id, fixture(boundary));
+  assert.equal((await api(base, '/api/board?type=heat&period=week&view=personal')).body.entries[0].score, 1);
+  assert.match(snapshot.snapshotPolicy, /周一 04:00/);
+  assert.equal(snapshot.periodStart, new Date(boardBoundary(boundary - 1, 'week')).toISOString());
+  assert.equal(snapshot.periodEnd, snapshot.snapshotAt);
+  assert.deepEqual((await api(base, '/api/board?type=heat&period=week', undefined, explorerB)).body.entries, []);
+  store.close(); store = createStore(filename); const restarted = await startServer(t, { store }); t.after(() => store.close());
+  assert.deepEqual((await api(restarted, '/api/board?type=heat&period=week')).body, snapshot);
+});
+
+test('日周月快照使用各自边界和完整上一周期，当前周期边界记录不重复计数', async (t) => {
+  const base = await startServer(t);
+  for (const period of ['day', 'week', 'month']) {
+    const snapshot = (await api(base, `/api/board?type=heat&period=${period}`)).body;
+    const boundary = boardBoundary(Date.now(), period);
+    assert.equal(snapshot.snapshotAt, new Date(boundary).toISOString());
+    assert.equal(snapshot.periodStart, new Date(boardBoundary(boundary - 1, period)).toISOString());
+    assert.equal(snapshot.periodEnd, new Date(boundary).toISOString());
+    assert.equal(snapshot.periodComplete, true);
+    const current = (await api(base, `/api/board?type=heat&period=${period}&view=personal`)).body;
+    assert.equal(current.periodStart, snapshot.periodEnd);
+    assert.equal(current.periodComplete, false);
+  }
 });

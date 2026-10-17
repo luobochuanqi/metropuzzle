@@ -10,3 +10,7 @@ node_modules/
 dist/
 coverage/
 .DS_Store
+.local/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm

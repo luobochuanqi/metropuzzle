@@ -33,9 +33,18 @@ function validGameFields(game) {
   const solvedIds = game.solved.map((stop) => stop?.id);
   if (new Set(solvedIds).size !== solvedIds.length || !game.solved.every((stop) => record(stop) && routeIds.has(stop.id) && validClue(stop.clue))) return false;
   if (!Object.entries(game.hintCounts).every(([id, count]) => routeIds.has(id) && hintCount(count))) return false;
-  if (game.index === game.route.stops.length && game.solved.length !== game.route.stops.length) return false;
+  const locationFinale = game.route.finale.kind === 'location';
+  const prerequisites = locationFinale ? game.route.finale.prerequisiteIds : game.route.stops.map((stop) => stop.id);
+  if (!Array.isArray(prerequisites) || !prerequisites.every((id) => routeIds.has(id))) return false;
+  const prerequisiteSolved = prerequisites.every((id) => solvedIds.includes(id));
+  if (game.index === game.route.stops.length && !prerequisiteSolved) return false;
+  if (locationFinale && game.finaleRevealed === true && !prerequisiteSolved) return false;
+  if (game.finaleRevealed !== undefined && typeof game.finaleRevealed !== 'boolean') return false;
+  if (game.finaleAssisted !== undefined && typeof game.finaleAssisted !== 'boolean') return false;
+  if (game.finaleStage !== undefined && !['locked', 'deduction', 'travel', 'complete'].includes(game.finaleStage)) return false;
+  const finishedPosition = locationFinale ? game.route.stops[game.index]?.id === game.route.finale.targetStopId && game.finaleRevealed === true : game.index === game.route.stops.length;
   return game.completedAt === null || game.completedAt === undefined ||
-    (game.index === game.route.stops.length && timestamp(game.completedAt));
+    (finishedPosition && game.solved.length === game.route.stops.length && timestamp(game.completedAt));
 }
 
 function validLegacyGame(game) {
@@ -122,4 +131,16 @@ export function saveProgress(storage, data) {
     console.warn('[MetroPuzzle] 保存本地存档失败：', error?.message ?? error);
     return '浏览器未能保存进度，请保持本页开启，并在通关后下载记录。';
   }
+}
+
+const EXPLORER_KEY = 'metropuzzle.explorer.identity.v1';
+let volatileExplorerId;
+export function getExplorerId(storage) {
+  try {
+    const stored = storage.getItem(EXPLORER_KEY);
+    if (typeof stored === 'string' && /^[A-Za-z0-9_-]{16,128}$/.test(stored)) return stored;
+  } catch { /* 存储被禁用时，本页面仍可使用临时匿名标识。 */ }
+  volatileExplorerId ||= globalThis.crypto.randomUUID();
+  try { storage.setItem(EXPLORER_KEY, volatileExplorerId); } catch { /* 无账号登录，不把临时标识描述为跨设备身份。 */ }
+  return volatileExplorerId;
 }
