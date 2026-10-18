@@ -715,5 +715,6 @@
    "rating": 5,
    "finale_done": true
   }
- ]
+ ],
+ "events": ["ev-ljz-orienteering"]
 }

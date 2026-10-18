@@ -46,6 +46,8 @@ type seedSession struct {
 type DemoProfile struct {
 	User     model.ProfileUser `json:"user"`
 	Sessions []model.Session   `json:"sessions"`
+	// Events 演示用户以组织方身份发布的活动，「我发布的活动」与本机发布记录合并展示
+	Events []string `json:"events"`
 }
 
 var (

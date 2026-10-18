@@ -238,7 +238,7 @@ export function Component() {
       <Sheet open={!!ticket} onClose={() => setTicket(undefined)} title="我的核销码">
         {ticket ? <TicketCode en={ticket.en} event={ticket.e} /> : null}
       </Sheet>
-      {list ? <MineSheet kind={list} onClose={() => setList(undefined)} /> : null}
+      {list ? <MineSheet kind={list} demoEvents={me.data?.events ?? []} onClose={() => setList(undefined)} /> : null}
     </Page>
   )
 }
@@ -287,12 +287,12 @@ function Footprints({ tracks }: { tracks: [number, number][][] }) {
   )
 }
 
-/** 我发布的活动 / 我的笔记：无账号体系，按本机记录反查 */
-function MineSheet({ kind, onClose }: { kind: 'events' | 'posts'; onClose: () => void }) {
+/** 我发布的活动 / 我的笔记：无账号体系，按本机记录反查；活动另并入演示用户发布的那几场 */
+function MineSheet({ kind, demoEvents, onClose }: { kind: 'events' | 'posts'; demoEvents: string[]; onClose: () => void }) {
   const data = useAsync<{ id: string; to: string; img?: string; title: string; sub: string }[]>(
     () =>
       kind === 'events'
-        ? Promise.all(myEvents.get().map((id) => api.event(id).catch(() => undefined))).then((es) =>
+        ? Promise.all([...new Set([...myEvents.get(), ...demoEvents])].map((id) => api.event(id).catch(() => undefined))).then((es) =>
             es.filter((e) => !!e).map((e) => ({ id: e.id, to: `/events/${e.id}/console`, img: e.cover, title: e.title, sub: `${eventTime(e.start_at)} · 已报 ${e.enrolled}/${e.quota} · 进入控制台` })),
           )
         : api.posts('latest').then((ps) => {

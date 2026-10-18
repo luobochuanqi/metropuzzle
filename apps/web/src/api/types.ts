@@ -340,6 +340,8 @@ export interface Profile {
   totals: { adventures: number; finished: number; km: number; hours: number; points: number; cities: string[] }
   badges: { key: string; title: string; desc: string; earned: boolean }[]
   footprints: [number, number][][]
+  /** 演示用户以组织方身份发布的活动 id */
+  events: string[]
 }
 
 export interface TimelineItem {

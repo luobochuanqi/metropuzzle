@@ -173,6 +173,7 @@ type Profile struct {
 	Totals     Totals            `json:"totals"`
 	Badges     []Badge           `json:"badges"`
 	Footprints [][][2]float64    `json:"footprints"`
+	Events     []string          `json:"events"`
 }
 
 // Profile 时间线 = 本机真实会话（按开局倒序）+ 演示用户历史；统计与徽章基于时间线全部条目。
@@ -238,6 +239,7 @@ func (c *Service) Profile(ctx context.Context, ids []string) (*Profile, error) {
 		}
 	}
 	out.Totals.Km = round1(out.Totals.Km)
+	out.Events = append([]string{}, d.Events...)
 	out.Totals.Hours = round1(out.Totals.Hours)
 	out.Badges = []Badge{
 		{"first_seal", "第一枚火漆", "完成第一场探险", out.Totals.Finished >= 1},
