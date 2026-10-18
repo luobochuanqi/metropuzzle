@@ -1,6 +1,6 @@
 # 人机交互哲学：让「生成一份路线」变成「签署一份探险契约」
 
-> 所属：都市谜境 MetroPuzzle / 城境探谜 · 交互层
+> 所属：城境探秘（MetroPuzzle）· 交互层
 > 上游依据：`docs/research/urban-orienteering.p1.md`、`p2.md`、`p3.md`、`docs/bund-orienteering-design.md`、`data/PolisSH-fudan-5/任务书.md`、`docs/prd.md`
 > 下游产物：`design/experience/design-system.md`（token）、`screens.md`（逐屏）、`map-unfold-sequence.md`（演出规格）
 

@@ -97,7 +97,7 @@ export async function renderPoster(card: ShareCard): Promise<Blob> {
   ctx.fillStyle = '#fff'
   ctx.font = `600 30px ${FONT}`
   ctx.textBaseline = 'middle'
-  ctx.fillText('都市谜境 · 探险纪念', PAD + 28, PAD + 53)
+  ctx.fillText('城境探秘 · 探险纪念', PAD + 28, PAD + 53)
 
   ctx.textBaseline = 'alphabetic'
   ctx.font = `800 76px ${FONT}`
@@ -217,7 +217,7 @@ export async function renderPoster(card: ShareCard): Promise<Blob> {
   else cover(ctx, undefined, PAD, by + 62, 96, 96, 24)
   ctx.fillStyle = '#111827'
   ctx.font = `800 44px ${FONT}`
-  ctx.fillText('都市谜境', PAD + 120, by + 106)
+  ctx.fillText('城境探秘', PAD + 120, by + 106)
   ctx.fillStyle = '#8A93A3'
   ctx.font = `400 28px ${FONT}`
   ctx.fillText('把城市变成一场解谜 · AI 定制你的探险', PAD + 120, by + 152)

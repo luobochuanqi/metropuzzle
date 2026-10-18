@@ -87,7 +87,7 @@
 .k-btn--m { height: 36px; padding: 0 16px; font-size: var(--fs-s); }
 .k-btn--s { height: 28px; padding: 0 12px; font-size: var(--fs-xs); }
 .k-btn--block { display: flex; width: 100%; }
-.k-btn--primary { color: #fff; background: var(--grad-brand); box-shadow: var(--shadow-brand); }
+.k-btn--primary { color: #fff; background: var(--brand); box-shadow: var(--shadow-brand); }
 .k-btn--warm { color: #fff; background: var(--grad-warm); box-shadow: 0 8px 20px rgb(255 106 26/.30); }
 .k-btn--secondary { color: var(--brand); background: #fff; box-shadow: inset 0 0 0 1px var(--brand); }
 .k-btn--ghost { color: var(--brand); background: var(--brand-soft); }
@@ -213,11 +213,14 @@
   height: calc(var(--tabbar-h) + var(--safe-b)); padding-bottom: var(--safe-b);
   background: rgb(255 255 255/.97); backdrop-filter: blur(14px); box-shadow: 0 -1px 0 var(--line);
 }
-.k-tabbar__item { display: flex; flex-direction: column; align-items: center; gap: 2px; height: var(--tabbar-h); justify-content: center; color: var(--text-3); font-size: 10px; text-decoration: none; }
-.k-tabbar__item.active { color: var(--brand); font-weight: 600; }
+.k-tabbar__item { display: grid; place-items: center; min-width: 44px; height: var(--tabbar-h); color: var(--nav-icon-color); text-decoration: none; transition: color var(--dur-2), transform var(--dur-2) var(--ease-spring); }
+.k-tabbar__item svg { display: block; }
+.k-tabbar__item.active { color: var(--brand); }
+.k-tabbar__item:active { transform: scale(.94); }
+.k-tabbar__item:focus-visible, .k-tabbar__fab:focus-visible { outline: 2px solid var(--brand-deep); outline-offset: -3px; border-radius: 14px; }
 .k-tabbar__fab {
-  justify-self: center; display: grid; place-items: center; width: 50px; height: 50px; margin-bottom: 10px;
-  border-radius: 18px; background: var(--grad-brand); color: #fff; box-shadow: var(--shadow-brand); text-decoration: none;
+  justify-self: center; display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: 6px;
+  border-radius: 14px; background: var(--brand); color: #fff; box-shadow: var(--shadow-1); text-decoration: none;
   transform: rotate(0deg); transition: transform var(--dur-2) var(--ease-spring);
 }
 .k-tabbar__fab:active { transform: scale(.92); }

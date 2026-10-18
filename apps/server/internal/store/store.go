@@ -39,6 +39,17 @@ CREATE TABLE IF NOT EXISTS docs (
   PRIMARY KEY(kind, id));
 `
 
+// 品牌更名只修改已知官方种子的旧名称，保留互动计数、内容及手动改名。
+const brandMigration = `
+UPDATE docs SET data=json_set(data, '$.author.name', '城境探秘官方')
+WHERE kind='post' AND id='post-ljz-official'
+  AND json_extract(data, '$.author.id')='u-official'
+  AND json_extract(data, '$.author.name') IN ('都市谜境官方', '城境探谜官方');
+UPDATE docs SET data=json_set(data, '$.organizer.name', '城境探秘官方')
+WHERE kind='event' AND id IN ('ev-bund-night-cipher', 'ev-pingjiang-night-special')
+  AND json_extract(data, '$.organizer.name') IN ('都市谜境官方', '城境探谜官方');
+`
+
 func Open(path string) (*Store, error) {
 	// WAL + busy_timeout：单进程多 goroutine 并发读写不互相阻塞
 	db, err := sql.Open("sqlite", fmt.Sprintf("file:%s?_pragma=journal_mode(WAL)&_pragma=busy_timeout(5000)&_pragma=foreign_keys(1)", path))
@@ -46,7 +57,7 @@ func Open(path string) (*Store, error) {
 		return nil, err
 	}
 	db.SetMaxOpenConns(4)
-	if _, err := db.Exec(schema); err != nil {
+	if _, err := db.Exec(schema + brandMigration); err != nil {
 		db.Close()
 		return nil, fmt.Errorf("migrate: %w", err)
 	}

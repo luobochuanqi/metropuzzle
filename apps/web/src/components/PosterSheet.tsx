@@ -16,7 +16,7 @@ const CHANNELS = [
 export function PosterSheet({ sessionId, open, onClose }: { sessionId: string; open: boolean; onClose: () => void }) {
   const [blob, setBlob] = useState<Blob>()
   const [url, setUrl] = useState<string>()
-  const [title, setTitle] = useState('都市谜境')
+  const [title, setTitle] = useState('城境探秘')
   const [error, setError] = useState<string>()
   const [nonce, setNonce] = useState(0)
 
@@ -49,7 +49,7 @@ export function PosterSheet({ sessionId, open, onClose }: { sessionId: string; o
   }, [open, sessionId, nonce])
 
   const link = `${location.origin}/s/${sessionId}`
-  const file = blob ? new File([blob], `都市谜境-${sessionId}.png`, { type: 'image/png' }) : undefined
+  const file = blob ? new File([blob], `城境探秘-${sessionId}.png`, { type: 'image/png' }) : undefined
 
   const share = async () => {
     if (file && navigator.canShare?.({ files: [file] })) {
@@ -78,7 +78,7 @@ export function PosterSheet({ sessionId, open, onClose }: { sessionId: string; o
       footer={
         <div className="k-row" style={{ gap: 10 }}>
           {url ? (
-            <a className="k-btn k-btn--secondary k-btn--l" style={{ flex: 1, textDecoration: 'none' }} href={url} download={`都市谜境-${sessionId}.png`} onClick={() => toast('海报已保存')}>
+            <a className="k-btn k-btn--secondary k-btn--l" style={{ flex: 1, textDecoration: 'none' }} href={url} download={`城境探秘-${sessionId}.png`} onClick={() => toast('海报已保存')}>
               <DownloadSimple size={18} /> 保存图片
             </a>
           ) : (

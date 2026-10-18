@@ -1,8 +1,8 @@
-/* 都市谜境 v2 设计令牌：对齐国内主流出行 App 的版式语言（灰底白卡、品牌蓝、橙色转化、信息密集） */
+/* 城境探秘：蓝白操作界面、清晰信息层级，暖色只用于探索与成绩状态。 */
 :root {
   /* 品牌：靠近携程蓝，让产品读起来像携程生态里的一个频道 */
-  --brand:#1677FF; --brand-deep:#0B5CD9; --brand-soft:#E8F1FF; --brand-2:#6A5CFF;
-  --grad-brand:linear-gradient(135deg,#2B8CFF 0%,#5B62FF 100%);
+  --brand:#2167D5; --brand-deep:#184FA8; --brand-soft:#EFF5FE; --brand-2:#3678DC;
+  --grad-brand:linear-gradient(135deg,#2167D5 0%,#3678DC 100%);
   --grad-hero:linear-gradient(180deg,rgb(9 22 48/0) 0%,rgb(9 22 48/.72) 100%);
   --grad-warm:linear-gradient(135deg,#FF8A3D 0%,#FF5A4E 100%);
   --grad-gold:linear-gradient(135deg,#FFD36B 0%,#FF9F1A 100%);
@@ -14,16 +14,17 @@
   --green:#12B76A; --green-soft:#E7F8EF;
   --purple:#7B61FF; --purple-soft:#F0EDFF;
 
-  --bg:#F4F6FA; --card:#FFFFFF; --card-sunken:#F7F8FA; --line:#EDEFF3; --line-strong:#DCE0E8;
-  --text-1:#111827; --text-2:#4B5563; --text-3:#8A93A3; --text-4:#B7BECA; --on-brand:#FFFFFF;
+  --bg:#F5F7FA; --card:#FFFFFF; --card-sunken:#F6F8FB; --line:#E8EDF3; --line-strong:#D6DFE9;
+  --text-1:#172B46; --text-2:#53647A; --text-3:#6C7B8E; --text-4:#98A5B5; --on-brand:#FFFFFF;
+  --nav-icon-color:var(--text-2);
 
   /* 游玩域：深色沉浸（答题、终局、展开） */
   --night:#0B1220; --night-2:#141D2F; --night-3:#1D2840; --night-text:#F3F6FB; --night-text-2:#A8B3C7;
 
-  --shadow-1:0 1px 2px rgb(17 24 39/.04), 0 2px 8px rgb(17 24 39/.05);
-  --shadow-2:0 4px 16px rgb(17 24 39/.08), 0 1px 3px rgb(17 24 39/.06);
+  --shadow-1:0 1px 3px rgb(23 43 70/.035);
+  --shadow-2:0 4px 18px rgb(23 43 70/.07);
   --shadow-3:0 12px 32px rgb(17 24 39/.16);
-  --shadow-brand:0 8px 20px rgb(22 119 255/.32);
+  --shadow-brand:0 4px 12px rgb(33 103 213/.15);
   --scrim:rgb(9 14 26/.52);
 
   --font-body:"PingFang SC","HarmonyOS Sans SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;
@@ -35,7 +36,7 @@
 
   --fs-xxl:26px; --fs-xl:20px; --fs-l:17px; --fs-m:15px; --fs-s:13px; --fs-xs:12px; --fs-xxs:10px;
 
-  --r-xs:4px; --r-s:8px; --r-m:12px; --r-l:16px; --r-xl:20px; --r-round:9999px;
+  --r-xs:5px; --r-s:8px; --r-m:14px; --r-l:18px; --r-xl:24px; --r-round:9999px;
   --pad-x:16px; --gap:10px;
   --tap-min:44px; --navbar-h:44px; --tabbar-h:56px; --actionbar-h:64px;
   --safe-b:env(safe-area-inset-bottom,0px); --safe-t:env(safe-area-inset-top,0px);

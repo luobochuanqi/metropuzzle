@@ -71,6 +71,8 @@ export interface MapMarker {
   /** 自定义标记内容；缺省为带序号的圆点 */
   render?: () => ReactNode
   label?: string
+  /** 无可见名称时，仍为可交互地点提供读屏与键盘入口。 */
+  ariaLabel?: string
   index?: number | string
   state?: 'done' | 'current' | 'locked' | 'poi'
   onClick?: () => void
@@ -187,9 +189,18 @@ export function CityMap({ city, markers = [], lines = [], center, zoom, padding,
       el.className = 'cm-marker'
       if (mk.onClick) {
         el.style.cursor = 'pointer'
+        el.setAttribute('role', 'button')
+        el.setAttribute('aria-label', mk.ariaLabel ?? mk.label ?? '查看地点')
+        el.tabIndex = 0
         el.addEventListener('click', (e) => {
           e.stopPropagation()
           mk.onClick?.()
+        })
+        el.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault()
+            mk.onClick?.()
+          }
         })
       }
       const root = createRoot(el)

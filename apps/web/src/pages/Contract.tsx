@@ -95,7 +95,7 @@ export function Component() {
 
           <div className="ct-paper">
             <div className="ct-paper__title">探险契约</div>
-            <div className="ct-paper__sub">No. {a.id.slice(-6).toUpperCase()} · 都市谜境</div>
+            <div className="ct-paper__sub">No. {a.id.slice(-6).toUpperCase()} · 城境探秘</div>
             <p className="ct-paper__lead">
               立约人自愿踏上「{a.title}」之路，按线索寻访 {stops} 处城市角落，于终点解开最后的口令。
             </p>

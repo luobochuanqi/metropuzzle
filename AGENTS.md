@@ -1,6 +1,6 @@
 ## 项目速览
 
-携程黑客松作品「都市谜境」。pnpm monorepo + Go 单体：`apps/web`（React 19 + Vite，移动端 H5）构建后由 `apps/server`（Go 1.26 + SQLite）embed 成单二进制。仓库结构、运行方式、环境变量见 `README.md`；产品与体验设计见 `docs/design/`（质量参差，不是硬约束，与代码冲突时以代码和本文件为准）。
+携程黑客松作品「城境探秘」。pnpm monorepo + Go 单体：`apps/web`（React 19 + Vite，移动端 H5）构建后由 `apps/server`（Go 1.26 + SQLite）embed 成单二进制。仓库结构、运行方式、环境变量见 `README.md`；产品与体验设计见 `docs/design/`（质量参差，不是硬约束，与代码冲突时以代码和本文件为准）。
 
 ## 开发规范
 

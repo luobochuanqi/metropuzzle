@@ -31,7 +31,7 @@ const HOW = [
   { icon: Trophy, title: '终局口令', desc: '集齐每站碎片，拼出最后的口令' },
 ]
 
-/** 探险详情：沉浸头图 + 上浮信息卡 + 路线预览；未解锁点位只显示序号 */
+/** 探险详情：实景头图 + 路线信息 + 玩法说明；未解锁点位只显示序号 */
 export function Component() {
   const { id = '' } = useParams()
   const [search] = useSearchParams()
@@ -72,7 +72,7 @@ export function Component() {
   const goodRate = a.stats.rating > 0 ? Math.min(100, Math.round((a.stats.rating / 5) * 100)) : 98
   // 头图只用公开字段里已有的图，配文只写序号与片区，不带地名
   const slides = [
-    { img: a.cover, title: a.title, sub: `${a.city} · ${a.region}` },
+    { img: a.cover, title: a.city, sub: a.region },
     ...stops.flatMap((n, i) => (n.poi?.images?.[0] ? [{ img: n.poi.images[0], title: `第 ${i + 1} 站`, sub: n.poi.region ?? n.zone }] : [])),
   ].filter((s, i) => i === 0 || s.img !== a.cover)
   const teams = ranks.data?.teams?.slice(0, 3) ?? []
@@ -80,7 +80,7 @@ export function Component() {
   const go = `/contract/${a.id}${fromPost ? `?from_post=${encodeURIComponent(fromPost)}` : ''}`
 
   return (
-    <Page bar className="dt">
+    <Page bar white className="dt">
       <NavBar
         clear
         title={a.title}
@@ -92,22 +92,25 @@ export function Component() {
       />
       <Carousel items={slides} height={300} />
 
-      <div className="dt-card dt-info">
+      <div className="dt-info">
+        <div className="dt-eyebrow">
+          {a.origin === 'official' ? <Tag tone="brand">官方</Tag> : <Tag tone="brand">AI 定制</Tag>}
+          <span>{formatLabel(a.format)}</span>
+          {a.scope === 'cross_city' ? <Tag tone="gray">跨城</Tag> : null}
+        </div>
         <h1 className="dt-title">{a.title}</h1>
         {a.subtitle ? <p className="dt-sub">{a.subtitle}</p> : null}
-        <div className="dt-tags">
-          {a.origin === 'official' ? <Tag tone="gold" solid>官方</Tag> : <Tag tone="purple">AI 定制</Tag>}
-          <Tag tone="brand">{formatLabel(a.format)}</Tag>
-          {a.scope === 'cross_city' ? <Tag tone="purple" solid>跨城</Tag> : null}
-          {a.tags?.slice(0, 3).map((t) => (
-            <Tag key={t} tone="gray">{t}</Tag>
-          ))}
-        </div>
+        <p className="dt-location"><MapPinLine size={16} />{a.city} · {a.region}</p>
         <div className="dt-proof">
           {a.stats.rating > 0 ? <Stars value={a.stats.rating} size={13} /> : null}
           <span className="dt-proof__item"><b className="k-num">{wan(a.stats.completions)}</b> 人玩过</span>
           <span className="dt-proof__item"><b className="k-num">{goodRate}%</b> 好评</span>
         </div>
+        {a.tags?.length ? (
+          <div className="dt-tags">
+            {a.tags.slice(0, 3).map((t) => <Tag key={t} tone="gray">{t}</Tag>)}
+          </div>
+        ) : null}
         <div className="dt-params">
           <div><b className="k-num">{a.duration_hours}<small>h</small></b><span>建议时长</span></div>
           <div><b className="k-num">{a.distance_km}<small>km</small></b><span>步行距离</span></div>
@@ -119,7 +122,7 @@ export function Component() {
 
       <Section title="路线预览" sub="到达后才揭晓地名">
         <div className="dt-card dt-map">
-          <CityMap city={a.city} markers={markers} lines={lines} interactive={false} padding={{ top: 40, bottom: 28, left: 28, right: 28 }} />
+          <CityMap city={a.city} markers={markers} lines={lines} interactive={false} padding={{ top: 28, bottom: 60, left: 28, right: 28 }} />
           <div className="dt-map__legend">
             <span><i className="dt-dot dt-dot--start" />起点</span>
             <span><i className="dt-dot" />线索点位</span>
@@ -130,9 +133,9 @@ export function Component() {
 
       <Section title="序章">
         <div className="dt-card dt-story">
-          <BookOpenText size={20} weight="duotone" className="dt-story__mark" />
+          <BookOpenText size={20} className="dt-story__mark" />
           <p className={storyOpen ? '' : 'dt-clamp4'}>{a.worldview}</p>
-          <button type="button" className="dt-more" onClick={() => setStoryOpen(!storyOpen)}>
+          <button type="button" className="dt-more" aria-expanded={storyOpen} onClick={() => setStoryOpen(!storyOpen)}>
             {storyOpen ? '收起' : '展开全文'} <CaretDown size={12} style={{ transform: storyOpen ? 'rotate(180deg)' : undefined }} />
           </button>
         </div>
@@ -142,9 +145,12 @@ export function Component() {
         <div className="dt-card dt-how">
           {HOW.map((h, i) => (
             <div key={h.title} className="dt-how__step">
-              <span className="dt-how__icon"><h.icon size={20} weight="duotone" /></span>
-              <b>{i + 1}. {h.title}</b>
-              <span>{h.desc}</span>
+              <span className="dt-how__icon"><h.icon size={21} /></span>
+              <div className="dt-how__copy">
+                <b>{h.title}</b>
+                <p>{h.desc}</p>
+              </div>
+              <span className="dt-how__number k-num">{String(i + 1).padStart(2, '0')}</span>
             </div>
           ))}
         </div>
@@ -153,7 +159,7 @@ export function Component() {
       {checks.length ? (
         <Section title="质量校验" sub="AI 出题后逐条自检">
           <div className="dt-card">
-            <button type="button" className="dt-check-head" onClick={() => setChecksOpen(!checksOpen)}>
+            <button type="button" className="dt-check-head" aria-expanded={checksOpen} onClick={() => setChecksOpen(!checksOpen)}>
               <CheckCircle size={22} weight="fill" color="var(--green)" />
               <span>
                 通过 <b className="k-num">{passed}/{checks.length}</b> 项
@@ -181,14 +187,14 @@ export function Component() {
       <Section title="探险后勤" sub="门票 · 餐饮 · 住宿 一站订">
         <Link to={`/a/${a.id}/services`} className="dt-card dt-svc">
           {[
-            { icon: Ticket, label: '门票', color: 'var(--orange)' },
-            { icon: ForkKnife, label: '餐饮', color: 'var(--red)' },
-            { icon: Bed, label: '酒店', color: 'var(--purple)' },
-            { icon: Train, label: '高铁', color: 'var(--brand)' },
-            { icon: Signpost, label: '跟团游', color: 'var(--green)' },
+            { icon: Ticket, label: '门票' },
+            { icon: ForkKnife, label: '餐饮' },
+            { icon: Bed, label: '酒店' },
+            { icon: Train, label: '高铁' },
+            { icon: Signpost, label: '跟团游' },
           ].map((s) => (
             <span key={s.label} className="dt-svc__item">
-              <i style={{ background: s.color }}><s.icon size={20} weight="fill" /></i>
+              <i><s.icon size={21} /></i>
               {s.label}
             </span>
           ))}
@@ -228,6 +234,7 @@ export function Component() {
               type="button"
               className="dt-side"
               data-on={fav || undefined}
+              aria-pressed={fav}
               onClick={() => {
                 const next = !fav
                 setFav(next)
@@ -245,7 +252,7 @@ export function Component() {
           </>
         }
       >
-        <Button variant="warm" onClick={() => nav(go)}>立即出发</Button>
+        <Button onClick={() => nav(go)}>立即出发 <CaretRight size={17} weight="bold" /></Button>
       </BottomBar>
     </Page>
   )

@@ -1,6 +1,6 @@
 {
-  "name": "都市谜境 MetroPuzzle",
-  "short_name": "都市谜境",
+  "name": "城境探秘 MetroPuzzle",
+  "short_name": "城境探秘",
   "description": "一句话生成你的城市解谜探险",
   "start_url": "/",
   "display": "standalone",

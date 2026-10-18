@@ -1,5 +1,5 @@
-// 答题页：剧本杀线索卡。实景远景图做背景（再加模糊与暗化，避免图上细节泄题），
-// 中部毛玻璃线索卡，答案格弱化在底部；提示阶梯是底部弹层，答对后揭晓地点真名与碎片。
+// 答题页：实景预览、故事与现场任务分层呈现，底部统一答题。
+// 预览图保留模糊，地点真名与碎片仍只在答对后揭晓。
 
 import { ArrowRight, Camera, Lightbulb, MapTrifold, SealCheck, Star } from '@phosphor-icons/react'
 import { useEffect, useMemo, useRef, useState } from 'react'
@@ -130,14 +130,14 @@ export function Component() {
 
   if (state.error)
     return (
-      <Page dark>
+      <Page>
         <NavBar title="线索" onBack={() => nav(`/play/${sid}`)} />
         <ErrorState message={state.error} hint="会话可能已过期。" onRetry={state.reload} />
       </Page>
     )
   if (!data || !node)
     return (
-      <Page dark>
+      <Page>
         <NavBar title="线索" onBack={() => nav(`/play/${sid}`)} />
         <div className="k-pad" style={{ paddingTop: 12 }}>
           <Skeleton count={2} height={160} />
@@ -154,11 +154,10 @@ export function Component() {
   const showCells = !success && task && !isAction && !isPhoto && task.mode !== 'quiz' && task.mode !== 'gamified'
 
   return (
-    <Page dark className="tp">
+    <Page className="tp">
       <div className="tp-bg" style={bg ? { backgroundImage: `url(${bg})` } : undefined} aria-hidden="true" />
       <NavBar
-        clear
-        title={`第 ${index + 1} 章`}
+        title={`第 ${index + 1} 章 · 探索线索`}
         onBack={() => nav(`/play/${sid}`)}
         right={
           <button type="button" className="k-nav__btn" aria-label="拍照记忆" disabled={memoryBusy} onClick={() => memoryInput.current?.click()}>
@@ -167,11 +166,11 @@ export function Component() {
         }
       />
 
-      <div className="tp-body">
+      <div className="tp-body" data-answer={showCells || undefined}>
         <article className="tp-clue">
           <div className="tp-clue__top">
             <span className="tp-clue__chapter">
-              CHAPTER <b className="k-num">{String(index + 1).padStart(2, '0')}</b>
+              线索 <b className="k-num">{String(index + 1).padStart(2, '0')}</b>
               <small>/ {String(checkpoints.length).padStart(2, '0')}</small>
             </span>
             {task ? (
@@ -184,11 +183,14 @@ export function Component() {
           </div>
           <h1 className="tp-clue__code">{node.title}</h1>
           <div className="tp-clue__tags">
-            {task ? <Tag tone="glass">{TASK_MODE[task.mode]}</Tag> : <Tag tone="glass">剧情</Tag>}
-            {node.zone ?? node.poi?.region ? <Tag tone="glass">{node.zone ?? node.poi?.region}</Tag> : null}
-            {node.points ? <Tag tone="gold" solid>+{node.points} 分</Tag> : null}
+            {task ? <Tag>{TASK_MODE[task.mode]}</Tag> : <Tag>剧情</Tag>}
+            {node.zone ?? node.poi?.region ? <Tag tone="gray">{node.zone ?? node.poi?.region}</Tag> : null}
+            {node.points ? <Tag tone="gray">+{node.points} 分</Tag> : null}
           </div>
-          <p className="tp-clue__story">{node.story}</p>
+          <div className="tp-clue__story-block">
+            <h2 className="tp-section-title">故事线索</h2>
+            <p className="tp-clue__story">{node.story}</p>
+          </div>
           {memories.length ? (
             <div className="tp-mem">
               {memories.slice(-4).map((m) => (
@@ -200,6 +202,7 @@ export function Component() {
 
         {task && !success ? (
           <div className="tp-task">
+            <h2 className="tp-section-title">现场任务</h2>
             <TaskModeBody task={task} node={node} spec={spec} value={answer} setValue={setAnswer} onFile={setPhoto} media={node.media ?? []} />
           </div>
         ) : null}
@@ -251,7 +254,10 @@ export function Component() {
 
         {showCells ? (
           <div className="tp-answer">
-            <span className="tp-answer__spec">答案格式 · {node.answer_spec ?? `${spec.length} 位`}</span>
+            <div className="tp-answer__head">
+              <span className="tp-answer__title">你的发现</span>
+              <span className="tp-answer__spec">{node.answer_spec ?? `${spec.length} 位`}</span>
+            </div>
             <AnswerCells
               spec={spec}
               value={answer}
@@ -267,7 +273,7 @@ export function Component() {
           <div className="tp-dock__acts">
             <button type="button" className="tp-hint" onClick={openHints}>
               <Lightbulb size={18} weight="fill" />
-              提示 <small>{data.session.hints_used[node.id] ?? 0}/{task.hints_count || 4}</small>
+              看提示 <small>{data.session.hints_used[node.id] ?? 0}/{task.hints_count || 4}</small>
             </button>
             {isAction ? (
               <Button
@@ -291,7 +297,7 @@ export function Component() {
             <Button variant="secondary" onClick={() => nav(`/play/${sid}`)}>
               <MapTrifold size={16} /> 地图
             </Button>
-            <Button block variant={lastStop ? 'warm' : 'primary'} onClick={() => nav(lastStop ? `/play/${sid}/finale` : `/play/${sid}`)}>
+            <Button block onClick={() => nav(lastStop ? `/play/${sid}/finale` : `/play/${sid}`)}>
               {lastStop ? '前往终局' : '前往下一站'} <ArrowRight size={16} weight="bold" />
             </Button>
           </div>

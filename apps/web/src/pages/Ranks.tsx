@@ -47,7 +47,7 @@ export function Component() {
       <OfflineBanner text="榜单显示的是上次加载的结果。" />
       <div className="rk-hero">
         <Trophy size={120} weight="duotone" className="rk-hero__deco" />
-        <h1>都市谜境 · 探险榜</h1>
+        <h1>城境探秘 · 探险榜</h1>
         <p>{BOARDS.find((b) => b.key === board)!.note}</p>
       </div>
 

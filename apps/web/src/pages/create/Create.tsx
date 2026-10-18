@@ -1,9 +1,9 @@
 import type { Icon } from '@phosphor-icons/react'
 import {
-  BookOpen, CheckCircle, Clock, Coffee, Fire, Lightning, MagnifyingGlass, MapPin, Path, PersonSimpleWalk, PuzzlePiece, ShieldCheck,
-  Sparkle, TreeStructure, Users, WarningCircle,
+  ArrowLeft, ArrowRight, BookOpen, Check, Clock, Coffee, Lightning, MagicWand, MagnifyingGlass, MapPin, Path, PencilSimple,
+  PersonSimpleWalk, PuzzlePiece, ShieldCheck, Sparkle, TreeStructure, WarningCircle, X,
 } from '@phosphor-icons/react'
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router'
 import { api } from '../../api/client'
 import type { Adventure, GenEvent, GenerateRequest, ThemeTag } from '../../api/types'
@@ -14,19 +14,27 @@ import './create.css'
 
 type Pace = NonNullable<GenerateRequest['pace']>
 
-const STEPS = ['城市片区', '兴趣标签', '时长节奏', '确认生成']
+const STEPS = [
+  { label: '城市', title: '想去哪里走走？', sub: '选一座城市，开启这次探索。' },
+  { label: '片区', title: '从哪片街巷出发？', sub: '选个感兴趣的片区，也可以交给我们。' },
+  { label: '兴趣', title: '这次，想发现什么？', sub: '选 3–6 个兴趣，组合出你的探索主题。' },
+  { label: '安排', title: '给探索留点时间', sub: '安排好时间，再带上你的同行伙伴。' },
+  { label: '步调', title: '想怎样逛这座城？', sub: '按你的步调，安排步行与停留。' },
+  { label: '确认', title: '你的探索，即将开始', sub: '确认这些偏好，接下来交给我们规划。' },
+]
+const LAST_STEP = STEPS.length - 1
 const DURATIONS = [
   { hours: 2, label: '2 小时', sub: '轻量体验' },
   { hours: 3, label: '3 小时', sub: '经典时长' },
   { hours: 4, label: '4 小时', sub: '深度探索' },
-  { hours: 6, label: '半日+', sub: '一整个下午' },
+  { hours: 5, label: '5 小时', sub: '尽兴半日' },
 ]
-const PACES: { key: Pace; label: string; sub: string; icon: Icon; color: string }[] = [
-  { key: 'relaxed', label: '悠闲', sub: '点位少而精，停留久', icon: Coffee, color: 'var(--gold)' },
-  { key: 'normal', label: '适中', sub: '边走边看，6 站上下', icon: PersonSimpleWalk, color: 'var(--brand)' },
-  { key: 'brisk', label: '快走', sub: '点位密集，适合竞速', icon: Lightning, color: 'var(--orange)' },
+const PACES: { key: Pace; label: string; sub: string; icon: Icon }[] = [
+  { key: 'relaxed', label: '慢慢逛', sub: '少走几站，多留些停留时间', icon: Coffee },
+  { key: 'normal', label: '边走边看', sub: '步行与解谜之间，留好余裕', icon: PersonSimpleWalk },
+  { key: 'brisk', label: '多走一点', sub: '步子快一些，探索更多地点', icon: Lightning },
 ]
-const PACE_LABEL: Record<Pace, string> = { relaxed: '悠闲', normal: '适中', brisk: '快走' }
+const PACE_LABEL: Record<Pace, string> = { relaxed: '慢慢逛', normal: '边走边看', brisk: '多走一点' }
 const MIN_TAGS = 3
 const MAX_TAGS = 6
 
@@ -86,12 +94,15 @@ export function Component() {
   const [city, setCity] = useState<string>()
   const [region, setRegion] = useState('')
   const [picked, setPicked] = useState<ThemeTag[]>([])
+  const [category, setCategory] = useState<string>()
+  const [showPicked, setShowPicked] = useState(false)
   const [hours, setHours] = useState(3)
   const [team, setTeam] = useState(2)
   const [pace, setPace] = useState<Pace>('normal')
   const [jobId, setJobId] = useState<string>()
   const [submitError, setSubmitError] = useState<string>()
   const [submitting, setSubmitting] = useState(false)
+  const heading = useRef<HTMLHeadingElement>(null)
 
   const cities = meta.data?.cities ?? []
   const cityName = city ?? cities[0]?.name
@@ -101,25 +112,36 @@ export function Component() {
     for (const t of meta.data?.tags ?? []) (out[t.group] ??= []).push(t)
     return Object.entries(out)
   }, [meta.data])
-  const durLabel = DURATIONS.find((d) => d.hours === hours)?.label ?? `${hours} 小时`
-  const preview = picked.length
-    ? `${picked.map((t) => t.label).join('、')} 主题的${hours >= 6 ? '半日' : durLabel}解谜`
-    : '选几个你感兴趣的标签，AI 为你定制路线'
+  const activeGroup = groups.find(([name]) => name === category) ?? groups[0]
+  const theme = picked.map((t) => t.label).join('、')
+  const themeTooLong = Array.from(theme).length > 40
+  const tagsReady = picked.length >= MIN_TAGS && picked.length <= MAX_TAGS && !themeTooLong
+  const durLabel = DURATIONS.find((d) => d.hours === hours)?.label ?? hours + ' 小时'
+  const canNext = Boolean(meta.data && cityMeta) && (step !== 2 || tagsReady)
+  const ready = Boolean(cityMeta) && tagsReady
 
-  const canNext = step === 0 ? Boolean(cityName) : step === 1 ? picked.length >= MIN_TAGS : true
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' })
+    heading.current?.focus({ preventScroll: true })
+  }, [step, Boolean(meta.data), jobId])
+
+  const goToStep = (next: number) => {
+    setSubmitError(undefined)
+    setStep(next)
+  }
 
   const toggle = (t: ThemeTag) =>
     setPicked((prev) => (prev.some((p) => p.key === t.key) ? prev.filter((p) => p.key !== t.key) : prev.length >= MAX_TAGS ? prev : [...prev, t]))
 
   const generate = async () => {
-    if (!cityName) return
+    if (!cityName || !ready || submitting) return
     setSubmitting(true)
     setSubmitError(undefined)
     try {
       const { id } = await api.generate({
         city: cityName,
         region: region || undefined,
-        theme: picked.map((t) => t.label).join('、'),
+        theme,
         duration_hours: hours,
         team_size: team,
         pace,
@@ -132,194 +154,212 @@ export function Component() {
     }
   }
 
-  if (jobId) return <Generating key={jobId} jobId={jobId} onRetry={() => void generate()} onBack={() => setJobId(undefined)} onOpen={(id) => nav(`/a/${id}`)} />
+  if (jobId) return <Generating key={jobId} jobId={jobId} onRetry={() => void generate()} onBack={() => setJobId(undefined)} onOpen={(id) => nav('/a/' + id)} />
 
   return (
-    <Page bar white className="cr">
-      <NavBar title="AI 定制探险" onBack={step > 0 ? () => setStep(step - 1) : undefined} />
-      <div className="cr-steps">
-        {STEPS.map((s, i) => (
-          <div key={s} className="cr-steps__item" data-st={i < step ? 'done' : i === step ? 'on' : undefined}>
-            <span className="cr-steps__no">{i < step ? <CheckCircle size={18} weight="fill" /> : i + 1}</span>
-            <span className="cr-steps__label">{s}</span>
+    <Page white className={'cr cr-wizard cr-wizard--' + step}>
+      <header className="cr-header">
+        <div className="cr-header__inner">
+          <div className="cr-brand">
+            <span className="cr-brand__icon"><MagicWand size={24} weight="bold" aria-hidden="true" /></span>
+            <div><b>定制探索</b><small>为好奇心规划</small></div>
           </div>
-        ))}
-      </div>
-
-      {meta.error ? <ErrorState message={meta.error} hint="城市与标签没加载出来。" onRetry={meta.reload} /> : null}
-      {!meta.data && !meta.error ? (
-        <div className="k-pad" style={{ paddingTop: 16 }}>
-          <Skeleton count={3} height={110} />
+          <button type="button" className="cr-exit" aria-label="退出定制，返回首页" onClick={() => nav('/')}>
+            <X size={22} weight="bold" aria-hidden="true" />
+          </button>
         </div>
-      ) : null}
+      </header>
 
-      {meta.data && step === 0 ? (
-        <div className="cr-body">
-          <h2 className="cr-h">想在哪座城市探险？</h2>
-          <div className="cr-cities">
-            {cities.map((c) => (
-              <button key={c.name} type="button" className="cr-city" data-on={c.name === cityName || undefined} onClick={() => {
-                setCity(c.name)
-                setRegion('')
-              }}>
-                <Img src={c.image ?? c.regions.find((r) => r.image)?.image} w={170} h={110} className="cr-city__img">
-                  <span className="cr-city__name">{c.name}</span>
-                  <span className="cr-city__sub">{c.regions.length} 个片区 · {c.regions.reduce((s, r) => s + r.poi_count, 0)} 个点位</span>
-                  {c.name === cityName ? <CheckCircle className="cr-city__check" size={22} weight="fill" /> : null}
-                </Img>
-              </button>
-            ))}
-          </div>
-          <h2 className="cr-h">
-            选择片区 <small>可不选</small>
-          </h2>
-          <div className="cr-regions">
-            <button type="button" className="cr-region cr-region--any" data-on={region === '' || undefined} onClick={() => setRegion('')}>
-              <Sparkle size={26} weight="fill" />
-              <b>不限</b>
-              <span>AI 帮我选</span>
-            </button>
-            {cityMeta?.regions.map((r) => (
-              <button key={r.name} type="button" className="cr-region" data-on={region === r.name || undefined} onClick={() => setRegion(r.name)}>
-                <Img src={r.image} w={110} h={72} className="cr-region__img" />
-                <b className="k-ellipsis">{r.name}</b>
-                <span>{r.poi_count} 个点位</span>
-              </button>
-            ))}
-          </div>
+      <section className="cr-body" aria-labelledby="create-heading" key={step}>
+        <div className="cr-heading">
+          <p className="cr-eyebrow">{String(step + 1).padStart(2, '0')} · {STEPS[step].label}</p>
+          <h1 id="create-heading" className="cr-title" ref={heading} tabIndex={-1}>{STEPS[step].title}</h1>
+          {submitError ? <p className="cr-error" role="alert"><WarningCircle size={18} weight="bold" aria-hidden="true" />{submitError}</p> : <p className="cr-lead">{STEPS[step].sub}</p>}
         </div>
-      ) : null}
 
-      {meta.data && step === 1 ? (
-        <div className="cr-body">
-          <div className="cr-tagbar">
-            <div className="k-spread">
-              <h2 className="cr-h" style={{ margin: 0 }}>你对什么感兴趣？</h2>
-              <span className="cr-count" data-ok={picked.length >= MIN_TAGS || undefined}>
-                已选 <b className="k-num">{picked.length}</b>/{MAX_TAGS}
-              </span>
+        {meta.error ? <ErrorState message={meta.error} hint="城市与兴趣暂时没加载出来。" onRetry={meta.reload} /> : null}
+        {!meta.data && !meta.error ? <Skeleton count={2} height={150} /> : null}
+
+        {meta.data && step === 0 ? (
+          <div className="cr-options">
+            <div className="cr-cities" role="radiogroup" aria-label="探索城市">
+              {cities.map((c) => {
+                const selected = c.name === cityName
+                return (
+                  <label key={c.name} className="cr-city" data-on={selected || undefined}>
+                    <input className="cr-input" type="radio" name="city" value={c.name} checked={selected} onChange={() => {
+                      setCity(c.name)
+                      setRegion('')
+                    }} />
+                    <Img src={c.image ?? c.regions.find((r) => r.image)?.image} w={320} h={200} className="cr-city__img" />
+                    <span className="cr-city__body">
+                      <span><b>{c.name}</b><small>{c.regions.length} 个片区可探索</small></span>
+                      <span className="cr-radio" aria-hidden="true">{selected ? <Check size={16} weight="bold" /> : null}</span>
+                    </span>
+                  </label>
+                )
+              })}
             </div>
-            <p className="cr-preview k-ellipsis">{preview}</p>
-          </div>
-          {groups.map(([g, tags]) => (
-            <section key={g} className="cr-group">
-              <h3>{g}</h3>
-              <div className="cr-tags">
-                {tags.map((t) => {
-                  const on = picked.some((p) => p.key === t.key)
-                  return (
-                    <button
-                      key={t.key}
-                      type="button"
-                      className="cr-tag"
-                      data-on={on || undefined}
-                      disabled={!on && picked.length >= MAX_TAGS}
-                      onClick={() => toggle(t)}
-                    >
-                      {t.hot ? <Fire size={13} weight="fill" className="cr-tag__fire" /> : null}
-                      {t.label}
-                      {on ? <CheckCircle size={14} weight="fill" /> : null}
-                      {t.hot ? <i className="cr-tag__hot">热</i> : null}
-                    </button>
-                  )
-                })}
-              </div>
-            </section>
-          ))}
-          <p className="cr-tip k-muted">至少选 {MIN_TAGS} 个、最多 {MAX_TAGS} 个，标签越具体路线越贴题。</p>
-        </div>
-      ) : null}
 
-      {meta.data && step === 2 ? (
-        <div className="cr-body">
-          <h2 className="cr-h">玩多久？</h2>
-          <div className="cr-seg">
-            {DURATIONS.map((d) => (
-              <button key={d.hours} type="button" data-on={hours === d.hours || undefined} onClick={() => setHours(d.hours)}>
-                <b>{d.label}</b>
-                <span>{d.sub}</span>
-              </button>
-            ))}
-          </div>
-          <div className="cr-row">
-            <div>
-              <h2 className="cr-h" style={{ margin: 0 }}>几个人？</h2>
-              <span className="k-muted" style={{ fontSize: 12 }}>组队可分工解谜，最多 8 人</span>
+            <div className="cr-note">
+              <MapPin size={22} weight="bold" aria-hidden="true" />
+              <span>从真实街巷出发，用一路的谜题发现城市。</span>
             </div>
-            <Stepper value={team} min={1} max={8} unit="人" onChange={setTeam} />
-          </div>
-          <h2 className="cr-h">走路节奏</h2>
-          <div className="cr-paces">
-            {PACES.map((p) => (
-              <button key={p.key} type="button" className="cr-pace" data-on={pace === p.key || undefined} onClick={() => setPace(p.key)}>
-                <p.icon className="cr-pace__icon" size={28} weight="duotone" color={p.color} />
-                <b>{p.label}</b>
-                <span>{p.sub}</span>
-              </button>
-            ))}
-          </div>
-        </div>
-      ) : null}
-
-      {meta.data && step === 3 ? (
-        <div className="cr-body">
-          <div className="cr-confirm">
-            <Img src={cityMeta?.regions.find((r) => r.name === region)?.image ?? cityMeta?.image} w={358} h={130} className="cr-confirm__img">
-              <div className="cr-confirm__cap">
-                <Tag tone="glass">AI 定制</Tag>
-                <div className="cr-confirm__title">{preview}</div>
-              </div>
-            </Img>
-            <dl className="cr-sum">
-              <div>
-                <dt><MapPin size={15} /> 城市片区</dt>
-                <dd>{cityName} · {region || 'AI 帮我选'}</dd>
-              </div>
-              <div>
-                <dt><Sparkle size={15} /> 兴趣标签</dt>
-                <dd className="cr-sum__tags">
-                  {picked.map((t) => (
-                    <Tag key={t.key} tone="brand">{t.label}</Tag>
-                  ))}
-                </dd>
-              </div>
-              <div>
-                <dt><Clock size={15} /> 时长</dt>
-                <dd>{durLabel}</dd>
-              </div>
-              <div>
-                <dt><Users size={15} /> 人数</dt>
-                <dd>{team} 人</dd>
-              </div>
-              <div>
-                <dt><PersonSimpleWalk size={15} /> 节奏</dt>
-                <dd>{PACE_LABEL[pace]}</dd>
-              </div>
-            </dl>
-          </div>
-          <p className="cr-tip k-muted">AI 会实时检索真实地点、规划步行路线、出题并做 17 项质量校验，通常 10–20 秒。</p>
-          {submitError ? <p className="cr-error"><WarningCircle size={14} weight="fill" /> {submitError}</p> : null}
-        </div>
-      ) : null}
-
-      <div className="k-bar">
-        {step > 0 ? (
-          <div className="k-bar__side">
-            <Button variant="secondary" onClick={() => setStep(step - 1)}>上一步</Button>
           </div>
         ) : null}
-        <div className="k-bar__main">
-          {step < 3 ? (
-            <Button disabled={!canNext} onClick={() => setStep(step + 1)}>
-              {step === 1 && picked.length < MIN_TAGS ? `再选 ${MIN_TAGS - picked.length} 个标签` : '下一步'}
+
+        {meta.data && step === 1 ? (
+          <div className="cr-options">
+            <fieldset className="cr-fieldset cr-fieldset--first">
+              <legend className="cr-field-title">{cityName}<small>片区偏好</small></legend>
+              <div className="cr-regions">
+                {[{ name: '', label: '帮我选' }, ...(cityMeta?.regions ?? []).map((r) => ({ name: r.name, label: r.name }))].map((r) => (
+                  <label key={r.name} className="cr-region" data-on={region === r.name || undefined}>
+                    <input className="cr-input" type="radio" name="region" value={r.name} checked={region === r.name} onChange={() => setRegion(r.name)} />
+                    {r.name === '' ? <Sparkle size={16} weight="bold" aria-hidden="true" /> : null}
+                    {r.label}
+                    {region === r.name ? <Check size={14} weight="bold" aria-hidden="true" /> : null}
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          </div>
+        ) : null}
+
+        {meta.data && step === 2 ? (
+          <div className="cr-options">
+            <div className="cr-interest-toolbar">
+              <div className="cr-categories" role="group" aria-label="兴趣分类">
+                {groups.map(([name]) => (
+                  <button key={name} type="button" data-on={!showPicked && activeGroup?.[0] === name || undefined} aria-pressed={!showPicked && activeGroup?.[0] === name} onClick={() => { setCategory(name); setShowPicked(false) }}>
+                    {name}
+                  </button>
+                ))}
+              </div>
+              <button type="button" className="cr-selection-toggle" data-on={showPicked || undefined} aria-pressed={showPicked} aria-label={'查看已选兴趣，共 ' + picked.length + ' 个'} onClick={() => setShowPicked(!showPicked)}>已选 {picked.length}</button>
+            </div>
+            {showPicked ? (
+              <div className="cr-selected-panel" role="group" aria-label="已选兴趣，点一下可移除">
+                {picked.length ? <div className="cr-picked__list">
+                  {picked.map((t) => (
+                    <button type="button" key={t.key} aria-label={'移除' + t.label} onClick={() => toggle(t)}>
+                      {t.label}<X size={14} weight="bold" aria-hidden="true" />
+                    </button>
+                  ))}
+                </div> : <p className="cr-tip">还没有选择兴趣，点击分类开始挑选。</p>}
+              </div>
+            ) : (
+              <div className="cr-interest-panel" role="group" aria-label={activeGroup?.[0] ?? '兴趣选项'}>
+                <div className="cr-tags">
+                  {activeGroup?.[1].map((t) => {
+                    const selected = picked.some((p) => p.key === t.key)
+                    const disabled = !selected && picked.length >= MAX_TAGS
+                    return (
+                      <label key={t.key} className="cr-tag" data-on={selected || undefined} data-disabled={disabled || undefined}>
+                        <input className="cr-input" type="checkbox" checked={selected} disabled={disabled} onChange={() => toggle(t)} />
+                        <span>{t.label}</span>
+                        <span className="cr-checkbox" aria-hidden="true">{selected ? <Check size={15} weight="bold" /> : null}</span>
+                      </label>
+                    )
+                  })}
+                </div>
+              </div>
+            )}
+            <div className="cr-interest-status" aria-live="polite">
+              <span className="cr-count" data-ok={tagsReady || undefined}>{picked.length} / {MAX_TAGS}</span>
+              <p className={themeTooLong ? 'cr-error' : 'cr-tip'} role={themeTooLong ? 'alert' : undefined}>
+                {themeTooLong ? '组合过长，请移除一个兴趣。' : showPicked ? '点选兴趣可移除，切换分类继续挑选。' : picked.length < MIN_TAGS ? '还差 ' + (MIN_TAGS - picked.length) + ' 个，可以跨分类选择。' : picked.length === MAX_TAGS ? '已选满，点「已选」可调整。' : '可以跨分类，再添几个兴趣。'}
+              </p>
+            </div>
+          </div>
+        ) : null}
+
+        {meta.data && step === 3 ? (
+          <div className="cr-options">
+            <fieldset className="cr-fieldset cr-fieldset--first">
+              <legend className="cr-field-title">准备留多少时间？</legend>
+              <div className="cr-seg">
+                {DURATIONS.map((d) => (
+                  <label key={d.hours} data-on={hours === d.hours || undefined}>
+                    <input className="cr-input" type="radio" name="duration" value={d.hours} checked={hours === d.hours} onChange={() => setHours(d.hours)} />
+                    <b>{d.label}</b><small>{d.sub}</small>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+            <div className="cr-party">
+              <div>
+                <h2 id="party-label" className="cr-field-title">几个人同行？</h2>
+                <p className="cr-field-hint">包括自己，1–8 人</p>
+              </div>
+              <span className="cr-stepper" role="group" aria-labelledby="party-label">
+                <Stepper value={team} min={1} max={8} onChange={setTeam} />
+              </span>
+            </div>
+          </div>
+        ) : null}
+
+        {meta.data && step === 4 ? (
+          <div className="cr-options">
+            <div className="cr-paces" role="radiogroup" aria-label="探索步调">
+              {PACES.map((p) => (
+                <label key={p.key} className="cr-pace" data-on={pace === p.key || undefined}>
+                  <input className="cr-input" type="radio" name="pace" value={p.key} checked={pace === p.key} onChange={() => setPace(p.key)} />
+                  <p.icon size={26} weight="bold" aria-hidden="true" />
+                  <span className="cr-pace__copy"><b>{p.label}</b><small>{p.sub}</small></span>
+                  <span className="cr-radio" aria-hidden="true">{pace === p.key ? <Check size={16} weight="bold" /> : null}</span>
+                </label>
+              ))}
+            </div>
+          </div>
+        ) : null}
+
+        {meta.data && step === LAST_STEP ? (
+          <div className="cr-options">
+            <div className="cr-summary">
+              <button type="button" className="cr-summary__row" onClick={() => goToStep(0)} aria-label={'修改目的地：' + cityName + '，' + (region || '按兴趣安排片区')}>
+                <MapPin size={22} weight="bold" aria-hidden="true" />
+                <span><small>目的地</small><b>{cityName} · {region || '按兴趣安排片区'}</b></span>
+                <PencilSimple size={18} weight="bold" aria-hidden="true" />
+              </button>
+              <button type="button" className="cr-summary__row" onClick={() => goToStep(2)} aria-label={'修改兴趣：' + theme}>
+                <Sparkle size={22} weight="bold" aria-hidden="true" />
+                <span><small>想发现</small><b>{theme}</b></span>
+                <PencilSimple size={18} weight="bold" aria-hidden="true" />
+              </button>
+              <button type="button" className="cr-summary__row" onClick={() => goToStep(3)} aria-label={'修改时间与同行：' + durLabel + '，' + team + ' 人'}>
+                <Clock size={22} weight="bold" aria-hidden="true" />
+                <span><small>时间与同行</small><b>{durLabel} · {team} 人同行</b></span>
+                <PencilSimple size={18} weight="bold" aria-hidden="true" />
+              </button>
+              <button type="button" className="cr-summary__row" onClick={() => goToStep(4)} aria-label={'修改步调：' + PACE_LABEL[pace]}>
+                <PersonSimpleWalk size={22} weight="bold" aria-hidden="true" />
+                <span><small>探索步调</small><b>{PACE_LABEL[pace]}</b></span>
+                <PencilSimple size={18} weight="bold" aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+        ) : null}
+      </section>
+
+      <footer className="cr-footer">
+        <div className="cr-footer__inner">
+          <ol className="cr-progress" aria-label="定制进度">
+            {STEPS.map((s, i) => (
+              <li key={s.label} data-st={i < step ? 'done' : i === step ? 'on' : undefined} aria-current={i === step ? 'step' : undefined} aria-label={'第 ' + (i + 1) + ' 步：' + s.label}>
+                <span />
+              </li>
+            ))}
+          </ol>
+          <div className="cr-actions">
+            {step > 0 ? <button type="button" className="cr-back" disabled={submitting} onClick={() => goToStep(step - 1)}><ArrowLeft size={20} weight="bold" aria-hidden="true" />上一步</button> : null}
+            <Button className="cr-next" disabled={step < LAST_STEP ? !canNext : !ready} busy={submitting} onClick={step < LAST_STEP ? () => goToStep(step + 1) : () => void generate()}>
+              {submitting ? '正在提交' : step === LAST_STEP ? '生成路线' : step === 2 && picked.length < MIN_TAGS ? '再选 ' + (MIN_TAGS - picked.length) + ' 个兴趣' : '下一步'}
+              {!submitting ? <ArrowRight size={20} weight="bold" aria-hidden="true" /> : null}
             </Button>
-          ) : (
-            <Button variant="warm" busy={submitting} onClick={() => void generate()}>
-              <Sparkle size={18} weight="fill" /> {submitting ? '正在提交…' : 'AI 生成'}
-            </Button>
-          )}
+          </div>
         </div>
-      </div>
+      </footer>
     </Page>
   )
 }
@@ -376,7 +416,7 @@ function Generating({ jobId, onRetry, onBack, onOpen }: { jobId: string; onRetry
   const done = STAGES.filter((s) => latest[s.key] && (s.key !== lastStage || finished)).length
 
   return (
-    <Page bar className="cr">
+    <Page bar white className="cr cr-generating">
       <NavBar title="AI 正在定制" onBack={onBack} />
       <div className="cr-gen-head">
         <div className="cr-gen-head__orb" data-busy={!finished && !failed ? '' : undefined}>
@@ -453,7 +493,7 @@ function Generating({ jobId, onRetry, onBack, onOpen }: { jobId: string; onRetry
       <div className="k-bar">
         <div className="k-bar__main">
           {adventure ? (
-            <Button variant="warm" onClick={() => onOpen(adventure.id)}>查看详情</Button>
+            <Button onClick={() => onOpen(adventure.id)}>查看详情</Button>
           ) : failed || loadError ? (
             <Button onClick={onRetry}>重新生成</Button>
           ) : (

@@ -1,6 +1,6 @@
-import { ArrowRight, ArrowsIn, ArrowsOut, Bell, CalendarStar, MagicWand, MagnifyingGlass, Play, Sparkle, Trophy, UsersThree, X } from '@phosphor-icons/react'
+import { ArrowRight, Bell, CalendarStar, House, MagicWand, MagnifyingGlass, MapTrifold, Trophy, UsersThree, X } from '@phosphor-icons/react'
 import type { Map as MlMap } from 'maplibre-gl'
-import { useEffect, useMemo, useRef, useState, type PointerEvent } from 'react'
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { api } from '../api/client'
 import type { MapPOI } from '../api/types'
@@ -13,7 +13,7 @@ import { useAsync } from '../lib/useAsync'
 import './shell.css'
 
 /** 收起后卡片露出的高度 */
-const PEEK = 120
+const PEEK = 84
 /** 下拉 / 上拉超过这个距离才切换，避免误触 */
 const PULL = 80
 const NO_LINES: MapLine[] = []
@@ -39,18 +39,20 @@ export function Component() {
   const [last] = useState(lastSession.get)
   const pois = useAsync(() => api.pois(city), [city])
   const me = useAsync(() => api.me(), [])
-  const events = useAsync(() => api.events({ city }), [city])
   const resume = useAsync(() => (last ? api.play(last.sid) : Promise.resolve(undefined)), [last?.sid])
 
   const [shift, setShift] = useState(0)
   const [drag, setDrag] = useState<number>()
   const [poi, setPoi] = useState<MapPOI>()
-  const [solid, setSolid] = useState(false)
   const scroller = useRef<HTMLDivElement>(null)
   const sheet = useRef<HTMLDivElement>(null)
   const map = useRef<MlMap>(null)
   const grab = useRef<{ y: number; captured: boolean }>(null)
+  const dragRange = useRef(1)
   const collapsed = shift > 0
+  // 顶栏跟随首页面板的位置：首页是圆钮，面板下移露出地图时才展开。
+  const headerOpen = Math.min(1, Math.max(0, (shift + (drag ?? 0)) / Math.max(1, collapsed ? shift : dragRange.current)))
+  const headerCompact = headerOpen === 0
 
   useEffect(() => {
     if (map.current) setGestures(map.current, collapsed)
@@ -62,11 +64,12 @@ export function Component() {
         id: p.id,
         lng: p.lng,
         lat: p.lat,
-        state: 'poi' as const,
-        label: collapsed ? p.name : undefined,
+        ariaLabel: p.name,
+        state: collapsed && poi?.id === p.id ? 'current' as const : 'poi' as const,
+        label: collapsed && poi?.id === p.id ? p.name : undefined,
         onClick: collapsed ? () => setPoi(p) : undefined,
       })),
-    [pois.data, collapsed],
+    [pois.data, collapsed, poi?.id],
   )
 
   const collapse = () => {
@@ -83,8 +86,13 @@ export function Component() {
     setPoi(undefined)
   }
 
-  // 按下时不抢指针，移动超过 6px 才捕获：否则把手区里的按钮收不到 click
+  // 保留按钮点击；手柄先捕获指针，快速拖出窄区域时也能持续跟手。
   const onDown = (e: PointerEvent<HTMLDivElement>) => {
+    if ((e.target as Element).closest('button, a')) return
+    const sc = scroller.current
+    const sh = sheet.current
+    if (sc && sh) dragRange.current = Math.max(1, sc.clientHeight - PEEK - sh.offsetTop)
+    e.currentTarget.setPointerCapture(e.pointerId)
     grab.current = { y: e.clientY, captured: false }
   }
   const onMove = (e: PointerEvent<HTMLDivElement>) => {
@@ -93,7 +101,6 @@ export function Component() {
     const dy = e.clientY - g.y
     if (!g.captured) {
       if (Math.abs(dy) < 6) return
-      e.currentTarget.setPointerCapture(e.pointerId)
       g.captured = true
     }
     setDrag(collapsed ? Math.min(0, dy) : Math.max(0, dy))
@@ -112,7 +119,6 @@ export function Component() {
   const t = me.data?.totals
   const s = resume.data?.session
   const going = s && !s.finished_at ? { solved: s.solved_nodes.length, total: resume.data!.adventure.nodes.length } : undefined
-  const openEvents = (events.data ?? []).filter((e) => e.status !== 'ended').length
   const timeline = me.data?.timeline ?? []
 
   return (
@@ -123,6 +129,7 @@ export function Component() {
           markers={markers}
           lines={NO_LINES}
           interactive={false}
+          fitKey={`${city}:${collapsed ? 'map' : 'home'}:${markers.length}`}
           padding={collapsed ? { top: 120, bottom: PEEK + 90, left: 40, right: 40 } : { top: 80, bottom: 420, left: 30, right: 30 }}
           onReady={(m) => {
             map.current = m
@@ -131,24 +138,32 @@ export function Component() {
         />
       </div>
 
-      <header className="hm-top" data-solid={(solid && !collapsed) || undefined}>
-        <CityPicker
-          city={city}
-          tone="glass"
-          onChange={(c) => {
-            setCity(c)
-            lastCity.set(c)
-            setPoi(undefined)
-          }}
-        />
-        <button type="button" className="hm-search" onClick={() => nav('/community')}>
-          <MagnifyingGlass size={16} />
-          <span className="k-ellipsis">搜索外滩、Citywalk 路线、攻略</span>
+      <header
+        className="hm-top"
+        data-compact={headerCompact || undefined}
+        data-drag={drag !== undefined || undefined}
+        style={{ '--header-collapse': 1 - headerOpen } as CSSProperties}
+      >
+        <div className="hm-top__side hm-top__city" inert={headerCompact} aria-hidden={headerCompact || undefined}>
+          <CityPicker
+            city={city}
+            tone="glass"
+            onChange={(c) => {
+              setCity(c)
+              lastCity.set(c)
+              setPoi(undefined)
+            }}
+          />
+        </div>
+        <button type="button" className="hm-search" aria-label="搜索城市、路线与攻略" onClick={() => nav('/community')}>
+          <MagnifyingGlass size={20} />
+          <span className="hm-search__text" aria-hidden="true">寻找下一站灵感</span>
         </button>
-        <button type="button" className="hm-bell" aria-label="消息" onClick={() => toast('暂时没有新消息')}>
-          <Bell size={20} />
-          <i />
-        </button>
+        <div className="hm-top__side" inert={headerCompact} aria-hidden={headerCompact || undefined}>
+          <button type="button" className="hm-bell" aria-label="消息" onClick={() => toast('暂时没有新消息')}>
+            <Bell size={20} />
+          </button>
+        </div>
       </header>
 
       <div
@@ -156,12 +171,11 @@ export function Component() {
         className="hm-scroll"
         data-drag={drag !== undefined || undefined}
         style={{ transform: `translateY(${shift + (drag ?? 0)}px)` }}
-        onScroll={(e) => setSolid(e.currentTarget.scrollTop > 140)}
       >
         <div className="hm-hero">
           <OfflineBanner />
-          <h1 className="hm-greet">{greet}，城市漫游家</h1>
-          <p className="hm-greet-sub">今天想去哪里解谜？</p>
+          <h1 className="hm-greet">走一条不一样的路</h1>
+          <p className="hm-greet-sub">{greet}，去发现城市藏起来的故事。</p>
         </div>
 
         <div ref={sheet} className="hm-sheet">
@@ -170,83 +184,94 @@ export function Component() {
             <div className="hm-grab__row">
               <span className="hm-grab__hint">
                 {collapsed
-                  ? `地图模式 · ${city} ${pois.data?.length ?? 0} 个探索点，点一点看详情`
+                  ? `${city} · ${pois.data?.length ?? 0} 个探索点`
                   : pois.data?.length
-                    ? `${city}已收录 ${pois.data.length} 个可解谜地点`
+                    ? `${pois.data.length} 个地点待探索`
                     : '下拉浏览城市地图'}
               </span>
               {collapsed ? (
                 <button type="button" className="hm-grab__btn" onClick={expand}>
-                  <ArrowsIn size={14} weight="bold" />
-                  收起
+                  <span className="hm-grab__pill">
+                    <House size={18} weight="bold" aria-hidden="true" />
+                    返回首页
+                  </span>
                 </button>
               ) : (
-                <button type="button" className="hm-grab__btn" onClick={collapse}>
-                  <ArrowsOut size={14} weight="bold" />
-                  展开地图
+                <button type="button" className="hm-grab__btn" aria-label="展开城市地图" onClick={collapse}>
+                  <span className="hm-grab__pill">
+                    <MapTrifold size={18} weight="bold" aria-hidden="true" />
+                    地图
+                  </span>
                 </button>
               )}
             </div>
           </div>
 
           <Link to="/create" className="hm-create">
-            <span className="hm-create__glow" />
-            <span className="hm-create__icon">
-              <MagicWand size={30} weight="duotone" />
-              <Sparkle size={14} weight="fill" className="hm-create__spark" />
-            </span>
             <span className="hm-create__main">
-              <b>创建新探险</b>
-              <small>AI 10 秒生成专属路线与谜题</small>
-              <span className="hm-create__chips">
-                <em>选城市</em>
-                <em>挑主题</em>
-                <em>一键开玩</em>
-              </span>
+              <span className="hm-create__eyebrow"><MagicWand size={15} /> AI 定制</span>
+              <b>换个方式逛城市</b>
+              <small>选城市，定主题，开启探索</small>
+              <span className="hm-create__action">开始探索 <ArrowRight size={18} weight="bold" /></span>
             </span>
-            <span className="hm-create__go">
-              <ArrowRight size={18} weight="bold" />
-            </span>
+            <svg className="hm-create__art" viewBox="0 0 150 160" fill="none" aria-hidden="true" focusable="false">
+              <ellipse cx="82" cy="139" rx="52" ry="9" fill="#162C8F" fillOpacity=".23" />
+              <path d="M15 47 55 32 97 44 134 28 134 117 96 134 55 121 15 136Z" fill="#F2F5FF" />
+              <path d="m55 32 42 12v90l-42-13Z" fill="#C7D5FA" />
+              <path d="m97 44 37-16v89l-38 17Z" fill="#E3EAFE" />
+              <path d="m26 73 29-12 42 13 26-12M27 112l28-11 42 13 26-12M38 44v82m77-89v87" stroke="#A0B9EE" strokeWidth="2" />
+              <path d="M31 110c-8-26 37-24 44-44 8-20 34 16 40-8" stroke="#3567DB" strokeWidth="3.5" strokeLinecap="round" strokeDasharray="3 7" />
+              <circle cx="31" cy="110" r="7" fill="#3669DE" stroke="white" strokeWidth="3" />
+              <path d="M116 17c-13 0-22 9-22 21 0 17 22 35 22 35s22-18 22-35c0-12-9-21-22-21Z" fill="#203CA4" />
+              <circle cx="116" cy="38" r="8" fill="white" />
+              <path d="m40 15 2 6 6 2-6 2-2 6-2-6-6-2 6-2Z" fill="#D7E2FF" />
+            </svg>
           </Link>
 
           <div className="hm-quick">
-            {going && last ? (
-              <Link to={`/play/${last.sid}`} className="hm-quick__item">
-                <span className="hm-quick__icon" style={{ background: 'var(--grad-warm)' }}>
-                  <Play size={18} weight="fill" />
-                </span>
-                <b>继续探险</b>
-                <small className="k-ellipsis">
-                  已解 {going.solved}/{going.total} · {last.title}
-                </small>
-                <span className="hm-quick__bar">
-                  <i style={{ width: `${(going.solved / Math.max(1, going.total)) * 100}%` }} />
-                </span>
-              </Link>
-            ) : (
-              <Link to="/lobby" className="hm-quick__item">
-                <span className="hm-quick__icon" style={{ background: 'var(--grad-warm)' }}>
-                  <UsersThree size={18} weight="fill" />
-                </span>
-                <b>组队加入</b>
-                <small>和朋友同图同步</small>
-              </Link>
-            )}
+            <Link to="/lobby" className="hm-quick__item">
+              <span className="hm-quick__icon">
+                <UsersThree size={32} weight="bold" aria-hidden="true" />
+              </span>
+              <b>组队同乐</b>
+            </Link>
             <Link to="/events" className="hm-quick__item">
-              <span className="hm-quick__icon" style={{ background: 'linear-gradient(135deg,#34D399,#12B76A)' }}>
-                <CalendarStar size={18} weight="fill" />
+              <span className="hm-quick__icon">
+                <CalendarStar size={32} weight="bold" aria-hidden="true" />
               </span>
               <b>附近活动</b>
-              <small>{openEvents ? `${openEvents} 场报名中` : '定向赛 · Citywalk'}</small>
             </Link>
             <Link to="/ranks" className="hm-quick__item">
-              <span className="hm-quick__icon" style={{ background: 'var(--grad-gold)' }}>
-                <Trophy size={18} weight="fill" />
+              <span className="hm-quick__icon">
+                <Trophy size={32} weight="bold" aria-hidden="true" />
               </span>
               <b>排行榜</b>
-              <small>人气 · 口碑 · 疾风</small>
             </Link>
           </div>
+
+          {going && last ? (
+            <section className="hm-resume-section" aria-labelledby="resume-title">
+              <div className="hm-section-head">
+                <h2 id="resume-title">继续你的探索</h2>
+                <span className="hm-status">进行中</span>
+              </div>
+              <Link to={`/play/${last.sid}`} className="hm-resume" aria-label={`继续探险：${last.title}`}>
+                <Img src={resume.data?.adventure.cover} w={480} h={240} className="hm-resume__cover">
+                  <span className="hm-resume__place">{resume.data?.adventure.city} · {resume.data?.adventure.region}</span>
+                  <span className="hm-resume__progress">已解 {going.solved} / {going.total}</span>
+                </Img>
+                <span className="hm-resume__body">
+                  <span className="hm-resume__main">
+                    <b>{last.title}</b>
+                    <span className="hm-resume__bar" aria-hidden="true">
+                      <i style={{ width: `${(Math.min(going.solved, going.total) / Math.max(1, going.total)) * 100}%` }} />
+                    </span>
+                  </span>
+                  <span className="hm-resume__action">继续探险 <ArrowRight size={19} weight="bold" /></span>
+                </span>
+              </Link>
+            </section>
+          ) : null}
 
           <section className="hm-foot">
             <div className="hm-foot__head">
