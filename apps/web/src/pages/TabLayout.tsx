@@ -1,6 +1,6 @@
-import { CalendarStar, ChatsCircle, House, Plus, UserCircle } from '@phosphor-icons/react'
+import { CalendarStar, ChatsCircle, House, UserCircle } from '@phosphor-icons/react'
 import { useEffect } from 'react'
-import { Link, NavLink, Outlet } from 'react-router'
+import { NavLink, Outlet } from 'react-router'
 
 const TABS = [
   { to: '/', label: '首页', icon: House, end: true },
@@ -9,20 +9,13 @@ const TABS = [
   { to: '/me', label: '我的', icon: UserCircle, end: false },
 ]
 
-/** 一级导航：四个 tab + 居中的「创建探险」悬浮键（与吸底行动条互斥） */
+/** 一级导航：四个入口等宽排列。 */
 export function Component() {
-  const [a, b, c, d] = TABS
   return (
     <>
       <Outlet />
       <nav className="k-tabbar" aria-label="主导航">
-        {[a, b].map((t) => (
-          <Tab key={t.to} {...t} />
-        ))}
-        <Link to="/create" className="k-tabbar__fab" aria-label="创建新探险" title="创建新探险">
-          <Plus size={28} weight="bold" aria-hidden="true" />
-        </Link>
-        {[c, d].map((t) => (
+        {TABS.map((t) => (
           <Tab key={t.to} {...t} />
         ))}
       </nav>

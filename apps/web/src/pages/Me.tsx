@@ -1,5 +1,7 @@
 import {
-  CalendarCheck, CaretRight, ChatCircleDots, Medal, NotePencil, PencilSimple, SealPercent, Star, Ticket, Megaphone,
+  BookOpen, Buildings, CalendarCheck, CaretRight, ChatCircleDots, Clock, Compass, FlagCheckered,
+  Footprints as FootprintsIcon, MapPin, MapTrifold, Medal, MoonStars, NotePencil, Path, PencilSimple,
+  SealPercent, Star, Sun, Ticket, Megaphone, UsersThree,
 } from '@phosphor-icons/react'
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router'
@@ -22,6 +24,16 @@ const SETTING_ROWS: { key: keyof Settings; title: string; desc: string; invert?:
 ]
 
 type Badge = Profile['badges'][number]
+const BADGE_ICONS: Record<string, typeof Medal> = {
+  first_seal: Medal, no_hint: Compass, night_owl: MoonStars, nonlinear: MapTrifold,
+  genesis: BookOpen, party: UsersThree, ten_km: FootprintsIcon, two_cities: Buildings,
+}
+const SETTING_ICONS = { stronglight: Sun, skipUnfold: MapTrifold, watermarkGps: MapPin }
+
+function BadgeIcon({ badge, size = 24 }: { badge: Badge; size?: number }) {
+  const Icon = BADGE_ICONS[badge.key] ?? Medal
+  return <Icon size={size} weight="bold" aria-hidden="true" />
+}
 
 export function Component() {
   const me = useAsync(() => api.me(), [])
@@ -41,25 +53,22 @@ export function Component() {
   const timeline = me.data?.timeline ?? []
 
   return (
-    <Page tab>
+    <Page tab white className="me-page">
       <OfflineBanner text="档案来自本机记录，离线也能看。" />
       <header className="me-head">
         <div className="me-head__row">
-          <Avatar src={u?.avatar} name={u?.name ?? '探'} size={64} />
+          <Avatar src={u?.avatar} name={u?.name ?? '探'} size={56} />
           <div className="me-head__main">
             <b className="me-head__name">{u?.name ?? '城市漫游家'}</b>
-            <span className="me-head__tags">
-              <Tag tone="gold" solid>
-                Lv.{u?.level ?? 1}
-              </Tag>
-              {u?.title ? <Tag tone="glass">{u.title}</Tag> : null}
-              {u?.city ? <Tag tone="glass">{u.city}</Tag> : null}
-            </span>
+            {u?.city ? <span className="me-head__city"><MapPin size={14} weight="bold" aria-hidden="true" />{u.city}</span> : null}
           </div>
-          <button type="button" className="me-edit" onClick={() => toast('演示环境暂未开放资料编辑')}>
-            <PencilSimple size={12} weight="bold" />
-            编辑资料
+          <button type="button" className="me-edit" aria-label="编辑资料" title="编辑资料" onClick={() => toast('演示环境暂未开放资料编辑')}>
+            <PencilSimple size={22} weight="bold" aria-hidden="true" />
           </button>
+        </div>
+        <div className="me-head__tags">
+          <span className="me-head__level"><Medal size={14} weight="bold" aria-hidden="true" />Lv.{u?.level ?? 1}</span>
+          {u?.title ? <span className="me-head__title">{u.title}</span> : null}
         </div>
         <p className="me-bio">{u?.bio || '走过的街道都会留在这里。'}</p>
         <div className="me-social">
@@ -76,11 +85,11 @@ export function Component() {
       </header>
 
       <div className="me-data k-card">
-        <Stat value={t?.adventures ?? '-'} label="场次" />
-        <Stat value={t?.finished ?? '-'} label="完赛" />
-        <Stat value={t ? t.km.toFixed(1) : '-'} unit="km" label="里程" />
-        <Stat value={t ? t.hours.toFixed(1) : '-'} unit="h" label="时长" />
-        <Stat value={t?.points ?? '-'} label="积分" />
+        <div className="me-metric"><Compass size={18} weight="bold" aria-hidden="true" /><Stat value={t?.adventures ?? '-'} label="场次" /></div>
+        <div className="me-metric"><FlagCheckered size={18} weight="bold" aria-hidden="true" /><Stat value={t?.finished ?? '-'} label="完赛" /></div>
+        <div className="me-metric"><Path size={18} weight="bold" aria-hidden="true" /><Stat value={t ? t.km.toFixed(1) : '-'} label="里程 km" /></div>
+        <div className="me-metric"><Clock size={18} weight="bold" aria-hidden="true" /><Stat value={t ? t.hours.toFixed(1) : '-'} label="时长 h" /></div>
+        <div className="me-metric"><Star size={18} weight="bold" aria-hidden="true" /><Stat value={t?.points ?? '-'} label="积分" /></div>
       </div>
 
       <div className="me-tools k-card">
@@ -88,16 +97,16 @@ export function Component() {
           cols={3}
           items={[
             {
-              icon: <Ticket size={22} weight="fill" />,
+              icon: <Ticket size={28} weight="bold" aria-hidden="true" />,
               label: '我的报名',
               badge: enrolls.length ? String(enrolls.length) : undefined,
               onClick: () => document.getElementById('me-enroll')?.scrollIntoView({ behavior: 'smooth', block: 'start' }),
             },
-            { icon: <Megaphone size={22} weight="fill" />, label: '我发布的活动', color: 'var(--grad-warm)', onClick: () => setList('events') },
-            { icon: <NotePencil size={22} weight="fill" />, label: '我的笔记', color: 'linear-gradient(135deg,#FF7AA8,#F5483B)', onClick: () => setList('posts') },
-            { icon: <Star size={22} weight="fill" />, label: '收藏', color: 'var(--grad-gold)', onClick: () => toast('演示环境暂未开放收藏夹') },
-            { icon: <SealPercent size={22} weight="fill" />, label: '优惠券', color: 'linear-gradient(135deg,#FF8A3D,#FF5A4E)', badge: '3张', onClick: () => toast('演示环境暂未开放优惠券') },
-            { icon: <ChatCircleDots size={22} weight="fill" />, label: '客服', color: 'linear-gradient(135deg,#34D399,#12B76A)', onClick: () => toast('演示环境暂未开放在线客服') },
+            { icon: <Megaphone size={28} weight="bold" aria-hidden="true" />, label: '我发布的活动', onClick: () => setList('events') },
+            { icon: <NotePencil size={28} weight="bold" aria-hidden="true" />, label: '我的笔记', onClick: () => setList('posts') },
+            { icon: <Star size={28} weight="bold" aria-hidden="true" />, label: '收藏', onClick: () => toast('演示环境暂未开放收藏夹') },
+            { icon: <SealPercent size={28} weight="bold" aria-hidden="true" />, label: '优惠券', badge: '3张', onClick: () => toast('演示环境暂未开放优惠券') },
+            { icon: <ChatCircleDots size={28} weight="bold" aria-hidden="true" />, label: '客服', onClick: () => toast('演示环境暂未开放在线客服') },
           ]}
         />
       </div>
@@ -110,11 +119,11 @@ export function Component() {
         ) : (
           <div className="me-badges k-card">
             {(me.data?.badges ?? []).map((b) => (
-              <button key={b.key} type="button" className="me-badge" data-on={b.earned || undefined} onClick={() => setBadge(b)}>
+              <button key={b.key} type="button" className="me-badge" data-on={b.earned || undefined} aria-label={`${b.title}，${b.earned ? '已获得' : '未获得'}`} onClick={() => setBadge(b)}>
                 <span className="me-badge__icon">
-                  <Medal size={24} weight={b.earned ? 'fill' : 'duotone'} />
+                  <BadgeIcon badge={b} />
                 </span>
-                <span className="k-ellipsis">{b.title}</span>
+                <span>{b.title}</span>
               </button>
             ))}
           </div>
@@ -152,12 +161,12 @@ export function Component() {
         {enrolls.length === 0 ? (
           <div className="k-card">
             <EmptyState
-              mark={<CalendarCheck size={36} weight="duotone" />}
+              mark={<CalendarCheck size={36} weight="bold" aria-hidden="true" />}
               title="还没有报名活动"
               hint="同城的定向赛、Citywalk 都在活动频道。"
               action={
                 <Link to="/events" style={{ textDecoration: 'none' }}>
-                  <Button size="m" variant="warm">
+                  <Button size="m">
                     去看看活动
                   </Button>
                 </Link>
@@ -178,7 +187,7 @@ export function Component() {
                     {en.count} 人 · 核销码 <b className="k-num">{en.code}</b>
                   </small>
                 </span>
-                <Tag tone="orange">出示码</Tag>
+                <Tag tone="brand">出示码</Tag>
               </button>
             ))}
           </div>
@@ -187,8 +196,10 @@ export function Component() {
 
       <Section title="设置">
         <div className="me-list k-card">
-          {SETTING_ROWS.map((r) => (
-            <label key={r.key} className="k-cell">
+          {SETTING_ROWS.map((r) => {
+            const Icon = SETTING_ICONS[r.key]
+            return <label key={r.key} className="k-cell">
+              <span className="me-setting__icon"><Icon size={22} weight="bold" aria-hidden="true" /></span>
               <span className="k-cell__main">
                 <span className="k-cell__title">{r.title}</span>
                 <span className="k-cell__desc">{r.desc}</span>
@@ -201,7 +212,7 @@ export function Component() {
                 onChange={(e) => setSet(settings.set({ [r.key]: e.target.checked }))}
               />
             </label>
-          ))}
+          })}
         </div>
         <p className="me-foot">
           无需注册：探险记录保存在本机浏览器，清除浏览器数据后无法找回
@@ -214,11 +225,11 @@ export function Component() {
         {badge ? (
           <div className="me-badge-detail" data-on={badge.earned || undefined}>
             <span className="me-badge__icon">
-              <Medal size={48} weight={badge.earned ? 'fill' : 'duotone'} />
+              <BadgeIcon badge={badge} size={40} />
             </span>
             <b>{badge.title}</b>
             <p>{badge.desc}</p>
-            <Tag tone={badge.earned ? 'gold' : 'gray'} solid={badge.earned}>
+            <Tag tone={badge.earned ? 'brand' : 'gray'} solid={badge.earned}>
               {badge.earned ? '已获得' : '未获得'}
             </Tag>
           </div>

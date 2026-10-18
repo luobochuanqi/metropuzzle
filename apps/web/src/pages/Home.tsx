@@ -66,7 +66,7 @@ export function Component() {
         lat: p.lat,
         ariaLabel: p.name,
         state: collapsed && poi?.id === p.id ? 'current' as const : 'poi' as const,
-        label: collapsed && poi?.id === p.id ? p.name : undefined,
+        label: collapsed ? p.name : undefined,
         onClick: collapsed ? () => setPoi(p) : undefined,
       })),
     [pois.data, collapsed, poi?.id],

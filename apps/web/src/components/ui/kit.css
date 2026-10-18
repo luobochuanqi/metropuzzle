@@ -209,7 +209,7 @@
 /* 一级导航 */
 .k-tabbar {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: var(--z-sticky);
-  display: grid; grid-template-columns: repeat(5, 1fr); align-items: end;
+  display: grid; grid-template-columns: repeat(4, 1fr); align-items: end;
   height: calc(var(--tabbar-h) + var(--safe-b)); padding-bottom: var(--safe-b);
   background: rgb(255 255 255/.97); backdrop-filter: blur(14px); box-shadow: 0 -1px 0 var(--line);
 }
@@ -217,13 +217,7 @@
 .k-tabbar__item svg { display: block; }
 .k-tabbar__item.active { color: var(--brand); }
 .k-tabbar__item:active { transform: scale(.94); }
-.k-tabbar__item:focus-visible, .k-tabbar__fab:focus-visible { outline: 2px solid var(--brand-deep); outline-offset: -3px; border-radius: 14px; }
-.k-tabbar__fab {
-  justify-self: center; display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: 6px;
-  border-radius: 14px; background: var(--brand); color: #fff; box-shadow: var(--shadow-1); text-decoration: none;
-  transform: rotate(0deg); transition: transform var(--dur-2) var(--ease-spring);
-}
-.k-tabbar__fab:active { transform: scale(.92); }
+.k-tabbar__item:focus-visible { outline: 2px solid var(--brand-deep); outline-offset: -3px; border-radius: 14px; }
 
 @keyframes k-fade { from { opacity: 0; } }
 @keyframes k-up { from { transform: translateY(100%); } }

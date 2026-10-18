@@ -1,6 +1,6 @@
 import type { Icon } from '@phosphor-icons/react'
 import {
-  ArrowCounterClockwise, ArrowLeft, ArrowRight, BookOpen, Check, Clock, Coffee, Eye, Images, Lightning, MagicWand, MagnifyingGlass, MapPin, Path,
+  ArrowCounterClockwise, ArrowLeft, ArrowRight, BookOpen, Check, Clock, Coffee, Eye, Fire, Images, Lightning, MagicWand, MagnifyingGlass, MapPin, Path,
   PencilSimple, PersonSimpleWalk, PuzzlePiece, Robot, ShieldCheck, Sparkle, TreeStructure, WarningCircle, X,
 } from '@phosphor-icons/react'
 import { useEffect, useMemo, useRef, useState } from 'react'
@@ -23,11 +23,11 @@ const STEPS = [
   { label: '确认', title: '你的探索，即将开始', sub: '确认这些偏好，接下来交给我们规划。' },
 ]
 const LAST_STEP = STEPS.length - 1
-const DURATIONS = [
-  { hours: 2, label: '2 小时', sub: '轻量体验' },
-  { hours: 3, label: '3 小时', sub: '经典时长' },
-  { hours: 4, label: '4 小时', sub: '深度探索' },
-  { hours: 5, label: '5 小时', sub: '尽兴半日' },
+const DURATIONS: { key: string; label: string; sub: string; hours?: number }[] = [
+  { key: 'half-day', hours: 3.5, label: '3–4 小时', sub: '半日探索' },
+  { key: 'full-day', label: '6–8 小时', sub: '一日漫游' },
+  { key: 'two-days', label: '2 天', sub: '周末小旅行' },
+  { key: 'three-days', label: '3 天', sub: '深度游一城' },
 ]
 const PACES: { key: Pace; label: string; sub: string; icon: Icon }[] = [
   { key: 'relaxed', label: '慢慢逛', sub: '少走几站，多留些停留时间', icon: Coffee },
@@ -122,9 +122,7 @@ export function Component() {
   const [city, setCity] = useState<string>()
   const [region, setRegion] = useState('')
   const [picked, setPicked] = useState<ThemeTag[]>([])
-  const [category, setCategory] = useState<string>()
-  const [showPicked, setShowPicked] = useState(false)
-  const [hours, setHours] = useState(3)
+  const [durationKey, setDurationKey] = useState('half-day')
   const [team, setTeam] = useState(2)
   const [pace, setPace] = useState<Pace>('normal')
   const [jobId, setJobId] = useState<string>()
@@ -140,13 +138,17 @@ export function Component() {
     for (const t of meta.data?.tags ?? []) (out[t.group] ??= []).push(t)
     return Object.entries(out)
   }, [meta.data])
-  const activeGroup = groups.find(([name]) => name === category) ?? groups[0]
   const theme = picked.map((t) => t.label).join('、')
   const themeTooLong = Array.from(theme).length > 40
   const tagsReady = picked.length >= MIN_TAGS && picked.length <= MAX_TAGS && !themeTooLong
-  const durLabel = DURATIONS.find((d) => d.hours === hours)?.label ?? hours + ' 小时'
+  const selectedDuration = DURATIONS.find((d) => d.key === durationKey) ?? DURATIONS[0]
+  const durLabel = selectedDuration.label
+  const durationUnavailable = selectedDuration.hours === undefined
   const canNext = Boolean(meta.data && cityMeta) && (step !== 2 || tagsReady)
-  const ready = Boolean(cityMeta) && tagsReady
+  const ready = Boolean(cityMeta) && tagsReady && !durationUnavailable
+  const stepHint = durationUnavailable && (step === 3 || step === LAST_STEP)
+    ? '全天与多日探索暂未开放生成。'
+    : STEPS[step].sub
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' })
@@ -162,7 +164,7 @@ export function Component() {
     setPicked((prev) => (prev.some((p) => p.key === t.key) ? prev.filter((p) => p.key !== t.key) : prev.length >= MAX_TAGS ? prev : [...prev, t]))
 
   const generate = async () => {
-    if (!cityName || !ready || submitting) return
+    if (!cityName || !ready || submitting || selectedDuration.hours === undefined) return
     setSubmitting(true)
     setSubmitError(undefined)
     try {
@@ -170,7 +172,7 @@ export function Component() {
         city: cityName,
         region: region || undefined,
         theme,
-        duration_hours: hours,
+        duration_hours: selectedDuration.hours,
         team_size: team,
         pace,
       })
@@ -202,7 +204,7 @@ export function Component() {
         <div className="cr-heading">
           <p className="cr-eyebrow">{String(step + 1).padStart(2, '0')} · {STEPS[step].label}</p>
           <h1 id="create-heading" className="cr-title" ref={heading} tabIndex={-1}>{STEPS[step].title}</h1>
-          {submitError ? <p className="cr-error" role="alert"><WarningCircle size={18} weight="bold" aria-hidden="true" />{submitError}</p> : <p className="cr-lead">{STEPS[step].sub}</p>}
+          {submitError ? <p className="cr-error" role="alert"><WarningCircle size={18} weight="bold" aria-hidden="true" />{submitError}</p> : <p className="cr-lead" aria-live="polite">{stepHint}</p>}
         </div>
 
         {meta.error ? <ErrorState message={meta.error} hint="城市与兴趣暂时没加载出来。" onRetry={meta.reload} /> : null}
@@ -228,77 +230,56 @@ export function Component() {
                 )
               })}
             </div>
-
-            <div className="cr-note">
-              <MapPin size={22} weight="bold" aria-hidden="true" />
-              <span>从真实街巷出发，用一路的谜题发现城市。</span>
-            </div>
           </div>
         ) : null}
 
         {meta.data && step === 1 ? (
-          <div className="cr-options">
-            <fieldset className="cr-fieldset cr-fieldset--first">
-              <legend className="cr-field-title">{cityName}<small>片区偏好</small></legend>
-              <div className="cr-regions">
-                {[{ name: '', label: '帮我选' }, ...(cityMeta?.regions ?? []).map((r) => ({ name: r.name, label: r.name }))].map((r) => (
-                  <label key={r.name} className="cr-region" data-on={region === r.name || undefined}>
-                    <input className="cr-input" type="radio" name="region" value={r.name} checked={region === r.name} onChange={() => setRegion(r.name)} />
-                    {r.name === '' ? <Sparkle size={16} weight="bold" aria-hidden="true" /> : null}
-                    {r.label}
-                    {region === r.name ? <Check size={14} weight="bold" aria-hidden="true" /> : null}
-                  </label>
-                ))}
-              </div>
-            </fieldset>
+          <div className="cr-options cr-region-options" role="radiogroup" aria-label="探索片区">
+            <div className="cr-region-toolbar">
+              <h2 className="cr-field-title">{cityName}<small>片区偏好</small></h2>
+              <label className="cr-region-auto" data-on={!region || undefined}>
+                <input className="cr-input" type="radio" name="region" value="" checked={!region} onChange={() => setRegion('')} />
+                <Sparkle size={16} weight="bold" aria-hidden="true" />
+                <span>帮我选</span>
+                {!region ? <Check size={14} weight="bold" aria-hidden="true" /> : null}
+              </label>
+            </div>
+            <div className="cr-regions" data-single={cityMeta?.regions.length === 1 || undefined} style={{ gridTemplateRows: `repeat(${Math.max(1, Math.ceil((cityMeta?.regions.length ?? 0) / 2))}, minmax(0, 1fr))` }}>
+              {cityMeta?.regions.map((r) => (
+                <label key={r.name} className="cr-region" data-on={region === r.name || undefined}>
+                  <input className="cr-input" type="radio" name="region" value={r.name} checked={region === r.name} onChange={() => setRegion(r.name)} />
+                  <Img src={r.image} w={300} h={200} className="cr-region__img" />
+                  <span className="cr-region__shade" aria-hidden="true" />
+                  <span className="cr-region__name">{r.name}</span>
+                  <span className="cr-region__check" aria-hidden="true">{region === r.name ? <Check size={14} weight="bold" /> : null}</span>
+                </label>
+              ))}
+            </div>
           </div>
         ) : null}
 
         {meta.data && step === 2 ? (
-          <div className="cr-options">
-            <div className="cr-interest-toolbar">
-              <div className="cr-categories" role="group" aria-label="兴趣分类">
-                {groups.map(([name]) => (
-                  <button key={name} type="button" data-on={!showPicked && activeGroup?.[0] === name || undefined} aria-pressed={!showPicked && activeGroup?.[0] === name} onClick={() => { setCategory(name); setShowPicked(false) }}>
-                    {name}
-                  </button>
-                ))}
-              </div>
-              <button type="button" className="cr-selection-toggle" data-on={showPicked || undefined} aria-pressed={showPicked} aria-label={'查看已选兴趣，共 ' + picked.length + ' 个'} onClick={() => setShowPicked(!showPicked)}>已选 {picked.length}</button>
-            </div>
-            {showPicked ? (
-              <div className="cr-selected-panel" role="group" aria-label="已选兴趣，点一下可移除">
-                {picked.length ? <div className="cr-picked__list">
-                  {picked.map((t) => (
-                    <button type="button" key={t.key} aria-label={'移除' + t.label} onClick={() => toggle(t)}>
-                      {t.label}<X size={14} weight="bold" aria-hidden="true" />
-                    </button>
-                  ))}
-                </div> : <p className="cr-tip">还没有选择兴趣，点击分类开始挑选。</p>}
-              </div>
-            ) : (
-              <div className="cr-interest-panel" role="group" aria-label={activeGroup?.[0] ?? '兴趣选项'}>
+          <div className="cr-options cr-interest-options">
+            {groups.map(([name, tags]) => (
+              <section className="cr-group" key={name} aria-labelledby={'interest-group-' + name}>
+                <h2 className="cr-group__title" id={'interest-group-' + name}>{name}</h2>
                 <div className="cr-tags">
-                  {activeGroup?.[1].map((t) => {
+                  {tags.map((t) => {
                     const selected = picked.some((p) => p.key === t.key)
                     const disabled = !selected && picked.length >= MAX_TAGS
                     return (
                       <label key={t.key} className="cr-tag" data-on={selected || undefined} data-disabled={disabled || undefined}>
-                        <input className="cr-input" type="checkbox" checked={selected} disabled={disabled} onChange={() => toggle(t)} />
+                        <input className="cr-input" type="checkbox" aria-label={t.label + (t.hot ? '，热门' : '')} checked={selected} disabled={disabled} onChange={() => toggle(t)} />
+                        {t.hot ? <Fire size={13} weight="fill" className="cr-tag__fire" aria-hidden="true" /> : null}
                         <span>{t.label}</span>
                         <span className="cr-checkbox" aria-hidden="true">{selected ? <Check size={15} weight="bold" /> : null}</span>
+                        {t.hot ? <i className="cr-tag__hot" aria-hidden="true">热</i> : null}
                       </label>
                     )
                   })}
                 </div>
-              </div>
-            )}
-            <div className="cr-interest-status" aria-live="polite">
-              <span className="cr-count" data-ok={tagsReady || undefined}>{picked.length} / {MAX_TAGS}</span>
-              <p className={themeTooLong ? 'cr-error' : 'cr-tip'} role={themeTooLong ? 'alert' : undefined}>
-                {themeTooLong ? '组合过长，请移除一个兴趣。' : showPicked ? '点选兴趣可移除，切换分类继续挑选。' : picked.length < MIN_TAGS ? '还差 ' + (MIN_TAGS - picked.length) + ' 个，可以跨分类选择。' : picked.length === MAX_TAGS ? '已选满，点「已选」可调整。' : '可以跨分类，再添几个兴趣。'}
-              </p>
-            </div>
+              </section>
+            ))}
           </div>
         ) : null}
 
@@ -308,8 +289,8 @@ export function Component() {
               <legend className="cr-field-title">准备留多少时间？</legend>
               <div className="cr-seg">
                 {DURATIONS.map((d) => (
-                  <label key={d.hours} data-on={hours === d.hours || undefined}>
-                    <input className="cr-input" type="radio" name="duration" value={d.hours} checked={hours === d.hours} onChange={() => setHours(d.hours)} />
+                  <label key={d.key} data-on={durationKey === d.key || undefined}>
+                    <input className="cr-input" type="radio" name="duration" value={d.key} checked={durationKey === d.key} onChange={() => setDurationKey(d.key)} />
                     <b>{d.label}</b><small>{d.sub}</small>
                   </label>
                 ))}
@@ -372,6 +353,14 @@ export function Component() {
 
       <footer className="cr-footer">
         <div className="cr-footer__inner">
+          {meta.data && step === 2 ? (
+            <div className="cr-interest-status" aria-live="polite">
+              <span className="cr-count" data-ok={tagsReady || undefined}>已选 {picked.length} / {MAX_TAGS}</span>
+              <p className={themeTooLong ? 'cr-error' : 'cr-tip'} role={themeTooLong ? 'alert' : undefined}>
+                {themeTooLong ? '组合过长，请移除一个兴趣。' : picked.length < MIN_TAGS ? '再选 ' + (MIN_TAGS - picked.length) + ' 个兴趣。' : picked.length === MAX_TAGS ? '已选满，再点一下可取消。' : '选好了，也可以再添几个。'}
+              </p>
+            </div>
+          ) : null}
           <ol className="cr-progress" aria-label="定制进度">
             {STEPS.map((s, i) => (
               <li key={s.label} data-st={i < step ? 'done' : i === step ? 'on' : undefined} aria-current={i === step ? 'step' : undefined} aria-label={'第 ' + (i + 1) + ' 步：' + s.label}>
@@ -382,8 +371,8 @@ export function Component() {
           <div className="cr-actions">
             {step > 0 ? <button type="button" className="cr-back" disabled={submitting} onClick={() => goToStep(step - 1)}><ArrowLeft size={20} weight="bold" aria-hidden="true" />上一步</button> : null}
             <Button className="cr-next" disabled={step < LAST_STEP ? !canNext : !ready} busy={submitting} onClick={step < LAST_STEP ? () => goToStep(step + 1) : () => void generate()}>
-              {submitting ? '正在提交' : step === LAST_STEP ? '生成路线' : step === 2 && picked.length < MIN_TAGS ? '再选 ' + (MIN_TAGS - picked.length) + ' 个兴趣' : '下一步'}
-              {!submitting ? <ArrowRight size={20} weight="bold" aria-hidden="true" /> : null}
+              {submitting ? '正在提交' : step === LAST_STEP ? durationUnavailable ? '暂未开放生成' : '生成路线' : step === 2 && picked.length < MIN_TAGS ? '再选 ' + (MIN_TAGS - picked.length) + ' 个兴趣' : '下一步'}
+              {!submitting && !(step === LAST_STEP && durationUnavailable) ? <ArrowRight size={20} weight="bold" aria-hidden="true" /> : null}
             </Button>
           </div>
         </div>
