@@ -141,13 +141,13 @@
   .hm-create__main small { max-width: 180px; }
   .hm-resume__body { gap: 16px; }
 }
-/* 首屏保留轻量圆点；展开地图后，每个地点显示名称胶囊与定位图钉。 */
+/* 首屏保留轻量圆点；开始下拉地图就显示名称胶囊与定位图钉。 */
 .hm .cm-pin--poi .cm-pin__dot { width: 10px; height: 10px; margin-bottom: 0; border-radius: 50%; transform: none; background: #5B87B8; box-shadow: 0 0 0 2px #fff, 0 2px 4px rgb(23 43 70/.12); }
-.hm[data-collapsed] .cm-pin { min-width: 44px; min-height: 52px; }
-.hm[data-collapsed] .cm-pin--poi .cm-pin__dot { width: 22px; height: 22px; margin-bottom: 6px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: #ED743D; box-shadow: 0 0 0 2.5px #fff, 0 3px 8px rgb(99 53 30/.22); }
-.hm[data-collapsed] .cm-pin__label { margin-bottom: 6px; padding: 3px 9px; border: 1px solid #E2E7EF; border-radius: 999px; max-width: 14em; background: #fff; color: #25374B; font-size: 11px; font-weight: 650; line-height: 1.4; box-shadow: 0 2px 8px rgb(23 43 70/.12); }
+.hm[data-map-revealed] .cm-pin { min-width: 44px; min-height: 52px; }
+.hm[data-map-revealed] .cm-pin--poi .cm-pin__dot { width: 22px; height: 22px; margin-bottom: 6px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: #ED743D; box-shadow: 0 0 0 2.5px #fff, 0 3px 8px rgb(99 53 30/.22); }
+.hm[data-map-revealed] .cm-pin__label { margin-bottom: 6px; padding: 3px 9px; border: 1px solid #E2E7EF; border-radius: 999px; max-width: 14em; background: #fff; color: #25374B; font-size: 11px; font-weight: 650; line-height: 1.4; box-shadow: 0 2px 8px rgb(23 43 70/.12); }
 .hm .cm-pin--current .cm-pin__dot { width: 26px; height: 26px; margin-bottom: 6px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: var(--brand); box-shadow: 0 0 0 2.5px #fff, 0 4px 10px rgb(33 103 213/.24); animation: none; }
-.hm[data-collapsed] .cm-pin--current .cm-pin__label { border-color: #BCD0EE; color: var(--brand-deep); }
+.hm[data-map-revealed] .cm-pin--current .cm-pin__label { border-color: #BCD0EE; color: var(--brand-deep); }
 .hm .cm-marker:has(.cm-pin--current) { z-index: 2; }
 .hm-poi {
   position: fixed; left: var(--pad-x); right: var(--pad-x); z-index: var(--z-drawer);

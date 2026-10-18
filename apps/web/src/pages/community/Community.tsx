@@ -15,7 +15,6 @@ const TABS: { key: PostTab; label: string }[] = [
   { key: 'latest', label: '最新' },
   { key: 'nearby', label: '同城' },
 ]
-const MEDAL = ['#FFB400', '#A9B4C2', '#D08A4E']
 
 export function Component() {
   const [tab, setTab] = useState<PostTab>('recommend')
@@ -38,15 +37,18 @@ export function Component() {
   const top3 = ranks.data?.entries.slice(0, 3) ?? []
 
   return (
-    <Page tab>
+    <Page tab white className="cy-page">
       <header className="cy-head">
+        <div className="cy-head__row">
+          <h1 className="cy-head__title">社区</h1>
+          <Link to="/post/new" className="cy-pub">
+            <PencilSimpleLine size={18} weight="bold" aria-hidden="true" />
+            发布
+          </Link>
+        </div>
         <div className="cy-head__tabs">
           <Tabs items={TABS} value={tab} onChange={setTab} />
         </div>
-        <Link to="/post/new" className="cy-pub">
-          <PencilSimpleLine size={14} weight="bold" />
-          发布
-        </Link>
       </header>
       <OfflineBanner text="显示的是上次加载的笔记。" />
 
@@ -55,7 +57,7 @@ export function Component() {
           <Section title="热门路线" sub="大家都在走的线" to="/ranks" more="看榜单">
             <div className="cy-hscroll">
               {shelf.pending && !shelf.data
-                ? [0, 1].map((i) => <div key={i} className="k-sk" style={{ flex: 'none', width: 260, height: 250 }} />)
+                ? [0, 1].map((i) => <div key={i} className="k-sk cy-route-skeleton" />)
                 : hot.map((a) => <AdventureCard key={a.id} a={a} variant="wide" />)}
             </div>
             {shelf.error ? <ErrorState message={shelf.error} onRetry={shelf.reload} /> : null}
@@ -63,22 +65,22 @@ export function Component() {
 
           {top3.length ? (
             <Link to="/ranks" className="cy-rankbar">
-              <span className="cy-rankbar__badge">
-                <Fire size={16} weight="fill" />
-                人气榜
+              <span className="cy-rankbar__main">
+                <span className="cy-rankbar__badge">
+                  <Fire size={15} weight="fill" aria-hidden="true" />
+                  人气榜
+                </span>
+                <span className="cy-rankbar__text k-ellipsis">TOP1 {top3[0].adventure.title}</span>
               </span>
               <span className="cy-rankbar__covers">
                 {top3.map((e, i) => (
-                  <span key={e.adventure.id} className="cy-rankbar__cover" style={{ boxShadow: `0 0 0 2px ${MEDAL[i]}` }}>
+                  <span key={e.adventure.id} className="cy-rankbar__cover" data-rank={i + 1}>
                     <Img src={e.adventure.cover} w={28} h={28} radius={14} />
-                    <b style={{ background: MEDAL[i] }}>{i + 1}</b>
+                    <b>{i + 1}</b>
                   </span>
                 ))}
               </span>
-              <span className="cy-rankbar__text k-ellipsis">
-                TOP1 {top3[0].adventure.title}
-              </span>
-              <CaretRight size={14} className="k-muted" />
+              <CaretRight size={16} weight="bold" className="k-muted" aria-hidden="true" />
             </Link>
           ) : null}
         </>
@@ -86,7 +88,7 @@ export function Component() {
 
       {tab === 'nearby' ? (
         <div className="cy-city">
-          <MapPin size={14} weight="fill" />
+          <MapPin size={16} weight="bold" aria-hidden="true" />
           {city} · 同城玩家的探险笔记
         </div>
       ) : null}

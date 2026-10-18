@@ -4,7 +4,7 @@ import { Link } from 'react-router'
 import { api } from '../../api/client'
 import type { CityEvent } from '../../api/types'
 import { CityPicker } from '../../components/CityPicker'
-import { Button, Carousel, Chips, EmptyState, ErrorState, IconGrid, Img, OfflineBanner, Page, Tag } from '../../components/ui'
+import { Button, Carousel, Chips, EmptyState, ErrorState, Img, OfflineBanner, Page, Tag } from '../../components/ui'
 import { eventTime } from '../../lib/labels'
 import { lastCity } from '../../lib/local'
 import { useAsync } from '../../lib/useAsync'
@@ -13,12 +13,12 @@ import { KIND, statusOf } from './shared'
 type Cat = 'all' | 'orienteering' | 'citywalk' | 'puzzle' | 'free' | 'weekend'
 type Sort = 'rec' | 'soon' | 'price'
 
-const CATS: { key: Exclude<Cat, 'all'>; label: string; icon: typeof Compass; color: string }[] = [
-  { key: 'orienteering', label: '城市定向', icon: Compass, color: 'linear-gradient(135deg,#4FA3FF,#1677FF)' },
-  { key: 'citywalk', label: 'Citywalk', icon: PersonSimpleWalk, color: 'linear-gradient(135deg,#34D399,#12B76A)' },
-  { key: 'puzzle', label: '解谜夜游', icon: MoonStars, color: 'linear-gradient(135deg,#A78BFA,#7B61FF)' },
-  { key: 'free', label: '免费活动', icon: Gift, color: 'linear-gradient(135deg,#FF8A8A,#F5483B)' },
-  { key: 'weekend', label: '本周末', icon: CalendarCheck, color: 'var(--grad-gold)' },
+const CATS: { key: Exclude<Cat, 'all'>; label: string; icon: typeof Compass }[] = [
+  { key: 'orienteering', label: '城市定向', icon: Compass },
+  { key: 'citywalk', label: 'Citywalk', icon: PersonSimpleWalk },
+  { key: 'puzzle', label: '解谜夜游', icon: MoonStars },
+  { key: 'free', label: '免费活动', icon: Gift },
+  { key: 'weekend', label: '本周末', icon: CalendarCheck },
 ]
 const SORTS: { key: Sort; label: string }[] = [
   { key: 'rec', label: '推荐' },
@@ -67,9 +67,10 @@ export function Component() {
   )
 
   return (
-    <Page tab>
+    <Page tab white className="ev-page">
       <div className="ev-top">
         <div className="ev-top__bar">
+          <h1>活动</h1>
           <CityPicker
             city={city}
             onChange={(c) => {
@@ -77,59 +78,55 @@ export function Component() {
               lastCity.set(c)
             }}
           />
-          <label className="ev-search">
-            <MagnifyingGlass size={16} />
-            <input value={q} placeholder="搜活动、地点、玩法" onChange={(e) => setQ(e.target.value)} />
-            {q ? (
-              <button type="button" aria-label="清除" onClick={() => setQ('')}>
-                <X size={12} weight="bold" />
-              </button>
-            ) : null}
-          </label>
         </div>
+        <label className="ev-search">
+          <MagnifyingGlass size={20} weight="bold" aria-hidden="true" />
+          <input type="search" aria-label="搜索活动、地点、玩法" value={q} placeholder="搜活动、地点、玩法" onChange={(e) => setQ(e.target.value)} />
+          {q ? (
+            <button type="button" aria-label="清除搜索" onClick={() => setQ('')}>
+              <X size={16} weight="bold" aria-hidden="true" />
+            </button>
+          ) : null}
+        </label>
         <OfflineBanner text="显示的是上次加载的活动。" />
 
         {banners.length ? (
           <div className="ev-banner">
             <Carousel
-              height={150}
+              height={164}
               items={banners.map((e) => ({
                 img: e.cover,
                 to: `/events/${e.id}`,
                 title: e.title,
                 sub: `${eventTime(e.start_at)} · ${e.venue}`,
-                tag: e.official ? (
-                  <Tag tone="gold" solid>
-                    官方活动
-                  </Tag>
-                ) : (
-                  <Tag tone="orange" solid>
-                    {KIND[e.kind]}
-                  </Tag>
-                ),
+                tag: <Tag tone="gray" className="ev-banner__tag">{e.official ? '官方活动' : KIND[e.kind]}</Tag>,
               }))}
             />
           </div>
         ) : list.pending && !list.data ? (
           <div className="ev-banner">
-            <div className="k-sk" style={{ height: 150 }} />
+            <div className="k-sk" style={{ height: 164, borderRadius: 20 }} />
           </div>
         ) : null}
 
-        <div className="ev-grid">
-          <IconGrid
-            items={CATS.map((c) => ({
-              label: c.label,
-              icon: <c.icon size={24} weight="fill" />,
-              color: cat === c.key ? 'var(--grad-warm)' : c.color,
-              badge: c.key === 'weekend' ? '热' : undefined,
-              onClick: () => setCat(cat === c.key ? 'all' : c.key),
-            }))}
-          />
+        <div className="ev-grid" role="group" aria-label="活动分类">
+          {CATS.map((c) => (
+            <button key={c.key} type="button" className="ev-category" aria-pressed={cat === c.key} onClick={() => setCat(cat === c.key ? 'all' : c.key)}>
+              <span className="ev-category__icon">
+                <c.icon size={28} weight="bold" aria-hidden="true" />
+                {c.key === 'weekend' ? <span className="ev-category__hot">热</span> : null}
+              </span>
+              <span>{c.label}</span>
+            </button>
+          ))}
         </div>
       </div>
 
       <div className="ev-filter">
+        <div className="ev-filter__head">
+          <h2>发现活动</h2>
+          {list.data ? <span>{shown.length} 场活动</span> : null}
+        </div>
         <Chips items={SORTS} value={sort} onChange={setSort} />
       </div>
       {cat !== 'all' || q ? (
@@ -152,7 +149,7 @@ export function Component() {
 
       <div className="ev-list">
         {list.pending && !list.data
-          ? [0, 1, 2, 3].map((i) => <div key={i} className="k-sk" style={{ height: 132 }} />)
+          ? [0, 1, 2, 3].map((i) => <div key={i} className="k-sk" style={{ height: 148, borderRadius: 16 }} />)
           : null}
         {list.error ? <ErrorState message={list.error} hint="活动列表没加载出来，稍后再试。" onRetry={list.reload} /> : null}
         {list.data && shown.length === 0 ? (
@@ -185,7 +182,7 @@ export function Component() {
       </div>
 
       <Link to="/events/new" className="ev-fab">
-        <Plus size={16} weight="bold" />
+        <Plus size={18} weight="bold" aria-hidden="true" />
         发布活动
       </Link>
     </Page>
@@ -197,26 +194,26 @@ function EventRow({ e }: { e: CityEvent }) {
   const pct = Math.min(100, Math.round((e.enrolled / Math.max(1, e.quota)) * 100))
   return (
     <Link to={`/events/${e.id}`} className="ev-item" data-ended={st?.text === '已结束' || undefined}>
-      <Img src={e.cover} w={108} h={108} radius={8} className="ev-item__img">
+      <Img src={e.cover} w={112} h={140} radius={16} className="ev-item__img">
         {st ? (
-          <Tag tone={st.tone} solid={st.tone !== 'gray'} className="ev-item__corner">
+          <Tag tone={st.tone} className="ev-item__corner">
             {st.text}
           </Tag>
         ) : e.official ? (
-          <Tag tone="gold" solid className="ev-item__corner">
+          <Tag tone="brand" className="ev-item__corner">
             官方
           </Tag>
         ) : null}
       </Img>
       <div className="ev-item__main">
         <b className="ev-item__title k-clamp2">{e.title}</b>
-        <span className="ev-item__meta k-ellipsis">
-          <Clock size={12} />
-          {eventTime(e.start_at)}
+        <span className="ev-item__meta">
+          <Clock size={13} weight="bold" aria-hidden="true" />
+          <span className="k-ellipsis">{eventTime(e.start_at)}</span>
         </span>
-        <span className="ev-item__meta k-ellipsis">
-          <MapPin size={12} />
-          {e.region} · {e.venue}
+        <span className="ev-item__meta">
+          <MapPin size={13} weight="bold" aria-hidden="true" />
+          <span className="k-ellipsis">{e.region} · {e.venue}</span>
         </span>
         <span className="ev-item__tags">
           <Tag tone="brand">{KIND[e.kind]}</Tag>

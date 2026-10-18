@@ -84,20 +84,20 @@ function PostCard({ p, ratio }: { p: Post; ratio: number }) {
   const like = useLike(p.id, p.likes)
   return (
     <Link to={`/post/${p.id}`} className="cy-card">
-      <Img src={p.images[0] ?? p.adventure.cover} w={180} h={Math.round(180 * ratio)} className="cy-card__img" style={{ aspectRatio: `1 / ${ratio}` }}>
+      <Img src={p.images[0] ?? p.adventure.cover} w={320} h={Math.round(320 * ratio)} className="cy-card__img" style={{ aspectRatio: `1 / ${ratio}` }}>
         {p.featured ? (
-          <Tag tone="red" solid className="cy-card__corner">
+          <Tag tone="brand" solid className="cy-card__corner">
             精选
           </Tag>
         ) : p.remixes > 0 ? (
           <Tag tone="glass" className="cy-card__corner">
-            <ArrowsClockwise size={10} weight="bold" />
+            <ArrowsClockwise size={12} weight="bold" aria-hidden="true" />
             复刻 {wan(p.remixes)}
           </Tag>
         ) : null}
         {p.images.length > 1 ? (
           <span className="cy-card__count">
-            <Images size={11} weight="fill" />
+            <Images size={13} weight="bold" aria-hidden="true" />
             {p.images.length}
           </span>
         ) : null}
@@ -105,24 +105,25 @@ function PostCard({ p, ratio }: { p: Post; ratio: number }) {
       <div className="cy-card__body">
         <p className="cy-card__title k-clamp2">{p.title}</p>
         <span className="cy-card__route k-ellipsis">
-          <Path size={11} weight="bold" />
-          {p.adventure.title}
+          <Path size={13} weight="bold" aria-hidden="true" />
+          <span>{p.adventure.title}</span>
         </span>
         <div className="cy-card__foot">
-          <Avatar src={p.author.avatar} name={p.author.name} size={18} />
+          <Avatar src={p.author.avatar} name={p.author.name} size={20} />
           <span className="cy-card__name k-ellipsis">{p.author.name}</span>
           <button
             type="button"
             className="cy-like"
             data-on={like.on || undefined}
             aria-label={like.on ? '取消点赞' : '点赞'}
+            aria-pressed={like.on}
             onClick={(e) => {
               e.preventDefault()
               e.stopPropagation()
               like.toggle()
             }}
           >
-            <Heart size={14} weight={like.on ? 'fill' : 'regular'} />
+            <Heart size={16} weight={like.on ? 'fill' : 'bold'} aria-hidden="true" />
             <span className="k-num">{wan(like.count)}</span>
           </button>
         </div>

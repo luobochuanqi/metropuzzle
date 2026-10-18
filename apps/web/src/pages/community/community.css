@@ -1,52 +1,82 @@
-/* 社区：cy- 前缀（cm- 已被 CityMap 占用） */
-.cy-head {
-  position: sticky; top: 0; z-index: var(--z-sticky); display: flex; align-items: center; gap: 8px;
-  padding: var(--safe-t) var(--pad-x) 0 0; background: rgb(255 255 255/.97); backdrop-filter: blur(12px); box-shadow: 0 1px 0 var(--line);
-}
-.cy-head__tabs { flex: 1; min-width: 0; }
-.cy-head__tabs .k-tabs { background: transparent; }
-.cy-pub {
-  flex: none; display: inline-flex; align-items: center; gap: 4px; height: 30px; padding: 0 12px;
-  border-radius: var(--r-round); background: var(--grad-warm); color: #fff; font-size: var(--fs-s); font-weight: 600; text-decoration: none;
-  box-shadow: 0 4px 12px rgb(255 106 26/.28);
-}
-
-.cy-hscroll { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; margin: 0 calc(var(--pad-x) * -1); padding: 2px var(--pad-x) 6px; }
+/* 社区：沿用首页的白底、蓝灰图标与照片主导的卡片。 */
+.cy-page { --pad-x: 24px; --text-1: #20242C; --text-2: #606670; background: #fff; }
+.cy-head { position: sticky; top: 0; z-index: var(--z-sticky); padding: calc(var(--safe-t) + 16px) var(--pad-x) 0; background: rgb(255 255 255/.97); backdrop-filter: blur(12px); border-bottom: 1px solid #EEF1F5; }
+.cy-head__row { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; margin-bottom: 9px; }
+.cy-head__title { margin: 0; color: var(--text-1); font-size: 26px; font-weight: 650; line-height: 1.35; letter-spacing: -.6px; }
+.cy-head__tabs { min-width: 0; }
+.cy-head__tabs .k-tabs { gap: 28px; padding: 0; background: transparent; }
+.cy-head__tabs .k-tabs__item { height: 48px; color: var(--text-2); font-size: 15px; font-weight: 500; }
+.cy-head__tabs .k-tabs__item--on { color: var(--text-1); font-size: 15px; font-weight: 650; }
+.cy-head__tabs .k-tabs__item--on::after { bottom: 5px; width: 20px; height: 3px; margin-left: -10px; background: var(--brand); }
+.cy-pub { display: inline-flex; align-items: center; justify-content: center; flex: none; gap: 7px; min-height: 44px; padding: 0 16px; border-radius: 99px; background: var(--brand); color: #fff; font-size: 13px; font-weight: 600; text-decoration: none; }
+.cy-pub:active { background: var(--brand-deep); }
+.cy-pub:focus-visible, .cy-rankbar:focus-visible, .cy-card:focus-visible, .cy-like:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+.cy-page > .k-sec { margin-top: 24px; }
+.cy-page > .k-sec .k-sec__head { align-items: baseline; flex-wrap: wrap; gap: 4px 10px; margin: 0 0 15px; }
+.cy-page > .k-sec .k-sec__title { font-size: 20px; font-weight: 650; line-height: 1.5; letter-spacing: -.3px; }
+.cy-page > .k-sec .k-sec__sub { color: var(--text-2); font-size: 11px; line-height: 1.5; }
+.cy-page > .k-sec .k-sec__more { min-height: 32px; color: var(--nav-icon-color); font-size: 12px; }
+.cy-hscroll { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: var(--pad-x); scrollbar-width: none; margin: 0 calc(var(--pad-x) * -1); padding: 2px var(--pad-x) 8px; }
 .cy-hscroll::-webkit-scrollbar { display: none; }
 .cy-hscroll > * { scroll-snap-align: start; }
-
-.cy-rankbar {
-  display: flex; align-items: center; gap: 10px; margin: 12px var(--pad-x) 0; padding: 10px 12px;
-  border-radius: var(--r-m); background: linear-gradient(90deg, #FFF5E6, #fff 70%); box-shadow: var(--shadow-1);
-  color: var(--text-1); text-decoration: none;
-}
-.cy-rankbar__badge { flex: none; display: inline-flex; align-items: center; gap: 3px; color: var(--orange); font-weight: 800; font-size: var(--fs-s); }
-.cy-rankbar__covers { flex: none; display: flex; }
-.cy-rankbar__cover { position: relative; width: 28px; height: 28px; border-radius: 50%; }
-.cy-rankbar__cover + .cy-rankbar__cover { margin-left: -6px; }
+.cy-route-skeleton, .cy-hscroll .ac--wide { flex: none; width: min(280px, calc(100vw - var(--pad-x) - var(--pad-x) - 28px)); }
+.cy-route-skeleton { height: 270px; border-radius: 20px; }
+.cy-hscroll .ac { overflow: visible; border-radius: 20px; background: #fff; box-shadow: none; }
+.cy-hscroll .ac-cover { border-radius: 20px; }
+.cy-hscroll .ac-body { gap: 7px; padding: 12px 1px 0; }
+.cy-hscroll .ac-title { font-size: 16px; font-weight: 600; line-height: 1.5; }
+.cy-hscroll .ac-meta { color: var(--text-2); font-size: 11px; }
+.cy-hscroll .ac-meta svg { flex: none; color: var(--nav-icon-color); }
+.cy-hscroll .ac-rate { gap: 3px; color: var(--brand-deep); font-size: 12px; }
+.cy-hscroll .ac-played { color: var(--text-2); font-size: 11px; }
+.cy-hscroll .ac-tags { top: 10px; left: 10px; }
+.cy-hscroll .ac-tags .k-tag { min-height: 21px; padding: 3px 7px; border-radius: 7px; font-size: 10px; }
+.cy-hscroll .ac-tags .k-tag--solid:not(.k-tag--red) { background: #fff; color: var(--brand-deep); }
+.cy-hscroll .ac-dist { right: 10px; bottom: 10px; gap: 4px; padding: 4px 8px; background: rgb(23 43 70/.64); }
+.cy-rankbar { display: flex; align-items: center; gap: 13px; min-height: 72px; margin: 21px var(--pad-x) 0; padding: 12px 14px; border: 1px solid #E8EDF4; border-radius: 18px; background: #F7F9FC; color: var(--text-1); text-decoration: none; }
+.cy-rankbar__main { display: flex; flex: 1; min-width: 0; flex-direction: column; gap: 5px; }
+.cy-rankbar__badge { display: inline-flex; align-items: center; gap: 5px; color: var(--text-1); font-size: 12px; font-weight: 600; }
+.cy-rankbar__badge svg { color: var(--red); }
+.cy-rankbar__covers { display: flex; flex: none; padding-right: 2px; }
+.cy-rankbar__cover { position: relative; width: 28px; height: 28px; border-radius: 50%; box-shadow: 0 0 0 2px #fff; }
+.cy-rankbar__cover + .cy-rankbar__cover { margin-left: -5px; }
 .cy-rankbar__cover .k-img { width: 28px; height: 28px; }
-.cy-rankbar__cover b { position: absolute; right: -3px; bottom: -3px; width: 13px; height: 13px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-size: 9px; line-height: 1; }
-.cy-rankbar__text { flex: 1; min-width: 0; font-size: var(--fs-s); color: var(--text-2); }
-
-.cy-city { display: flex; align-items: center; gap: 4px; margin: 12px var(--pad-x) 0; font-size: var(--fs-s); color: var(--text-2); }
-.cy-city svg { color: var(--brand); }
-
-.cy-feed { padding: 12px 8px 0; }
-.cy-fall { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; align-items: start; }
-.cy-fall__col { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-.cy-card { display: block; overflow: hidden; border-radius: var(--r-m); background: var(--card); box-shadow: var(--shadow-1); color: var(--text-1); text-decoration: none; }
-.cy-card__img { width: 100%; }
-.cy-card__corner { position: absolute; top: 8px; left: 8px; }
-.cy-card__count { position: absolute; top: 8px; right: 8px; display: inline-flex; align-items: center; gap: 2px; padding: 1px 6px; border-radius: var(--r-round); background: rgb(0 0 0/.4); color: #fff; font-size: 10px; }
-.cy-card__body { display: flex; flex-direction: column; gap: 6px; padding: 8px 10px 10px; }
-.cy-card__title { font-size: var(--fs-s); font-weight: 600; line-height: 1.45; }
-.cy-card__route { display: flex; align-items: center; gap: 3px; font-size: 11px; color: var(--brand); }
-.cy-card__foot { display: flex; align-items: center; gap: 5px; }
-.cy-card__name { flex: 1; min-width: 0; font-size: 11px; color: var(--text-2); }
-.cy-like { flex: none; display: inline-flex; align-items: center; gap: 2px; padding: 2px 0 2px 4px; border: 0; background: none; color: var(--text-3); font-size: 11px; }
+.cy-rankbar__cover b { position: absolute; right: -3px; bottom: -4px; display: grid; place-items: center; width: 14px; height: 14px; border: 1.5px solid #fff; border-radius: 50%; background: #75869E; color: #fff; font-size: 8px; font-weight: 600; line-height: 1; }
+.cy-rankbar__cover[data-rank='1'] b { background: var(--brand); }
+.cy-rankbar__text { min-width: 0; color: var(--text-2); font-size: 12px; line-height: 1.5; }
+.cy-rankbar > svg { flex: none; color: var(--nav-icon-color); }
+.cy-city { display: flex; align-items: center; gap: 6px; margin: 21px var(--pad-x) 0; color: var(--text-2); font-size: 12px; line-height: 1.6; }
+.cy-city svg { flex: none; color: var(--nav-icon-color); }
+.cy-feed { padding: 25px var(--pad-x) 10px; }
+.cy-fall { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+.cy-fall__col { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+.cy-fall__col > .k-sk { border-radius: 18px; }
+.cy-card { display: block; min-width: 0; border-radius: 18px; background: #fff; color: var(--text-1); text-decoration: none; }
+.cy-card__img { width: 100%; border-radius: 18px; }
+.cy-card__corner { position: absolute; top: 9px; left: 9px; min-height: 21px; padding: 3px 7px; border-radius: 7px; font-size: 10px; }
+.cy-card__count { position: absolute; right: 9px; bottom: 9px; display: inline-flex; align-items: center; gap: 4px; padding: 3px 6px; border-radius: 99px; background: rgb(23 43 70/.62); color: #fff; font-size: 10px; line-height: 1.4; }
+.cy-card__body { display: flex; flex-direction: column; gap: 7px; padding: 10px 1px 0; }
+.cy-card__title { color: var(--text-1); font-size: 14px; font-weight: 600; line-height: 1.5; }
+.cy-card__route { display: flex; align-items: center; gap: 4px; min-width: 0; color: var(--nav-icon-color); font-size: 11px; line-height: 1.5; }
+.cy-card__route > svg { flex: none; }
+.cy-card__route > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cy-card__foot { display: flex; align-items: center; gap: 5px; min-height: 40px; margin-top: -2px; }
+.cy-card__foot .k-avatar { box-shadow: none; }
+.cy-card__name { flex: 1; min-width: 0; color: var(--text-2); font-size: 11px; }
+.cy-like { display: inline-flex; align-items: center; justify-content: flex-end; flex: none; gap: 4px; min-width: 44px; min-height: 44px; padding: 0; border: 0; border-radius: 10px; background: transparent; color: var(--nav-icon-color); font-size: 11px; }
+.cy-like .k-num { font-weight: 500; }
 .cy-like[data-on] { color: var(--red); }
 .cy-like[data-on] svg { animation: cy-pop var(--dur-3) var(--ease-spring); }
-@keyframes cy-pop { 50% { transform: scale(1.35); } }
+@keyframes cy-pop { 50% { transform: scale(1.2); } }
+@media (max-width: 380px) {
+  .cy-page { --pad-x: 20px; }
+  .cy-head__tabs .k-tabs { gap: 25px; }
+  .cy-fall { gap: 12px; }
+  .cy-card__title { font-size: 13px; }
+  .cy-card__corner { top: 8px; left: 8px; padding-right: 6px; padding-left: 6px; }
+  .cy-card__count { right: 8px; bottom: 8px; }
+  .cy-rankbar { gap: 10px; padding-right: 12px; padding-left: 12px; }
+}
 
 /* 帖子详情 */
 .cy-gal { position: relative; aspect-ratio: 4 / 5; max-height: 72dvh; width: 100%; background: #000; }

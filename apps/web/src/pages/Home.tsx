@@ -50,6 +50,8 @@ export function Component() {
   const grab = useRef<{ y: number; captured: boolean }>(null)
   const dragRange = useRef(1)
   const collapsed = shift > 0
+  // 拖动过程中就展示地点标签，不等面板完全收起。
+  const mapRevealed = shift + (drag ?? 0) > 6
   // 顶栏跟随首页面板的位置：首页是圆钮，面板下移露出地图时才展开。
   const headerOpen = Math.min(1, Math.max(0, (shift + (drag ?? 0)) / Math.max(1, collapsed ? shift : dragRange.current)))
   const headerCompact = headerOpen === 0
@@ -65,11 +67,11 @@ export function Component() {
         lng: p.lng,
         lat: p.lat,
         ariaLabel: p.name,
-        state: collapsed && poi?.id === p.id ? 'current' as const : 'poi' as const,
-        label: collapsed ? p.name : undefined,
+        state: mapRevealed && poi?.id === p.id ? 'current' as const : 'poi' as const,
+        label: mapRevealed ? p.name : undefined,
         onClick: collapsed ? () => setPoi(p) : undefined,
       })),
-    [pois.data, collapsed, poi?.id],
+    [pois.data, collapsed, mapRevealed, poi?.id],
   )
 
   const collapse = () => {
@@ -122,7 +124,7 @@ export function Component() {
   const timeline = me.data?.timeline ?? []
 
   return (
-    <div className="hm" data-collapsed={collapsed || undefined}>
+    <div className="hm" data-collapsed={collapsed || undefined} data-map-revealed={mapRevealed || undefined}>
       <div className="hm-map">
         <CityMap
           city={city}
