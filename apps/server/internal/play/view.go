@@ -52,6 +52,8 @@ type PublicNode struct {
 type PublicFinale struct {
 	Prompt     string `json:"prompt"`
 	AnswerSpec string `json:"answer_spec"`
+	// Answer 只在本会话终局解开后由 StateOf 填入：口令不一定是路线顺序，回看时要按它排碎片
+	Answer string `json:"answer,omitempty"`
 }
 
 type PublicQuality struct {
@@ -86,10 +88,36 @@ type PublicAdventure struct {
 	Finale        *PublicFinale   `json:"finale,omitempty"`
 	CreatedAt     time.Time       `json:"created_at"`
 	CreatedBy     string          `json:"created_by"`
+	NPC           PublicNPC       `json:"npc"`
+}
+
+// PublicNPC 人设只给模型看，前端只拿名字和开场白。
+type PublicNPC struct {
+	Name     string `json:"name"`
+	Greeting string `json:"greeting"`
+}
+
+// NPCOf 补齐 NPC：生成的活动多半没写，按委托方 AI 助理的默认人设兜底。
+func NPCOf(a *model.Adventure) model.NPC {
+	var n model.NPC
+	if a.NPC != nil {
+		n = *a.NPC
+	}
+	if n.Name == "" {
+		n.Name = "委托方的 AI 助理"
+	}
+	if n.Persona == "" {
+		n.Persona = "你是本场探险委托方派来的 AI 助理。你只读得到服务器上的数据，看不见真实的城市，所以需要玩家替你走到现场、替你看。说话克制、好奇，带一点对「亲眼所见」的羡慕。"
+	}
+	if n.Greeting == "" {
+		n.Greeting = "我是委托方的 AI 助理。我能查到楼有多高，却看不见它此刻的样子——你们替我去看吧。到了现场，把看到的告诉我，或者拍给我看。"
+	}
+	return n
 }
 
 // Public 生成公开视图：unlocked 中的节点下发背景图，solved 中的节点额外披露地点真名与简介。
 func Public(a *model.Adventure, unlocked, solved []string) *PublicAdventure {
+	npc := NPCOf(a)
 	p := &PublicAdventure{
 		ID: a.ID, Title: a.Title, Subtitle: a.Subtitle, Theme: a.Theme, Worldview: a.Worldview,
 		Format: a.Format, Scope: a.Scope, City: a.City, Region: a.Region,
@@ -97,7 +125,7 @@ func Public(a *model.Adventure, unlocked, solved []string) *PublicAdventure {
 		Difficulty: a.Difficulty, BestTime: a.BestTime, Tags: a.Tags, Origin: a.Origin, Cover: CoverOf(a),
 		Quality: PublicQuality{Review: a.Quality.Review, Scores: a.Quality.Scores, Checks: a.Quality.Checks},
 		Stats:   a.Stats, Unlocks: a.Unlocks, Segments: a.Segments,
-		CreatedAt: a.CreatedAt, CreatedBy: a.CreatedBy,
+		CreatedAt: a.CreatedAt, CreatedBy: a.CreatedBy, NPC: PublicNPC{Name: npc.Name, Greeting: npc.Greeting},
 		Nodes: make([]PublicNode, 0, len(a.Nodes)),
 	}
 	if p.Unlocks == nil {
@@ -206,6 +234,9 @@ type State struct {
 
 func StateOf(a *model.Adventure, s *model.Session) *State {
 	st := &State{Session: s, Adventure: Public(a, s.Unlocked, s.Solved), Reveals: map[string]*Reveal{}, Hints: map[string][]string{}}
+	if s.FinaleDone && st.Adventure.Finale != nil {
+		st.Adventure.Finale.Answer = a.Finale.Answer
+	}
 	for _, n := range a.Nodes {
 		if slices.Contains(s.Solved, n.ID) {
 			st.Reveals[n.ID] = RevealOf(&n)

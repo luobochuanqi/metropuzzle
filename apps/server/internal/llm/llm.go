@@ -17,12 +17,28 @@ import (
 type Message struct {
 	Role    string `json:"role"`
 	Content string `json:"content"`
+	// Images 图片 URL 或 data URI；非空时按 OpenAI 多模态格式把 content 序列化为分段数组
+	Images []string `json:"-"`
+}
+
+func (m Message) MarshalJSON() ([]byte, error) {
+	if len(m.Images) == 0 {
+		type plain Message
+		return json.Marshal(plain(m))
+	}
+	parts := []map[string]any{{"type": "text", "text": m.Content}}
+	for _, u := range m.Images {
+		parts = append(parts, map[string]any{"type": "image_url", "image_url": map[string]string{"url": u}})
+	}
+	return json.Marshal(map[string]any{"role": m.Role, "content": parts})
 }
 
 type Options struct {
 	JSON        bool
 	Temperature float64
 	MaxTokens   int
+	// NoThink 关闭推理模式（DeepSeek 扩展字段）：抽取 / 判定类短输出不需要长思考，延迟从 ~25s 降到 ~2s
+	NoThink bool
 }
 
 type Client struct {
@@ -55,6 +71,9 @@ func (c *Client) Chat(ctx context.Context, msgs []Message, opt Options) (string,
 	}
 	if opt.JSON {
 		body["response_format"] = map[string]string{"type": "json_object"}
+	}
+	if opt.NoThink {
+		body["thinking"] = map[string]string{"type": "disabled"}
 	}
 	b, _ := json.Marshal(body)
 	req, err := http.NewRequestWithContext(ctx, http.MethodPost, c.baseURL+"/chat/completions", bytes.NewReader(b))

@@ -6,6 +6,7 @@ docs/trip-hackson-mcp-report.md
 
 node_modules/
 .env
+.env.local
 apps/server/internal/webui/dist/*
 !apps/server/internal/webui/dist/.keep
 apps/server/var/

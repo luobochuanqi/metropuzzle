@@ -1,4 +1,4 @@
-// 提示阶梯：四级固定（方向 → 特征 → 接近 → 答案与设计原理），代价领取前常显。
+// 提示阶梯：四级固定（方向 → 特征 → 接近 → 答案），代价领取前常显。
 // 第④级不可逆，在弹层内二次确认，不用系统 confirm。
 
 import { LockSimpleOpen, WarningCircle } from '@phosphor-icons/react'
@@ -18,8 +18,8 @@ export interface HintLadderProps {
   onUnlock: () => void
 }
 
-const LEVEL_LABEL = ['方向', '特征', '接近', '答案与设计原理']
-const LEVEL_HINT = ['该往哪儿看', '要找什么特征', '具体到哪几个字', '直接给出答案 + 这道题考什么']
+const LEVEL_LABEL = ['方向', '特征', '接近', '答案']
+const LEVEL_HINT = ['该往哪儿看', '要找什么特征', '具体到哪几个字', '直接给出答案']
 const COST = ['不影响完整度', '完整度 A → B', '完整度 B → C', '完整度记为 C，不可逆']
 
 export function HintLadder({ open, onClose, used, texts, maxLevel, pending, error, onUnlock }: HintLadderProps) {

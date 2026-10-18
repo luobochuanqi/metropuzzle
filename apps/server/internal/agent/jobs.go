@@ -6,6 +6,7 @@ import (
 	"encoding/hex"
 	"errors"
 	"log/slog"
+	mrand "math/rand/v2"
 	"strings"
 	"sync"
 	"time"
@@ -23,6 +24,8 @@ type Generator struct {
 	mc *mcp.Client
 	lm *llm.Client
 	rt *geo.Router
+	// sem 本进程所有出题 / 看图 / 攻击调用的并发上限，保护上游配额
+	sem chan struct{}
 
 	mu   sync.Mutex
 	jobs map[string]*job
@@ -43,7 +46,23 @@ const jobTTL = time.Hour
 const pipelineTimeout = 150 * time.Second
 
 func New(st *store.Store, mc *mcp.Client, lm *llm.Client, rt *geo.Router) *Generator {
-	return &Generator{st: st, mc: mc, lm: lm, rt: rt, jobs: map[string]*job{}}
+	return &Generator{st: st, mc: mc, lm: lm, rt: rt, sem: make(chan struct{}, llmParallel), jobs: map[string]*job{}}
+}
+
+// llmParallel 大模型调用并发上限：一条 8 站路线的出题 + 攻击能一轮并行跑完。
+const llmParallel = 12
+
+// ask 受并发上限与单次超时约束的 JSON 调用。
+func (g *Generator) ask(ctx context.Context, timeout time.Duration, msgs []llm.Message, opt llm.Options, dst any) error {
+	select {
+	case g.sem <- struct{}{}:
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+	defer func() { <-g.sem }()
+	ctx, cancel := context.WithTimeout(ctx, timeout)
+	defer cancel()
+	return g.lm.ChatJSON(ctx, msgs, opt, dst)
 }
 
 func (g *Generator) Start(req model.GenerateRequest) (string, error) {
@@ -73,7 +92,8 @@ func (g *Generator) Start(req model.GenerateRequest) (string, error) {
 				j.finish()
 			}
 		}()
-		p := &pipeline{g: g, j: j, req: req, started: time.Now()}
+		seed := mrand.Uint64()
+		p := &pipeline{g: g, j: j, req: req, started: time.Now(), seed: seed, rng: mrand.New(mrand.NewPCG(seed, seed>>1))}
 		p.run(ctx)
 		j.finish()
 	}()

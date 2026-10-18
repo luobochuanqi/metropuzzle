@@ -14,6 +14,7 @@ export const router = createBrowserRouter([
   { path: 'create', lazy: () => import('./pages/create/Create') }, // 标签式多步生成
   { path: 'a/:id', lazy: () => import('./pages/AdventureDetail') },
   { path: 'a/:id/services', lazy: () => import('./pages/Services') },
+  { path: 'a/:id/board', lazy: () => import('./pages/Board') }, // 组织方实时看板
   { path: 'contract/:id', lazy: () => import('./pages/Contract') }, // 签约 + 地图展开
   { path: 'play/:sid', lazy: () => import('./pages/play/PlayMap') },
   { path: 'play/:sid/node/:nodeId', lazy: () => import('./pages/play/TaskPage') },

@@ -133,8 +133,16 @@ export interface Adventure extends Omit<AdventureCard, 'node_count' | 'outline'>
   nodes: PublicNode[]
   unlocks: Unlock[]
   segments: Segment[]
-  finale?: { prompt: string; answer_spec: string }
+  /** answer 只在本会话终局解开后下发 */
+  finale?: { prompt: string; answer_spec: string; answer?: string }
   created_by: string
+  /** 人设只在服务端；前端只拿名字和开场白 */
+  npc: { name: string; greeting: string }
+}
+
+export interface NpcTurn {
+  role: 'user' | 'assistant'
+  content: string
 }
 
 export interface Shelf {
@@ -161,6 +169,8 @@ export interface Session {
   memories: { node_id: string; url: string; at: string }[]
   rating?: number
   finale_done: boolean
+  /** 团队手势挑战：拍照题要求队员在画面里比出来；旧会话没有 */
+  challenge?: string
 }
 
 /** 创建会话时返回令牌，前端存 localStorage，后续请求带 X-Session-Token */
@@ -176,6 +186,8 @@ export interface PlayState {
   reveals: Record<string, Reveal>
   /** 已领取的提示正文 */
   hints: Record<string, string[]>
+  /** 组织方通知：只下发给未完赛会话，过期即不再返回 */
+  broadcast?: Broadcast
 }
 
 export interface Reveal {
@@ -184,11 +196,14 @@ export interface Reveal {
   fragment?: string
   rationale: string
   answer: string
+  story?: string
 }
 
 export interface AnswerResult {
   correct: boolean
   message: string
+  /** 拍照题由 AI 视觉判定；false/缺省 = 退回人审 */
+  judged?: boolean
   reveal?: Reveal
   newly_unlocked: string[]
   finished: boolean
@@ -290,6 +305,35 @@ export interface LobbyActivity {
   adventure: AdventureCard
   progress: number
   started_at: string
+}
+
+/** 组织方推给在玩队伍的一句话；玩家端按 at 去重 */
+export interface Broadcast {
+  text: string
+  at: string
+}
+
+/** 组织方看板的一支队伍：位置是最近解出（否则到达）的节点，坐标取自活动公开视图；只给标题不给地名 */
+export interface BoardTeam {
+  rank: number
+  session_id: string
+  team_name: string
+  team_size: number
+  solved: number
+  total: number
+  score: number
+  hints_used: number
+  started_at: string
+  elapsed_sec: number
+  finished: boolean
+  node_id?: string
+  node_title?: string
+}
+
+export interface Board {
+  adventure: AdventureCard
+  teams: BoardTeam[]
+  broadcast?: Broadcast
 }
 
 /** 个人主页。无账号体系：真实数据来自本机会话令牌，另附一份演示用户的历史让首屏饱满 */

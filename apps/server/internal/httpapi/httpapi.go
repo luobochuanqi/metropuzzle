@@ -5,6 +5,7 @@ import (
 	"context"
 	"crypto/rand"
 	"crypto/subtle"
+	"encoding/base64"
 	"encoding/hex"
 	"encoding/json"
 	"errors"
@@ -19,6 +20,8 @@ import (
 	"time"
 
 	"github.com/luobochuanqi/metropuzzle/apps/server/internal/community"
+	"github.com/luobochuanqi/metropuzzle/apps/server/internal/judge"
+	"github.com/luobochuanqi/metropuzzle/apps/server/internal/llm"
 	"github.com/luobochuanqi/metropuzzle/apps/server/internal/model"
 	"github.com/luobochuanqi/metropuzzle/apps/server/internal/play"
 	"github.com/luobochuanqi/metropuzzle/apps/server/internal/services"
@@ -39,6 +42,7 @@ type Deps struct {
 	Tags       []model.ThemeTag
 	UploadDir  string
 	LLMEnabled bool
+	LLM        *llm.Client
 	MCPEnabled bool
 	Version    string
 	Web        http.Handler
@@ -59,6 +63,8 @@ func New(d Deps) http.Handler {
 	mux.HandleFunc("GET /api/adventures", a.adventures)
 	mux.HandleFunc("GET /api/adventures/{id}", a.adventure)
 	mux.HandleFunc("GET /api/adventures/{id}/services", a.services)
+	mux.HandleFunc("GET /api/adventures/{id}/board", a.board)
+	mux.HandleFunc("POST /api/adventures/{id}/broadcast", a.broadcast)
 	mux.HandleFunc("POST /api/sessions", a.createSession)
 	mux.HandleFunc("GET /api/sessions/{id}", a.withSession(a.state))
 	mux.HandleFunc("POST /api/sessions/{id}/arrive", a.withSession(a.arrive))
@@ -68,6 +74,7 @@ func New(d Deps) http.Handler {
 	mux.HandleFunc("POST /api/sessions/{id}/memories", a.withSession(a.memory))
 	mux.HandleFunc("POST /api/sessions/{id}/finale", a.withSession(a.finale))
 	mux.HandleFunc("POST /api/sessions/{id}/rating", a.withSession(a.rating))
+	mux.HandleFunc("POST /api/sessions/{id}/npc", a.npcChat)
 	mux.HandleFunc("GET /api/rankings", a.rankings)
 	mux.HandleFunc("GET /api/lobby", a.lobby)
 	mux.HandleFunc("GET /api/me", a.me)
@@ -251,10 +258,6 @@ func (a *api) withSession(h sessionHandler) http.HandlerFunc {
 // errHandled 表示处理器已自行写出响应。
 var errHandled = errors.New("handled")
 
-func (a *api) state(w http.ResponseWriter, r *http.Request, adv *model.Adventure, s *model.Session) (any, error) {
-	return play.StateOf(adv, s), nil
-}
-
 type nodeReq struct {
 	NodeID string `json:"node_id"`
 	Answer string `json:"answer"`
@@ -314,11 +317,42 @@ func (a *api) rating(w http.ResponseWriter, r *http.Request, adv *model.Adventur
 }
 
 func (a *api) photo(w http.ResponseWriter, r *http.Request, adv *model.Adventure, s *model.Session) (any, error) {
-	nodeID, url, err := a.saveUpload(w, r, s, "", nil)
+	var n *model.Node
+	nodeID, url, err := a.saveUpload(w, r, s, "", func(id string) (err error) { n, err = play.PhotoNode(adv, s, id); return err })
 	if err != nil {
 		return nil, err
 	}
-	return play.SubmitPhoto(adv, s, nodeID, url, time.Now())
+	return play.SubmitPhoto(adv, s, nodeID, url, a.judgePhoto(r.Context(), n, s, url), time.Now())
+}
+
+// maxJudgeBytes 送模型的照片上限：前端已压到 1600px 内，超过说明没压，直接人审。
+const maxJudgeBytes = 4 << 20
+
+// judgePhoto 调视觉模型判定；未配置、照片过大或格式模型读不了、超时出错都返回 nil，退回人审，不阻塞游玩。
+func (a *api) judgePhoto(ctx context.Context, n *model.Node, s *model.Session, url string) *play.PhotoVerdict {
+	if !a.LLM.Enabled() {
+		return nil
+	}
+	b, err := os.ReadFile(filepath.Join(a.UploadDir, strings.TrimPrefix(url, "/uploads/")))
+	if err != nil || len(b) > maxJudgeBytes {
+		slog.Warn("photo judge skipped", "session", s.ID, "node", n.ID, "bytes", len(b), "err", err)
+		return nil
+	}
+	ctype := http.DetectContentType(b)
+	if ctype != "image/jpeg" && ctype != "image/png" && ctype != "image/webp" {
+		slog.Warn("photo judge skipped", "session", s.ID, "node", n.ID, "type", ctype)
+		return nil
+	}
+	ctx, cancel := context.WithTimeout(ctx, 25*time.Second)
+	defer cancel()
+	start := time.Now()
+	v, err := judge.Photo(ctx, a.LLM, n, s.Challenge, "data:"+ctype+";base64,"+base64.StdEncoding.EncodeToString(b))
+	if err != nil {
+		slog.Warn("photo judge failed, fallback to manual review", "session", s.ID, "node", n.ID, "err", err)
+		return nil
+	}
+	slog.Info("photo judged", "session", s.ID, "node", n.ID, "pass", v.Pass, "reason", v.Reason, "ms", time.Since(start).Milliseconds())
+	return v
 }
 
 // memory 点位拍照记忆：不参与任务判定，但节点必须已解锁（防止提前看到不该去的地方）。

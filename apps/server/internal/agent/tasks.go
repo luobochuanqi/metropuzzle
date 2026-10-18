@@ -21,6 +21,11 @@ type draft struct {
 	spec    string
 	story   string
 	points  int
+
+	pattern string // 大模型出题用的模式 key；模板出题为空
+	cloud   string // 云玩家攻击结论：""=未攻击 held=没答出 broken=答出 error=攻击失败 offline=改为到场拍照
+	rounds  int    // 被打回重出的轮数
+	breaks  int    // 被云玩家攻破的次数
 }
 
 // option 一个特征可以实例化成的任务形态。
@@ -78,6 +83,31 @@ func (p *pipeline) s4Tasks(ctx context.Context) error {
 		}
 		p.drafts[i] = buildDraft(sp, best, prev, i)
 	}
+	title := "题目已实例化"
+	data := map[string]any{}
+	var via string
+	if p.g.lm.Enabled() {
+		p.authorAll(ctx)
+		modes, diffs = modes[:0], diffs[:0]
+		llmN, breaks, rounds, held := 0, 0, 0, 0
+		var pats []string
+		for _, d := range p.drafts {
+			modes = append(modes, d.task.Mode)
+			diffs = append(diffs, d.task.Difficulty)
+			if d.pattern != "" {
+				llmN++
+				pats = append(pats, d.pattern)
+			}
+			breaks += d.breaks
+			rounds += d.rounds
+			if d.cloud == "held" {
+				held++
+			}
+		}
+		title = "题目已出好"
+		via = fmt.Sprintf("%d 题由大模型按谜题模式出题（种子 %04d）；云玩家攻破 %d 次、打回重出 %d 轮，%d 题云玩家答不出", llmN, p.seed%10000, breaks, rounds, held)
+		data = map[string]any{"patterns": pats, "seed": p.seed % 10000, "breaks": breaks, "rounds": rounds, "held": held}
+	}
 	counts := map[model.TaskMode]int{}
 	for _, m := range modes {
 		counts[m]++
@@ -88,8 +118,13 @@ func (p *pipeline) s4Tasks(ctx context.Context) error {
 			parts = append(parts, fmt.Sprintf("%s×%d", modeName[m], counts[m]))
 		}
 	}
-	p.emit("S4", "done", "题目已实例化", fmt.Sprintf("%d 道题全部锚定到现场可验证特征：%s；每题四级提示阶梯", len(p.drafts), strings.Join(parts, "、")),
-		map[string]any{"modes": modes, "difficulty": diffs})
+	if via == "" {
+		via = fmt.Sprintf("%d 道题全部锚定到现场可验证特征：%s；每题四级提示阶梯", len(p.drafts), strings.Join(parts, "、"))
+	} else {
+		via += "：" + strings.Join(parts, "、")
+	}
+	data["modes"], data["difficulty"] = modes, diffs
+	p.emit("S4", "done", title, via, data)
 	return nil
 }
 

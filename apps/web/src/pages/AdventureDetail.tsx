@@ -1,12 +1,12 @@
 import {
   BookOpenText, Bed, CaretDown, CaretRight, CheckCircle, Footprints, ForkKnife, Heart, Lightbulb, MapPinLine, PuzzlePiece, ShareNetwork,
-  Signpost, Ticket, Train, Trophy, WarningCircle,
+  PresentationChart, Signpost, Ticket, Train, Trophy, WarningCircle,
 } from '@phosphor-icons/react'
 import { useMemo, useState } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router'
 import { api } from '../api/client'
 import { AdventureCard } from '../components/AdventureCard'
-import { BottomBar, Button, Carousel, ErrorState, NavBar, Page, Section, Skeleton, Stars, Tag, toast } from '../components/ui'
+import { BottomBar, Button, Carousel, Cell, ErrorState, NavBar, Page, Section, Skeleton, Stars, Tag, toast } from '../components/ui'
 import { difficultyMark, dur, formatLabel, wan } from '../lib/labels'
 import { shareLink } from '../lib/share'
 import { useAsync } from '../lib/useAsync'
@@ -200,6 +200,17 @@ export function Component() {
           ))}
           <CaretRight size={16} className="dt-svc__arrow" />
         </Link>
+      </Section>
+
+      <Section title="组织方" sub="带队办活动时用">
+        <div className="dt-card">
+          <Cell
+            icon={<PresentationChart size={22} weight="duotone" />}
+            title="实时看板"
+            desc="各队位置与排名，一键推送通知"
+            to={`/a/${a.id}/board`}
+          />
+        </div>
       </Section>
 
       {teams.length ? (

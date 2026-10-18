@@ -1,0 +1,10 @@
+/* 游玩地图上的组织方通知条：顶部胶囊之下、右侧工具栏左侧 */
+.bc-banner {
+  position: absolute; top: calc(64px + var(--safe-t)); left: 12px; right: 76px; z-index: var(--z-map-overlay);
+  display: flex; align-items: flex-start; gap: 8px; padding: 10px 12px; border-radius: var(--r-m);
+  background: var(--orange); color: #fff; font-size: var(--fs-s); line-height: 1.5; box-shadow: var(--shadow-3);
+}
+.bc-banner > svg { flex: none; margin-top: 2px; }
+.bc-banner > span { flex: 1; min-width: 0; word-break: break-word; }
+.bc-banner small { display: block; opacity: .85; font-size: var(--fs-xxs); }
+.bc-banner button { flex: none; height: 24px; padding: 0 8px; border: 0; border-radius: var(--r-round); background: rgb(255 255 255/.22); color: #fff; font-size: var(--fs-xs); }

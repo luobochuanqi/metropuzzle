@@ -7,7 +7,7 @@
 - 代码注释用中文，简洁有效：写意图与约束，不复述代码。禁止 `// ====` 之类装饰分隔符。
 - 错误显式处理，输出必要日志（Go 用 `log/slog`；HTTP 错误体统一 `{"error":"中文可读信息"}`）。
 - Go 只用标准库 + `modernc.org/sqlite`；前端新增依赖需轻量且有明确理由。
-- 不写样板测试。只给有风险的纯逻辑留测试（现有：`internal/play` 解锁/计分/终局，`internal/agent` 口令长度、Held-Karp、主题标签必须命中词库，`internal/geo` 坐标往返）。
+- 不写样板测试。只给有风险的纯逻辑留测试（现有：`internal/play` 解锁/计分/终局，`internal/agent` 口令长度、Held-Karp、主题标签必须命中词库、视觉细节交叉印证，`internal/geo` 坐标往返）。
 - 提交前跑 `pnpm check`。提交信息用中文、简短；行尾必须 LF（`.gitattributes` 已配置，新二进制扩展名要登记）。
 
 ## 核心契约（改动前先读）
@@ -28,6 +28,7 @@
 演示环境：`http://101.200.145.184:5090`，systemd 服务 `metropuzzle-mvp`，目录 `/srv/metropuzzle`（二进制、`.env`、`var/` 数据）。凭据不入库，向队长索取。
 
 - 更新：`CGO_ENABLED=0 GOOS=linux GOARCH=amd64` 交叉编译（先 `pnpm build:web`）→ 上传为 `/srv/metropuzzle/metropuzzle` → `systemctl restart metropuzzle-mvp`。
+- 看图缓存：生成时视觉挖掘按图片 URL 缓存在同一个 SQLite。新环境先跑一次 `genbench -data /srv/metropuzzle/var`（同法交叉编译 `./cmd/genbench`），把 57 个精调点位的看图结果预热进库，现场生成即可全部命中缓存（实测热缓存 13–22 秒）。
 - 同机还有一个**无关的** `metropuzzle.service`（`/opt/metropuzzle`，Node，127.0.0.1:4173），名字相近，切勿改动其 unit、用户或目录。
 
 ## 哲学

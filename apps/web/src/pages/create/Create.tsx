@@ -1,7 +1,7 @@
 import type { Icon } from '@phosphor-icons/react'
 import {
-  ArrowLeft, ArrowRight, BookOpen, Check, Clock, Coffee, Lightning, MagicWand, MagnifyingGlass, MapPin, Path, PencilSimple,
-  PersonSimpleWalk, PuzzlePiece, ShieldCheck, Sparkle, TreeStructure, WarningCircle, X,
+  ArrowCounterClockwise, ArrowLeft, ArrowRight, BookOpen, Check, Clock, Coffee, Eye, Images, Lightning, MagicWand, MagnifyingGlass, MapPin, Path,
+  PencilSimple, PersonSimpleWalk, PuzzlePiece, Robot, ShieldCheck, Sparkle, TreeStructure, WarningCircle, X,
 } from '@phosphor-icons/react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router'
@@ -38,12 +38,13 @@ const PACE_LABEL: Record<Pace, string> = { relaxed: '慢慢逛', normal: '边走
 const MIN_TAGS = 3
 const MAX_TAGS = 6
 
-/** 流水线七个阶段：事件没到之前也先摆出来，让用户看到完整的工序 */
+/** 流水线八个阶段：事件没到之前也先摆出来，让用户看到完整的工序 */
 const STAGES: { key: string; title: string; icon: Icon }[] = [
   { key: 'S0', title: '理解你的偏好', icon: Sparkle },
   { key: 'S1', title: '搭建玩法骨架', icon: TreeStructure },
   { key: 'S2', title: '检索候选地点', icon: MagnifyingGlass },
   { key: 'S3', title: '规划步行动线', icon: Path },
+  { key: 'S3.5', title: 'AI 看图挖细节', icon: Eye },
   { key: 'S4', title: '设计现场谜题', icon: PuzzlePiece },
   { key: 'S5', title: '撰写世界观', icon: BookOpen },
   { key: 'S6', title: '质量校验', icon: ShieldCheck },
@@ -60,6 +61,30 @@ type StageData = {
   difficulty?: number[]
   title?: string
   checks?: { pass: boolean }[]
+  trusted?: number
+  pending?: number
+  images?: number
+  breaks?: number
+  rounds?: number
+  /** 阶段内的逐条动态：mine 看图 / attack 云玩家攻击 / reauthor 打回重出 */
+  kind?: 'mine' | 'attack' | 'reauthor'
+  broken?: boolean
+}
+
+/** 看图、攻击、重出的逐条动态：AI 自己和自己对抗的过程要让人看见 */
+function FeedItem({ e }: { e: GenEvent }) {
+  const d = e.data as StageData
+  const tone = d.kind === 'mine' ? 'mine' : d.kind === 'reauthor' ? 'redo' : d.broken ? 'broken' : 'held'
+  const Ico = d.kind === 'mine' ? Images : d.kind === 'reauthor' ? ArrowCounterClockwise : Robot
+  return (
+    <li className="cr-feed__item" data-tone={tone}>
+      <Ico size={14} weight="bold" />
+      <span>
+        <b>{e.title}</b>
+        {e.detail ? ` · ${e.detail}` : ''}
+      </span>
+    </li>
+  )
 }
 
 /** 阶段产出的一句话摘要：把真实数据摆出来，而不是转圈 */
@@ -74,9 +99,12 @@ function stageSummary(e: GenEvent): string | undefined {
       return d.candidates ? `从地点库筛出 ${d.candidates} 个候选` : undefined
     case 'S3':
       return d.km ? `${d.km.toFixed(1)} km · 步行约 ${d.minutes} 分钟` : undefined
+    case 'S3.5':
+      return d.images ? `${d.images} 张照片 · ${d.trusted ?? 0} 处细节经多图印证 · ${d.pending ?? 0} 处待踩点` : undefined
     case 'S4':
       return d.modes?.length
-        ? `${[...new Set(d.modes)].map((m) => TASK_MODE[m as keyof typeof TASK_MODE] ?? m).join('、')} · 难度 ${(d.difficulty ?? []).join('/')}`
+        ? `${[...new Set(d.modes)].map((m) => TASK_MODE[m as keyof typeof TASK_MODE] ?? m).join('、')} · 难度 ${(d.difficulty ?? []).join('/')}` +
+            (d.breaks !== undefined ? ` · 云玩家攻破 ${d.breaks} 次、重出 ${d.rounds ?? 0} 轮` : '')
         : undefined
     case 'S5':
       return d.title ? `《${d.title}》` : undefined
@@ -436,9 +464,14 @@ function Generating({ jobId, onRetry, onBack, onOpen }: { jobId: string; onRetry
       <ol className="cr-stages k-card">
         {STAGES.map((s) => {
           const e = latest[s.key]
-          const st = !e ? 'wait' : e.status === 'fail' ? 'fail' : e.status === 'warn' ? 'warn' : s.key === lastStage && !finished && !failed ? 'run' : 'done'
+          const running = s.key === lastStage && !finished && !failed
+          // 阶段内的逐条动态（看图 / 攻击 / 重出）进下方列表，不顶掉阶段标题，也不把进行中的阶段染成「已调整」
+          const live = Boolean((e?.data as StageData | undefined)?.kind)
+          const st = !e ? 'wait' : e.status === 'fail' ? 'fail' : running ? 'run' : e.status === 'warn' ? 'warn' : 'done'
           const Ico = s.icon
           const summary = e ? stageSummary(e) : undefined
+          const feed = events.filter((x) => x.stage === s.key && (x.data as StageData | undefined)?.kind).slice(-6)
+          const detail = live ? undefined : st === 'run' || st === 'warn' || st === 'fail' ? (e?.detail ?? summary) : (summary ?? e?.detail)
           return (
             <li key={s.key} className="cr-stage" data-st={st}>
               <span className="cr-stage__icon">
@@ -446,12 +479,19 @@ function Generating({ jobId, onRetry, onBack, onOpen }: { jobId: string; onRetry
               </span>
               <div className="cr-stage__main">
                 <div className="cr-stage__title">
-                  {e?.title ?? s.title}
+                  {live ? s.title : (e?.title ?? s.title)}
                   <span className="cr-stage__st">
                     {st === 'done' ? '完成' : st === 'run' ? '进行中' : st === 'warn' ? '已调整' : st === 'fail' ? '失败' : '等待'}
                   </span>
                 </div>
-                {summary || e?.detail ? <div className="cr-stage__detail">{st === 'run' || st === 'warn' || st === 'fail' ? (e?.detail ?? summary) : (summary ?? e?.detail)}</div> : null}
+                {detail ? <div className="cr-stage__detail">{detail}</div> : null}
+                {feed.length ? (
+                  <ul className="cr-feed">
+                    {feed.map((x) => (
+                      <FeedItem key={x.seq} e={x} />
+                    ))}
+                  </ul>
+                ) : null}
               </div>
             </li>
           )

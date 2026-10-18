@@ -4,6 +4,7 @@ package play
 import (
 	"errors"
 	"fmt"
+	"math/rand/v2"
 	"slices"
 	"strings"
 	"time"
@@ -32,12 +33,15 @@ const FinaleBonus = 30
 // DefaultGPSToleranceM gps 类答案默认判定半径。
 const DefaultGPSToleranceM = 80
 
+// Challenges 会话手势挑战：拍照题要求队员在画面里比出来，网图无法满足；公开下发，不是秘密。
+var Challenges = []string{"比耶", "竖大拇指", "双手比心", "单手比 OK", "握拳举过头顶", "张开五指挡在镜头一角", "双手比框", "伸出三根手指"}
+
 func NewSession(a *model.Adventure, id, token, team string, size int, now time.Time) *model.Session {
 	s := &model.Session{
 		ID: id, Token: token, AdventureID: a.ID, TeamName: team, TeamSize: size,
 		Unlocked: []string{}, Solved: []string{}, Arrived: []string{},
 		HintsUsed: map[string]int{}, Attempts: map[string]int{}, Photos: []model.Photo{}, Memories: []model.Photo{},
-		StartedAt: now,
+		StartedAt: now, Challenge: Challenges[rand.IntN(len(Challenges))],
 	}
 	for _, u := range a.Unlocks {
 		if u.From == "" && u.Condition != model.OnAnyKOf {
@@ -55,11 +59,14 @@ type Reveal struct {
 	Fragment  string `json:"fragment,omitempty"`
 	Rationale string `json:"rationale"`
 	Answer    string `json:"answer"`
+	Story     string `json:"story,omitempty"`
 }
 
 type AnswerResult struct {
-	Correct       bool           `json:"correct"`
-	Message       string         `json:"message"`
+	Correct bool   `json:"correct"`
+	Message string `json:"message"`
+	// Judged 拍照题由视觉模型给出了判定；false 表示退回人审
+	Judged        bool           `json:"judged,omitempty"`
 	Reveal        *Reveal        `json:"reveal,omitempty"`
 	NewlyUnlocked []string       `json:"newly_unlocked"`
 	Finished      bool           `json:"finished"`
@@ -126,8 +133,14 @@ func Answer(a *model.Adventure, s *model.Session, nodeID, input string, now time
 	return solve(a, s, n, now), nil
 }
 
-// SubmitPhoto 记录照片并视为完成；校验为人审占位，结果页如实标注"待人审"。
-func SubmitPhoto(a *model.Adventure, s *model.Session, nodeID, url string, now time.Time) (*AnswerResult, error) {
+// PhotoVerdict 是视觉模型对一张任务照片的判定；Reason 是给玩家的可操作反馈。
+type PhotoVerdict struct {
+	Pass   bool   `json:"pass"`
+	Reason string `json:"reason"`
+}
+
+// PhotoNode 校验节点可接受拍照提交；落盘和调模型之前先拦住非法请求。
+func PhotoNode(a *model.Adventure, s *model.Session, nodeID string) (*model.Node, error) {
 	n, err := checkOpen(a, s, nodeID)
 	if err != nil {
 		return nil, err
@@ -135,9 +148,28 @@ func SubmitPhoto(a *model.Adventure, s *model.Session, nodeID, url string, now t
 	if n.Task == nil || n.Task.Answer.Type != "photo" {
 		return nil, ErrWrongType
 	}
+	return n, nil
+}
+
+// SubmitPhoto 按判定推进：v 为 nil 表示模型不可用，照片存档视为完成并标注"待人审"；
+// 判不过则不解题，玩家按 Reason 补拍重交。
+func SubmitPhoto(a *model.Adventure, s *model.Session, nodeID, url string, v *PhotoVerdict, now time.Time) (*AnswerResult, error) {
+	n, err := PhotoNode(a, s, nodeID)
+	if err != nil {
+		return nil, err
+	}
+	s.Attempts[nodeID]++
+	if v != nil && !v.Pass {
+		return &AnswerResult{Correct: false, Judged: true, Message: v.Reason, NewlyUnlocked: []string{}, Session: s}, nil
+	}
 	s.Photos = append(s.Photos, model.Photo{NodeID: nodeID, URL: url, At: now})
 	r := solve(a, s, n, now)
-	r.Message = "照片已存档 · 待人审。" + r.Message
+	if v == nil {
+		r.Message = "照片已存档 · 待人审。" + r.Message
+	} else {
+		r.Judged = true
+		r.Message = "AI 核验通过：" + v.Reason + "。" + strings.TrimPrefix(r.Message, "答对了。")
+	}
 	return r, nil
 }
 
@@ -284,7 +316,7 @@ func Finale(a *model.Adventure, s *model.Session, input string, now time.Time) (
 	}
 	s.Attempts["__finale"]++
 	if !MatchText(model.Answer{Value: a.Finale.Answer}, input) {
-		return &FinaleResult{Correct: false, Message: fmt.Sprintf("口令不对。按碎片的顺序再排一次（第 %d 次尝试）", s.Attempts["__finale"]), Session: s}, nil
+		return &FinaleResult{Correct: false, Message: fmt.Sprintf("口令不对。对照终局规则再排一次（第 %d 次尝试）", s.Attempts["__finale"]), Session: s}, nil
 	}
 	s.FinaleDone = true
 	s.Score += FinaleBonus
@@ -305,7 +337,7 @@ func RevealOf(n *model.Node) *Reveal {
 		r.POIName = n.POI.Name
 	}
 	if n.Task != nil {
-		r.Rationale = n.Task.Rationale
+		r.Rationale, r.Story = n.Task.Rationale, n.Task.Reveal
 		if n.Task.Answer.Type == "text" || n.Task.Answer.Type == "" {
 			r.Answer = n.Task.Answer.Value
 		}

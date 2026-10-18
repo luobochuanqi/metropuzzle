@@ -41,3 +41,23 @@ func TestHeldKarpFindsShortestOpenPath(t *testing.T) {
 		t.Fatalf("order %v is not monotonic", order)
 	}
 }
+
+// 交叉印证：同类型、同答案、描述相近且来自不同照片才算可信；同一张图重复列出不算两次。
+func TestCrossValidate(t *testing.T) {
+	per := map[string][]detail{
+		"a": {{Kind: "count", Value: "3", Desc: "正门上方拱窗的数量"}, {Kind: "count", Value: "3", Desc: "正门拱窗数"}},
+		"b": {{Kind: "count", Value: "3", Desc: "入口上方拱窗"}, {Kind: "count", Value: "3", Desc: "台阶的级数"}},
+		"c": {{Kind: "color", Value: "红色", Desc: "门框颜色"}},
+		"d": {{Kind: "color", Value: "红", Desc: "大门门框的颜色"}},
+	}
+	es := crossValidate("p", per, []string{"a", "b", "c", "d"})
+	trusted := 0
+	for _, e := range es {
+		if e.trusted() {
+			trusted++
+		}
+	}
+	if trusted != 2 || len(es) != 3 || len(es[0].Images) != 2 {
+		t.Fatalf("got %d trusted of %d: %+v", trusted, len(es), es)
+	}
+}

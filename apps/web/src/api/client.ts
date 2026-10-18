@@ -1,8 +1,9 @@
 import type {
-  Adventure, AdventureCard, AnswerResult, CityEvent, Enrollment, EventDraft, EventKind, FinaleResult, GenEvent, GenerateRequest,
-  HintResult, LobbyActivity, MapPOI, Meta, PlayState, Post, PostDraft, PostTab, Profile, Rankings, ServiceBundle, Session,
+  Adventure, AdventureCard, AnswerResult, Board, Broadcast, CityEvent, Enrollment, EventDraft, EventKind, FinaleResult, GenEvent, GenerateRequest,
+  HintResult, LobbyActivity, MapPOI, Meta, NpcTurn, PlayState, Post, PostDraft, PostTab, Profile, Rankings, ServiceBundle, Session,
   SessionCreated, ShareCard, Shelf,
 } from './types'
+import { shrink } from '../lib/shrink'
 
 export class ApiError extends Error {
   constructor(public status: number, message: string) {
@@ -58,6 +59,9 @@ export const api = {
   adventures: (origin?: string) => request<AdventureCard[]>(`/api/adventures${origin ? `?origin=${origin}` : ''}`),
   adventure: (id: string) => request<Adventure>(`/api/adventures/${id}`),
   services: (id: string) => request<ServiceBundle>(`/api/adventures/${id}/services`),
+  /** 组织方看板：与发布活动一样无鉴权（演示期没有组织方账号） */
+  board: (id: string) => request<Board>(`/api/adventures/${id}/board`),
+  broadcast: (id: string, text: string) => post<Broadcast>(`/api/adventures/${id}/broadcast`, { text }),
   rankings: (board: Rankings['board'], adventureId?: string) =>
     request<Rankings>(`/api/rankings?board=${board}${adventureId ? `&adventure_id=${adventureId}` : ''}`),
   lobby: () => request<LobbyActivity[]>('/api/lobby'),
@@ -80,10 +84,14 @@ export const api = {
   hint: (id: string, nodeId: string) => post<HintResult>(`/api/sessions/${id}/hint`, { node_id: nodeId }, id),
   finale: (id: string, answer: string) => post<FinaleResult>(`/api/sessions/${id}/finale`, { answer }, id),
   rate: (id: string, stars: number) => post<Session>(`/api/sessions/${id}/rating`, { stars }, id),
-  uploadPhoto(id: string, nodeId: string, file: Blob) {
+  /** image 为压缩后的 data URI；node_id 告诉 NPC 玩家正在看哪一站 */
+  npc: (id: string, body: { message: string; history: NpcTurn[]; image?: string; node_id?: string }) =>
+    post<{ reply: string }>(`/api/sessions/${id}/npc`, body, id),
+  /** 任务照片会送视觉模型判定：先压缩，判定慢且贵的是大图 */
+  async uploadPhoto(id: string, nodeId: string, file: Blob) {
     const fd = new FormData()
     fd.set('node_id', nodeId)
-    fd.set('file', file)
+    fd.set('file', await shrink(file))
     return request<AnswerResult>(`/api/sessions/${id}/photo`, { method: 'POST', body: fd, sessionId: id })
   },
   /** 点位拍照记忆：不影响任务判定，只进行程记录与海报 */

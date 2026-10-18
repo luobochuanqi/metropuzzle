@@ -17,6 +17,8 @@
 
 ## 文档索引
 
+- [finals-plan.md](finals-plan.md) —— 决赛改进方案：初赛反馈诊断、「金融都市」打磨、出题升级、多模态判定、路演叙事
+
 ### architecture/（负责人本人）
 
 - [system-architecture.md](architecture/system-architecture.md) —— 技术栈选型、模块拓扑、运行时架构

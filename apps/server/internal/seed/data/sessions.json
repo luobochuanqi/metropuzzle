@@ -3975,5 +3975,237 @@
     "elapsed_sec": 0,
     "photos": [],
     "finale_done": false
+  },
+  {
+    "id": "seed-live-ljz-02",
+    "token": "seed-4ba9a8eacf96",
+    "adventure_id": "lujiazui-finance",
+    "team_name": "金融城早鸟",
+    "team_size": 4,
+    "unlocked_nodes": [
+      "ljz-n1-bridge",
+      "ljz-n2-pearl",
+      "ljz-n3-jinmao",
+      "ljz-n4-swfc",
+      "ljz-n5-shanghai-tower",
+      "ljz-n6-green",
+      "ljz-n7-binjiang"
+    ],
+    "solved_nodes": [
+      "ljz-n1-bridge",
+      "ljz-n2-pearl",
+      "ljz-n3-jinmao",
+      "ljz-n4-swfc",
+      "ljz-n5-shanghai-tower",
+      "ljz-n6-green"
+    ],
+    "arrived_nodes": [
+      "ljz-n1-bridge",
+      "ljz-n2-pearl",
+      "ljz-n3-jinmao",
+      "ljz-n4-swfc",
+      "ljz-n5-shanghai-tower",
+      "ljz-n6-green",
+      "ljz-n7-binjiang"
+    ],
+    "hints_used": {
+      "ljz-n3-jinmao": 1
+    },
+    "attempts": {
+      "ljz-n1-bridge": 1,
+      "ljz-n2-pearl": 1,
+      "ljz-n3-jinmao": 1,
+      "ljz-n4-swfc": 2,
+      "ljz-n5-shanghai-tower": 1,
+      "ljz-n6-green": 1
+    },
+    "score": 72,
+    "started_at": "2026-10-16T22:40:00+08:00",
+    "elapsed_sec": 0,
+    "photos": [],
+    "finale_done": false
+  },
+  {
+    "id": "seed-live-ljz-03",
+    "token": "seed-69ceb8c8f9e5",
+    "adventure_id": "lujiazui-finance",
+    "team_name": "看楼不看手机",
+    "team_size": 3,
+    "unlocked_nodes": [
+      "ljz-n1-bridge",
+      "ljz-n2-pearl",
+      "ljz-n3-jinmao",
+      "ljz-n4-swfc",
+      "ljz-n5-shanghai-tower"
+    ],
+    "solved_nodes": [
+      "ljz-n1-bridge",
+      "ljz-n2-pearl",
+      "ljz-n3-jinmao",
+      "ljz-n4-swfc"
+    ],
+    "arrived_nodes": [
+      "ljz-n1-bridge",
+      "ljz-n2-pearl",
+      "ljz-n3-jinmao",
+      "ljz-n4-swfc"
+    ],
+    "hints_used": {
+      "ljz-n2-pearl": 2
+    },
+    "attempts": {
+      "ljz-n1-bridge": 1,
+      "ljz-n2-pearl": 3,
+      "ljz-n3-jinmao": 1,
+      "ljz-n4-swfc": 1
+    },
+    "score": 45,
+    "started_at": "2026-10-16T23:05:00+08:00",
+    "elapsed_sec": 0,
+    "photos": [],
+    "finale_done": false
+  },
+  {
+    "id": "seed-live-ljz-04",
+    "token": "seed-3b553a020d2d",
+    "adventure_id": "lujiazui-finance",
+    "team_name": "江边吹风组",
+    "team_size": 2,
+    "unlocked_nodes": [
+      "ljz-n1-bridge",
+      "ljz-n2-pearl",
+      "ljz-n3-jinmao",
+      "ljz-n4-swfc"
+    ],
+    "solved_nodes": [
+      "ljz-n1-bridge",
+      "ljz-n2-pearl",
+      "ljz-n3-jinmao"
+    ],
+    "arrived_nodes": [
+      "ljz-n1-bridge",
+      "ljz-n2-pearl",
+      "ljz-n3-jinmao",
+      "ljz-n4-swfc"
+    ],
+    "hints_used": {},
+    "attempts": {
+      "ljz-n1-bridge": 1,
+      "ljz-n2-pearl": 1,
+      "ljz-n3-jinmao": 1
+    },
+    "score": 38,
+    "started_at": "2026-10-16T23:15:00+08:00",
+    "elapsed_sec": 0,
+    "photos": [],
+    "finale_done": false
+  },
+  {
+    "id": "seed-live-ljz-05",
+    "token": "seed-daae822ac7f0",
+    "adventure_id": "lujiazui-finance",
+    "team_name": "实习生周末团",
+    "team_size": 5,
+    "unlocked_nodes": [
+      "ljz-n1-bridge",
+      "ljz-n2-pearl",
+      "ljz-n3-jinmao"
+    ],
+    "solved_nodes": [
+      "ljz-n1-bridge",
+      "ljz-n2-pearl"
+    ],
+    "arrived_nodes": [
+      "ljz-n1-bridge",
+      "ljz-n2-pearl"
+    ],
+    "hints_used": {
+      "ljz-n2-pearl": 1
+    },
+    "attempts": {
+      "ljz-n1-bridge": 2,
+      "ljz-n2-pearl": 1
+    },
+    "score": 23,
+    "started_at": "2026-10-16T23:25:00+08:00",
+    "elapsed_sec": 0,
+    "photos": [],
+    "finale_done": false
+  },
+  {
+    "id": "seed-live-ljz-06",
+    "token": "seed-4037dab0be92",
+    "adventure_id": "lujiazui-finance",
+    "team_name": "数窗户的人",
+    "team_size": 2,
+    "unlocked_nodes": [
+      "ljz-n1-bridge",
+      "ljz-n2-pearl"
+    ],
+    "solved_nodes": [
+      "ljz-n1-bridge"
+    ],
+    "arrived_nodes": [
+      "ljz-n1-bridge",
+      "ljz-n2-pearl"
+    ],
+    "hints_used": {},
+    "attempts": {
+      "ljz-n1-bridge": 1
+    },
+    "score": 12,
+    "started_at": "2026-10-16T23:35:00+08:00",
+    "elapsed_sec": 0,
+    "photos": [],
+    "finale_done": false
+  },
+  {
+    "id": "seed-live-ljz-07",
+    "token": "seed-7f902ade400f",
+    "adventure_id": "lujiazui-finance",
+    "team_name": "带爸妈来看塔",
+    "team_size": 4,
+    "unlocked_nodes": [
+      "ljz-n1-bridge",
+      "ljz-n2-pearl"
+    ],
+    "solved_nodes": [
+      "ljz-n1-bridge"
+    ],
+    "arrived_nodes": [
+      "ljz-n1-bridge"
+    ],
+    "hints_used": {
+      "ljz-n1-bridge": 1
+    },
+    "attempts": {
+      "ljz-n1-bridge": 1
+    },
+    "score": 10,
+    "started_at": "2026-10-16T23:45:00+08:00",
+    "elapsed_sec": 0,
+    "photos": [],
+    "finale_done": false
+  },
+  {
+    "id": "seed-live-ljz-08",
+    "token": "seed-29b48d3b8a1e",
+    "adventure_id": "lujiazui-finance",
+    "team_name": "刚下二号线",
+    "team_size": 3,
+    "unlocked_nodes": [
+      "ljz-n1-bridge"
+    ],
+    "solved_nodes": [],
+    "arrived_nodes": [
+      "ljz-n1-bridge"
+    ],
+    "hints_used": {},
+    "attempts": {},
+    "score": 0,
+    "started_at": "2026-10-16T23:52:00+08:00",
+    "elapsed_sec": 0,
+    "photos": [],
+    "finale_done": false
   }
 ]

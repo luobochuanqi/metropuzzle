@@ -529,6 +529,13 @@
     "desc": "塔身主要结构单元的几何形状（两个字）",
     "value": "球体",
     "stable": true
+   },
+   {
+    "key": "sh-ljz-oriental-pearl-f4",
+    "kind": "count",
+    "desc": "两颗最大球体之间那段柱身上串着的小球数（阿拉伯数字）",
+    "value": "5",
+    "stable": true
    }
   ],
   "source": "curated",
@@ -626,6 +633,13 @@
     "desc": "幕墙玻璃在白天呈现的主色调（一个字）",
     "value": "灰",
     "stable": true
+   },
+   {
+    "key": "sh-ljz-jinmao-f4",
+    "kind": "shape",
+    "desc": "塔楼整条轮廓所模仿的中国传统建筑（两个字）",
+    "value": "宝塔",
+    "stable": true
    }
   ],
   "source": "curated",
@@ -674,6 +688,13 @@
     "kind": "color",
     "desc": "幕墙玻璃的主色调（一个字）",
     "value": "蓝",
+    "stable": true
+   },
+   {
+    "key": "sh-ljz-swfc-f4",
+    "kind": "shape",
+    "desc": "站远看塔顶贯通开口，顶边与底边哪条更长（四个字）",
+    "value": "上边更长",
     "stable": true
    }
   ],

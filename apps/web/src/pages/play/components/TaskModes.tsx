@@ -1,6 +1,6 @@
 // 七种任务形态的专属题面区：模式只改变「题面」的渲染，答案格、提示、提交七种共用。
 
-import { Camera, MagnifyingGlass, PushPin, SpeakerHigh } from '@phosphor-icons/react'
+import { Camera, HandPeace, MagnifyingGlass, PushPin, SpeakerHigh } from '@phosphor-icons/react'
 import { useRef, useState } from 'react'
 import type { Media, PublicNode, PublicTask } from '../../../api/types'
 import type { Spec } from './AnswerCells'
@@ -15,26 +15,45 @@ interface ModeProps {
   /** 照片类模式的真实文件；value 只用于显示「已选」状态 */
   onFile: (file: File) => void
   media: Media[]
+  /** 会话手势挑战，拍照题要求入镜 */
+  challenge?: string
 }
 
 const first = (list: Media[] | undefined, kind: string) => list?.find((m) => m.kind === kind)
 
-function PhotoPicker({ cta, value, onPick }: { cta: string; value: string; onPick: (file: File) => void }) {
+/** 选照片 + 预览：判定不通过时照片留着，对照理由补拍 */
+function PhotoPicker({ cta, value, challenge, onPick }: { cta: string; value: string; challenge?: string; onPick: (file: File) => void }) {
+  const [preview, setPreview] = useState<string>()
   return (
-    <label className="tm-pick">
-      <Camera size={18} weight="bold" />
-      {value ? `已选：${value}（点此重拍）` : cta}
-      <input
-        hidden
-        type="file"
-        accept="image/*"
-        capture="environment"
-        onChange={(e) => {
-          const file = e.target.files?.[0]
-          if (file) onPick(file)
-        }}
-      />
-    </label>
+    <>
+      {challenge ? (
+        <p className="tm-challenge">
+          <HandPeace size={20} weight="fill" />
+          <span>
+            本队手势 <b>{challenge}</b>
+            <small>拍照时让至少一位队员在画面里比出来，手伸进前景也算；网图里不会有它。</small>
+          </span>
+        </p>
+      ) : null}
+      {preview ? <img className="tm-shot" src={preview} alt="待提交的照片" /> : null}
+      <label className="tm-pick">
+        <Camera size={18} weight="bold" />
+        {value ? `已选：${value}（点此重拍）` : cta}
+        <input
+          hidden
+          type="file"
+          accept="image/*"
+          capture="environment"
+          onChange={(e) => {
+            const file = e.target.files?.[0]
+            if (!file) return
+            if (preview) URL.revokeObjectURL(preview)
+            setPreview(URL.createObjectURL(file))
+            onPick(file)
+          }}
+        />
+      </label>
+    </>
   )
 }
 
@@ -117,7 +136,7 @@ function Observe({ media, task }: ModeProps) {
 }
 
 /** 摄影：参考机位照默认压 40% 透明度，对齐后再按快门 */
-function PhotoReplicate({ media, task, value, setValue, onFile }: ModeProps) {
+function PhotoReplicate({ media, task, value, setValue, onFile, challenge }: ModeProps) {
   const ref0 = first(media, 'reference') ?? media[0]
   const [opacity, setOpacity] = useState(40)
   return (
@@ -138,6 +157,7 @@ function PhotoReplicate({ media, task, value, setValue, onFile }: ModeProps) {
         <PhotoPicker
           cta="开启相机拍摄"
           value={value}
+          challenge={challenge}
           onPick={(file) => {
             setValue(file.name)
             onFile(file)
@@ -146,7 +166,7 @@ function PhotoReplicate({ media, task, value, setValue, onFile }: ModeProps) {
       ) : (
         <p className="tm-note">按上面的机位说明拍一张，然后填写你抄下来的内容。</p>
       )}
-      <p className="tm-note">照片提交后进入人工核验队列。</p>
+      {task.answer_type === 'photo' ? <p className="tm-note">提交后 AI 对照现场实景核验；没过会告诉你差在哪，补拍再交。</p> : null}
     </section>
   )
 }
@@ -219,7 +239,7 @@ function Quiz({ task, value, setValue }: ModeProps) {
 }
 
 /** 体验：到店完成一件事。只有 answer_type=photo 才要凭证照片，action 类是自我声明 */
-function Experience({ task, node, value, setValue, onFile }: ModeProps) {
+function Experience({ task, node, value, setValue, onFile, challenge }: ModeProps) {
   const needsPhoto = task.answer_type === 'photo'
   return (
     <section className="tm">
@@ -232,6 +252,7 @@ function Experience({ task, node, value, setValue, onFile }: ModeProps) {
         <PhotoPicker
           cta="拍照提交凭证"
           value={value}
+          challenge={challenge}
           onPick={(file) => {
             setValue(file.name)
             onFile(file)

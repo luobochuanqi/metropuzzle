@@ -1,5 +1,5 @@
 import {
-  ArrowLeft, Camera, CaretUp, CheckCircle, CornersOut, Crosshair, LockSimple, NavigationArrow, PuzzlePiece, Storefront, UserPlus,
+  ArrowLeft, Camera, CaretUp, ChatCircleDots, CheckCircle, CornersOut, Crosshair, LockSimple, NavigationArrow, PuzzlePiece, Storefront, UserPlus,
 } from '@phosphor-icons/react'
 import type { Map as MlMap } from 'maplibre-gl'
 import { useEffect, useMemo, useRef, useState } from 'react'
@@ -13,6 +13,8 @@ import { CityMap } from '../../map/CityMap'
 import { gcjToWgs, wgsToGcj } from '../../map/coord'
 import { fitAll, PLAY_PADDING, routeLines, routeMarkers, stopsOf } from '../../map/route'
 import { amapUrl, copyText, gpsDistance } from './components/nav'
+import { BroadcastBanner } from './components/BroadcastBanner'
+import { NpcChat } from './components/NpcChat'
 import './play.css'
 
 /** 队友在同会话协作，进度可能被别人改动；户外场景不需要更密的轮询 */
@@ -34,6 +36,7 @@ export function Component() {
   const [gps, setGps] = useState<[number, number]>()
   const [uploading, setUploading] = useState<string>()
   const [now, setNow] = useState(Date.now)
+  const [npcOpen, setNpcOpen] = useState(false)
   const mapRef = useRef<MlMap | null>(null)
   const fileRef = useRef<HTMLInputElement>(null)
   const memoryFor = useRef<string>('')
@@ -213,6 +216,7 @@ export function Component() {
           </span>
         </div>
       </div>
+      <BroadcastBanner broadcast={data.broadcast} />
 
       <div className="pm-tools">
         <button
@@ -237,6 +241,10 @@ export function Component() {
         <button type="button" aria-label="邀请队友" onClick={() => void invite()}>
           <UserPlus size={20} weight="bold" />
           <span>组队</span>
+        </button>
+        <button type="button" aria-label={adventure.npc.name} onClick={() => setNpcOpen(true)}>
+          <ChatCircleDots size={20} weight="bold" />
+          <span>助理</span>
         </button>
       </div>
 
@@ -354,6 +362,7 @@ export function Component() {
           if (f) void uploadMemory(f)
         }}
       />
+      <NpcChat open={npcOpen} onClose={() => setNpcOpen(false)} sid={sid} nodeId={current?.id} npc={adventure.npc} />
     </div>
   )
 }

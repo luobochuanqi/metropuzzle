@@ -214,6 +214,16 @@
 .cr-stage[data-st='warn'] .cr-stage__st { color: #B86E00; }
 .cr-stage[data-st='fail'] .cr-stage__icon { background: var(--red-soft); color: var(--red); }
 .cr-stage[data-st='fail'] .cr-stage__st { color: var(--red); }
+.cr-feed { display: grid; gap: 4px; margin: 6px 0 0; padding: 0; list-style: none; }
+.cr-feed__item { display: flex; align-items: flex-start; gap: 6px; padding: 5px 8px; border-radius: var(--r-s); background: var(--card-sunken); font-size: var(--fs-xs); line-height: 1.5; color: var(--text-2); overflow-wrap: anywhere; animation: k-up var(--dur-3) var(--ease-out); }
+.cr-feed__item > svg { flex: none; margin-top: 3px; }
+.cr-feed__item b { font-weight: 600; color: var(--text-1); }
+.cr-feed__item[data-tone='mine'] > svg { color: var(--purple); }
+.cr-feed__item[data-tone='held'] > svg { color: var(--green); }
+.cr-feed__item[data-tone='broken'] { background: var(--red-soft); }
+.cr-feed__item[data-tone='broken'] > svg, .cr-feed__item[data-tone='broken'] b { color: var(--red); }
+.cr-feed__item[data-tone='redo'] { background: var(--gold-soft); }
+.cr-feed__item[data-tone='redo'] > svg { color: #B86E00; }
 
 .cr-result { margin: 12px var(--pad-x) 0; overflow: hidden; animation: k-up var(--dur-4) var(--ease-out); }
 .cr-result__img { height: 150px; }

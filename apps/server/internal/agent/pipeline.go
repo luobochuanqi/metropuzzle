@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"log/slog"
 	"math"
+	"math/rand/v2"
 	"regexp"
 	"slices"
 	"strings"
@@ -36,6 +37,13 @@ type pipeline struct {
 	zones  []string            // 与 route 等长的分区标签（region_unlock）
 	facts  map[string][]string // poi id → 笔记正文中抽取的事实句
 
+	evidence map[string]evidence // 证据 key → 证据（含待踩点的，供 A1.3 追溯）
+	pool     [][]evidence        // 与 route 等长：每站可出题的可信证据
+	corpus   map[string][]string // poi id → 该点位笔记正文
+	spoilers map[string]spoiler  // node id → 语义剧透判定（S6）
+	rng      *rand.Rand          // 本次生成的采样种子：同一片区两次生成走出不同的题
+	seed     uint64
+
 	adv *model.Adventure
 }
 
@@ -61,6 +69,7 @@ func (p *pipeline) run(ctx context.Context) {
 		{"S1", "选择赛制", p.s1Format},
 		{"S2", "召回地点", p.s2Recall},
 		{"S3", "规划动线", p.s3Route},
+		{"S3.5", "AI 看图挖细节", p.s35Mine},
 		{"S4", "出题", p.s4Tasks},
 		{"S5", "编织叙事", p.s5Narrative},
 		{"S6", "质量校验", p.s6Validate},
@@ -153,6 +162,7 @@ type contentNote struct {
 		PoiName string `json:"poiName"`
 		Name    string `json:"name"`
 	} `json:"poiList"`
+	ImageList []string `json:"imageList"`
 }
 
 type rankItem struct {
@@ -233,6 +243,9 @@ func (p *pipeline) s2Recall(ctx context.Context) error {
 		}
 		if poi.HasTicket {
 			sp.score *= 0.6 // 收费点位降权但不排除：门票正是转化触点
+		}
+		if sp.score > 0 {
+			sp.score += 0.06 * p.rng.Float64() // 采样扰动：分数相近的点位轮流入选
 		}
 		p.scored = append(p.scored, sp)
 	}

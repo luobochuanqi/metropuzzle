@@ -6,7 +6,9 @@ import (
 	"math"
 	"slices"
 	"strings"
+	"time"
 
+	"github.com/luobochuanqi/metropuzzle/apps/server/internal/llm"
 	"github.com/luobochuanqi/metropuzzle/apps/server/internal/model"
 	"github.com/luobochuanqi/metropuzzle/apps/server/internal/play"
 )
@@ -30,6 +32,7 @@ func (p *pipeline) s6Validate(ctx context.Context) error {
 	if err := play.Prepare(ctx, a, pois, p.g.rt); err != nil {
 		return err
 	}
+	p.spoilers = p.judgeSpoilers(ctx)
 	rules := p.rules()
 	var checks []model.Check
 	for round := 1; round <= maxRepairRounds; round++ {
@@ -81,7 +84,7 @@ func (p *pipeline) s6Validate(ctx context.Context) error {
 	return nil
 }
 
-var hardRule = map[string]bool{"A1.1": true, "A2.1": true, "A4.1": true, "T1": true, "T3": true, "T6": true, "T7": true, "T9": true}
+var hardRule = map[string]bool{"A1.1": true, "A1.2": true, "A1.3": true, "A2.1": true, "A4.1": true, "T1": true, "T3": true, "T6": true, "T7": true, "T9": true}
 
 func detailOf(cs []model.Check, id string) string {
 	for _, c := range cs {
@@ -112,16 +115,54 @@ func (p *pipeline) rules() []rule {
 			}
 			return true, fmt.Sprintf("%d 题均绑定 verifiable_features", len(checkpointsOf(a)))
 		}},
-		{id: "A1.2", title: "答案需到场才能获得（反云玩家）", check: func(a *model.Adventure) (bool, string) {
-			cs := checkpointsOf(a)
-			k := 0
-			for _, n := range cs {
-				if n.Task.Verify.AntiCloud {
-					k++
+		{id: "A1.2", title: "云玩家答不出（反云玩家）", check: func(a *model.Adventure) (bool, string) {
+			if !p.g.lm.Enabled() {
+				return true, "未配置大模型，云玩家攻击未运行；答案均锚定现场特征"
+			}
+			held, offline, untested := 0, 0, 0
+			for i, d := range p.drafts[:len(p.drafts)-1] {
+				switch d.cloud {
+				case "broken":
+					return false, fmt.Sprintf("n%d 被只看网络资料的云玩家答出", i+1)
+				case "held":
+					held++
+				case "error":
+					untested++
+				default:
+					offline++
 				}
 			}
-			pct := float64(k) / float64(len(cs))
-			return pct >= 0.6, fmt.Sprintf("%d/%d 题答案依赖长期不变的现场特征（门槛 60%%）", k, len(cs))
+			s := fmt.Sprintf("云玩家只拿笔记、简介与题面作答：%d 题全部答错", held)
+			if offline > 0 {
+				s += fmt.Sprintf("；%d 题需到场拍照或体验，无法云解", offline)
+			}
+			if untested > 0 {
+				s += fmt.Sprintf("；%d 题攻击超时未判定", untested)
+			}
+			return true, s
+		}},
+		{id: "A1.3", title: "答案可追溯到证据", check: func(a *model.Adventure) (bool, string) {
+			vision, photos, curated := 0, 0, 0
+			for _, n := range checkpointsOf(a) {
+				e, ok := p.evidence[n.Task.Verify.FeatureRef]
+				switch {
+				case !ok:
+					return false, n.ID + " 的答案找不到出处"
+				case !e.trusted():
+					return false, n.ID + " 的细节只在 1 张照片里出现，待踩点"
+				case textual(*n.Task) && canon(n.Task.Answer.Value) != canon(e.Value):
+					return false, n.ID + " 的答案与证据不一致"
+				case e.Source == "vision":
+					vision++
+					photos += len(e.Images)
+				default:
+					curated++
+				}
+			}
+			if vision == 0 {
+				return true, fmt.Sprintf("%d 题均追溯到精调特征", curated)
+			}
+			return true, fmt.Sprintf("%d 题追溯到实景图交叉印证的细节（共 %d 张照片），%d 题追溯到精调特征", vision, photos, curated)
 		}},
 		{id: "A2.1", title: "单段步行 ≤ 40 分钟", check: func(a *model.Adventure) (bool, string) {
 			worst := 0
@@ -320,5 +361,90 @@ func (p *pipeline) rules() []rule {
 			}
 			return true
 		}},
+		{id: "T10", title: "故事与标题不暗示答案", check: func(a *model.Adventure) (bool, string) {
+			if p.spoilers == nil {
+				return true, "未配置大模型或审稿超时，仅做字面校验（T9）"
+			}
+			for _, n := range checkpointsOf(a) {
+				if s, ok := p.spoilers[n.ID]; ok && s.leaksIn(n) {
+					return false, n.ID + " 的故事或标题在暗示答案"
+				}
+			}
+			return true, "大模型审稿：故事与标题没有用同义、比喻或数量暗示答案"
+		}, fix: func(a *model.Adventure) bool {
+			fixed := false
+			for i := range a.Nodes {
+				n := &a.Nodes[i]
+				s, ok := p.spoilers[n.ID]
+				if !ok || !s.leaksIn(n) {
+					continue
+				}
+				for _, x := range s.Sentences {
+					n.Story = strings.ReplaceAll(n.Story, x, "")
+				}
+				if s.TitleLeak && n.Title == s.title {
+					n.Title = "第" + ordinals[min(i, len(ordinals)-1)] + "处记号"
+				}
+				fixed = true
+			}
+			return fixed
+		}},
 	}
+}
+
+// spoiler 大模型审稿对一个点位的判定；只认能在原文里定位到的句子，修复就是删掉它们。
+type spoiler struct {
+	ID        string   `json:"id"`
+	TitleLeak bool     `json:"title_leak"`
+	Sentences []string `json:"sentences"`
+	title     string   // 审稿时的标题：标题被改过后不再算泄露
+}
+
+func (s spoiler) leaksIn(n *model.Node) bool {
+	if s.TitleLeak && n.Title == s.title {
+		return true
+	}
+	for _, x := range s.Sentences {
+		if strings.Contains(n.Story, x) {
+			return true
+		}
+	}
+	return false
+}
+
+const spoilerSystem = `你是城市定向赛的审稿人。逐个点位判断：标题和故事有没有暗示题目答案——同义描述、形状比喻、数量暗示、颜色联想都算，字面写出答案也算。
+题面本身指向要观察的对象是正常的，不算剧透；只判标题和故事。
+只输出 JSON：{"items":[{"id":"n1","title_leak":false,"sentences":["故事里暗示答案的句子，必须从原文原样摘录；没有就给空数组"]}]}`
+
+// judgeSpoilers 一次调用审完全部点位；未配置或失败返回 nil，T10 只做说明不拦截。
+func (p *pipeline) judgeSpoilers(ctx context.Context) map[string]spoiler {
+	if !p.g.lm.Enabled() {
+		return nil
+	}
+	var b strings.Builder
+	for _, n := range checkpointsOf(p.adv) {
+		if textual(*n.Task) {
+			fmt.Fprintf(&b, "【%s】答案：%s\n题面：%s\n标题：%s\n故事：%s\n\n", n.ID, n.Task.Answer.Value, n.Task.Prompt, n.Title, n.Story)
+		}
+	}
+	var out struct {
+		Items []spoiler `json:"items"`
+	}
+	if err := p.g.ask(ctx, 25*time.Second, []llm.Message{{Role: "system", Content: spoilerSystem}, {Role: "user", Content: b.String()}},
+		llm.Options{Temperature: 0, MaxTokens: 1500, NoThink: true}, &out); err != nil {
+		p.emit("S6", "warn", "语义剧透审稿未完成", err.Error(), nil)
+		return nil
+	}
+	m := map[string]spoiler{}
+	for _, n := range checkpointsOf(p.adv) {
+		for _, s := range out.Items {
+			if s.ID != n.ID {
+				continue
+			}
+			s.title = n.Title
+			s.Sentences = slices.DeleteFunc(s.Sentences, func(x string) bool { return len([]rune(strings.TrimSpace(x))) < 4 })
+			m[n.ID] = s
+		}
+	}
+	return m
 }

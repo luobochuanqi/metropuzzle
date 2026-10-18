@@ -1,7 +1,7 @@
 // 答题页：实景预览、故事与现场任务分层呈现，底部统一答题。
 // 预览图保留模糊，地点真名与碎片仍只在答对后揭晓。
 
-import { ArrowRight, Camera, Lightbulb, MapTrifold, SealCheck, Star } from '@phosphor-icons/react'
+import { ArrowRight, Camera, ChatCircleDots, Lightbulb, MapTrifold, SealCheck, Star } from '@phosphor-icons/react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate, useParams } from 'react-router'
 import { api } from '../../api/client'
@@ -12,6 +12,7 @@ import { TASK_MODE } from '../../lib/labels'
 import { useAsync } from '../../lib/useAsync'
 import { AnswerCells, parseSpec } from './components/AnswerCells'
 import { HintLadder } from './components/HintLadder'
+import { NpcChat } from './components/NpcChat'
 import { TaskModeBody } from './components/TaskModes'
 import './play.css'
 
@@ -31,6 +32,7 @@ export function Component() {
   const [hintPending, setHintPending] = useState(false)
   const [hintError, setHintError] = useState<string>()
   const [memoryBusy, setMemoryBusy] = useState(false)
+  const [npcOpen, setNpcOpen] = useState(false)
   const memoryInput = useRef<HTMLInputElement>(null)
 
   const data = live ?? state.data
@@ -75,16 +77,10 @@ export function Component() {
     setError(undefined)
     setWrong(false)
     try {
-      if (isPhoto) {
-        if (!photo) throw new Error('先拍一张或选一张照片。')
-        const res = await api.uploadPhoto(sid, nodeId, photo)
-        setResult(res)
-        setLive({ ...data, session: res.session })
-        return
-      }
+      if (isPhoto && !photo) throw new Error('先拍一张或选一张照片。')
       const value = isAction ? override || answer || 'done' : (override ?? answer)
-      if (!value.trim()) throw new Error('答案还是空的，先填一格再提交。')
-      const res = await api.answer(sid, nodeId, value)
+      if (!isPhoto && !value.trim()) throw new Error('答案还是空的，先填一格再提交。')
+      const res = isPhoto && photo ? await api.uploadPhoto(sid, nodeId, photo) : await api.answer(sid, nodeId, value)
       setResult(res)
       setLive({ ...data, session: res.session, reveals: res.reveal ? { ...data.reveals, [nodeId]: res.reveal } : data.reveals })
       if (!res.correct) {
@@ -160,9 +156,14 @@ export function Component() {
         title={`第 ${index + 1} 章 · 探索线索`}
         onBack={() => nav(`/play/${sid}`)}
         right={
-          <button type="button" className="k-nav__btn" aria-label="拍照记忆" disabled={memoryBusy} onClick={() => memoryInput.current?.click()}>
-            <Camera size={20} />
-          </button>
+          <>
+            <button type="button" className="k-nav__btn" aria-label={data.adventure.npc.name} onClick={() => setNpcOpen(true)}>
+              <ChatCircleDots size={20} />
+            </button>
+            <button type="button" className="k-nav__btn" aria-label="拍照记忆" disabled={memoryBusy} onClick={() => memoryInput.current?.click()}>
+              <Camera size={20} />
+            </button>
+          </>
         }
       />
 
@@ -203,7 +204,7 @@ export function Component() {
         {task && !success ? (
           <div className="tp-task">
             <h2 className="tp-section-title">现场任务</h2>
-            <TaskModeBody task={task} node={node} spec={spec} value={answer} setValue={setAnswer} onFile={setPhoto} media={node.media ?? []} />
+            <TaskModeBody key={node.id} task={task} node={node} spec={spec} value={answer} setValue={setAnswer} onFile={setPhoto} media={node.media ?? []} challenge={data.session.challenge} />
           </div>
         ) : null}
 
@@ -222,8 +223,13 @@ export function Component() {
                 获得碎片 <b>{reveal.fragment}</b>
               </div>
             ) : null}
-            {reveal.rationale ? <p className="tp-reveal__why">{reveal.rationale}</p> : null}
-            {result?.newly_unlocked.length ? <p className="tp-reveal__more">新解锁 {result.newly_unlocked.length} 站</p> : null}
+            {/* 揭晓故事讲给玩家；rationale 是出题说明，只在没有故事的旧活动里兜底 */}
+            {reveal.story ? <p className="tp-reveal__story">{reveal.story}</p> : reveal.rationale ? <p className="tp-reveal__why">{reveal.rationale}</p> : null}
+            {isPhoto && result ? (
+              <p className="tp-reveal__more">{result.message}</p>
+            ) : result?.newly_unlocked.length ? (
+              <p className="tp-reveal__more">新解锁 {result.newly_unlocked.length} 站</p>
+            ) : null}
           </section>
         ) : null}
 
@@ -231,10 +237,10 @@ export function Component() {
           <section className="tp-reveal" data-fresh="">
             <span className="tp-reveal__stamp">
               <SealCheck size={34} weight="fill" />
-              已存档
+              {result?.judged ? '已核验' : '已存档'}
             </span>
-            <h2 className="tp-reveal__name">照片已提交</h2>
-            <p className="tp-reveal__why">照片进入人工核验队列，可以先去下一站。</p>
+            <h2 className="tp-reveal__name">{result?.judged ? 'AI 核验通过' : '照片已提交'}</h2>
+            <p className="tp-reveal__why">{result?.message ?? '照片进入人工核验队列，可以先去下一站。'}</p>
           </section>
         ) : null}
       </div>
@@ -243,7 +249,7 @@ export function Component() {
         {result && !result.correct ? (
           <p className="tp-msg" role="status">
             {result.message || '不对，再想想。'}
-            <span>{result.message.includes('未到场') ? '已记录，可以继续作答。' : '答案留在格子里，不用重打；卡住可以看提示。'}</span>
+            <span>{isPhoto ? '照片还留着，对照这条补拍后再交。' : result.message.includes('未到场') ? '已记录，可以继续作答。' : '答案留在格子里，不用重打；卡住可以看提示。'}</span>
           </p>
         ) : null}
         {error ? (
@@ -288,7 +294,7 @@ export function Component() {
               </Button>
             ) : (
               <Button block busy={submitting} onClick={() => void submit()}>
-                {submitting ? '提交中…' : isPhoto ? '提交照片' : '提交答案'}
+                {submitting ? (isPhoto ? 'AI 核验中…' : '提交中…') : isPhoto ? (result && !result.correct ? '重新提交' : '提交照片') : '提交答案'}
               </Button>
             )}
           </div>
@@ -329,6 +335,7 @@ export function Component() {
           onUnlock={() => void unlockHint()}
         />
       ) : null}
+      <NpcChat open={npcOpen} onClose={() => setNpcOpen(false)} sid={sid} nodeId={nodeId} npc={data.adventure.npc} />
     </Page>
   )
 }

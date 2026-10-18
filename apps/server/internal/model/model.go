@@ -82,9 +82,17 @@ type Adventure struct {
 	Unlocks  []Unlock  `json:"unlocks"`
 	Segments []Segment `json:"segments"`
 	// Finale 终局：玩家收集各点位碎片后拼出的终极口令
-	Finale    *Finale   `json:"finale,omitempty"`
+	Finale *Finale `json:"finale,omitempty"`
+	// NPC 剧情里陪玩家对话的角色；为空时由世界观推出默认角色
+	NPC       *NPC      `json:"npc,omitempty"`
 	CreatedAt time.Time `json:"created_at"`
 	CreatedBy string    `json:"created_by"`
+}
+
+type NPC struct {
+	Name     string `json:"name"`
+	Persona  string `json:"persona"` // 只给模型看的人设与说话方式
+	Greeting string `json:"greeting"`
 }
 
 type Quality struct {
@@ -135,11 +143,13 @@ type Media struct {
 }
 
 type Task struct {
-	Mode       TaskMode `json:"mode"`
-	Prompt     string   `json:"prompt"`
-	Hints      []string `json:"hints"` // 固定四级：方向/特征/接近/最终+原理
-	Answer     Answer   `json:"answer"`
-	Rationale  string   `json:"rationale"`
+	Mode      TaskMode `json:"mode"`
+	Prompt    string   `json:"prompt"`
+	Hints     []string `json:"hints"` // 固定四级：方向/特征/接近/最终+原理
+	Answer    Answer   `json:"answer"`
+	Rationale string   `json:"rationale"`
+	// Reveal 答对后讲给玩家的在地故事：刚才看到的细节背后是什么
+	Reveal     string   `json:"reveal,omitempty"`
 	Verify     Verify   `json:"verify"`
 	Difficulty int      `json:"difficulty"`        // L1-L5
 	Choices    []string `json:"choices,omitempty"` // quiz
@@ -231,12 +241,20 @@ type Session struct {
 	Memories   []Photo `json:"memories"`
 	Rating     int     `json:"rating,omitempty"`
 	FinaleDone bool    `json:"finale_done"`
+	// Challenge 会话手势挑战：拍照题要求队员在画面里比出来，公开下发；旧会话为空则不考
+	Challenge string `json:"challenge,omitempty"`
 }
 
 type Photo struct {
 	NodeID string    `json:"node_id"`
 	URL    string    `json:"url"`
 	At     time.Time `json:"at"`
+}
+
+// Broadcast 组织方推给同一活动全部在玩队伍的一句话，随会话状态轮询下发。
+type Broadcast struct {
+	Text string    `json:"text"`
+	At   time.Time `json:"at"`
 }
 
 // GenerateRequest 是契约页 S4-A 的参数。
