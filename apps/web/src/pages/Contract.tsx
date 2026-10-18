@@ -22,6 +22,7 @@ export function Component() {
   const { id = '' } = useParams()
   const [search] = useSearchParams()
   const fromPost = search.get('from_post') ?? undefined
+  const eventId = search.get('event') ?? undefined
   const nav = useNavigate()
   const adv = useAsync(() => api.adventure(id), [id])
   const [team, setTeam] = useState(randomTeamName)
@@ -44,7 +45,7 @@ export function Component() {
     try {
       // 印章落下的动效与开局请求并行：至少压满 900ms，请求快也不吞掉仪式感
       const [s] = await Promise.all([
-        api.createSession(a.id, team.trim() || randomTeamName(), size, fromPost),
+        api.createSession(a.id, team.trim() || randomTeamName(), size, fromPost, eventId),
         new Promise((r) => window.setTimeout(r, 900)),
       ])
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches

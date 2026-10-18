@@ -3769,6 +3769,7 @@
     "id": "seed-live-ljz",
     "token": "seed-558jfzgn6hc5",
     "adventure_id": "lujiazui-finance",
+    "event_id": "ev-ljz-orienteering",
     "team_name": "陆家嘴夜跑团",
     "team_size": 3,
     "unlocked_nodes": [
@@ -3980,6 +3981,7 @@
     "id": "seed-live-ljz-02",
     "token": "seed-4ba9a8eacf96",
     "adventure_id": "lujiazui-finance",
+    "event_id": "ev-ljz-orienteering",
     "team_name": "金融城早鸟",
     "team_size": 4,
     "unlocked_nodes": [
@@ -4029,6 +4031,7 @@
     "id": "seed-live-ljz-03",
     "token": "seed-69ceb8c8f9e5",
     "adventure_id": "lujiazui-finance",
+    "event_id": "ev-ljz-orienteering",
     "team_name": "看楼不看手机",
     "team_size": 3,
     "unlocked_nodes": [
@@ -4069,6 +4072,7 @@
     "id": "seed-live-ljz-04",
     "token": "seed-3b553a020d2d",
     "adventure_id": "lujiazui-finance",
+    "event_id": "ev-ljz-orienteering",
     "team_name": "江边吹风组",
     "team_size": 2,
     "unlocked_nodes": [
@@ -4104,6 +4108,7 @@
     "id": "seed-live-ljz-05",
     "token": "seed-daae822ac7f0",
     "adventure_id": "lujiazui-finance",
+    "event_id": "ev-ljz-orienteering",
     "team_name": "实习生周末团",
     "team_size": 5,
     "unlocked_nodes": [
@@ -4136,6 +4141,7 @@
     "id": "seed-live-ljz-06",
     "token": "seed-4037dab0be92",
     "adventure_id": "lujiazui-finance",
+    "event_id": "ev-ljz-orienteering",
     "team_name": "数窗户的人",
     "team_size": 2,
     "unlocked_nodes": [
@@ -4163,6 +4169,7 @@
     "id": "seed-live-ljz-07",
     "token": "seed-7f902ade400f",
     "adventure_id": "lujiazui-finance",
+    "event_id": "ev-ljz-orienteering",
     "team_name": "带爸妈来看塔",
     "team_size": 4,
     "unlocked_nodes": [
@@ -4191,6 +4198,7 @@
     "id": "seed-live-ljz-08",
     "token": "seed-29b48d3b8a1e",
     "adventure_id": "lujiazui-finance",
+    "event_id": "ev-ljz-orienteering",
     "team_name": "刚下二号线",
     "team_size": 3,
     "unlocked_nodes": [

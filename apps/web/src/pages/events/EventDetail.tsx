@@ -1,11 +1,12 @@
 import {
-  Barbell, CalendarBlank, CaretRight, Clock, Gauge, GameController, Heart, MapPin, Path, SealCheck, ShareNetwork, Timer, UserCircle, UsersThree,
+  Barbell, CalendarBlank, CaretRight, Clock, Gauge, GameController, Heart, MapPin, Path, PresentationChart, SealCheck, ShareNetwork, Timer, UserCircle,
+  UsersThree,
 } from '@phosphor-icons/react'
 import { useMemo, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { api, ApiError } from '../../api/client'
 import type { CityEvent, Enrollment } from '../../api/types'
-import { Avatar, BottomBar, Button, ErrorState, Img, NavBar, Page, Sheet, Skeleton, Stepper, Tabs, Tag, toast } from '../../components/ui'
+import { Avatar, BottomBar, Button, Cell, ErrorState, Img, NavBar, Page, Sheet, Skeleton, Stepper, Tabs, Tag, toast } from '../../components/ui'
 import { CityMap, type MapLine, type MapMarker } from '../../map/CityMap'
 import { eventTime, wan } from '../../lib/labels'
 import { enrollments } from '../../lib/local'
@@ -184,6 +185,16 @@ function Detail({ initial }: { initial: CityEvent }) {
             </i>
           </span>
         </div>
+        {e.adventure_id ? (
+          <div className="ev-console">
+            <Cell
+              icon={<PresentationChart size={22} weight="duotone" />}
+              title="组织方控制台"
+              desc="报名名单 · 实时看板 · 一键广播"
+              to={`/events/${e.id}/console`}
+            />
+          </div>
+        ) : null}
       </section>
 
       <div ref={anchor} />
@@ -337,7 +348,7 @@ function AttrsPane({ e }: { e: CityEvent }) {
         ))}
       </div>
       {e.adventure_id ? (
-        <Link to={`/a/${e.adventure_id}`} className="ev-online">
+        <Link to={`/a/${e.adventure_id}?event=${e.id}`} className="ev-online">
           <Img src={adv.data?.cover} w={64} h={64} radius={8} />
           <span className="ev-online__main">
             <Tag tone="purple" solid>

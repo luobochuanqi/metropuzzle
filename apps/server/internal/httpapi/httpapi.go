@@ -63,8 +63,6 @@ func New(d Deps) http.Handler {
 	mux.HandleFunc("GET /api/adventures", a.adventures)
 	mux.HandleFunc("GET /api/adventures/{id}", a.adventure)
 	mux.HandleFunc("GET /api/adventures/{id}/services", a.services)
-	mux.HandleFunc("GET /api/adventures/{id}/board", a.board)
-	mux.HandleFunc("POST /api/adventures/{id}/broadcast", a.broadcast)
 	mux.HandleFunc("POST /api/sessions", a.createSession)
 	mux.HandleFunc("GET /api/sessions/{id}", a.withSession(a.state))
 	mux.HandleFunc("POST /api/sessions/{id}/arrive", a.withSession(a.arrive))
@@ -74,7 +72,6 @@ func New(d Deps) http.Handler {
 	mux.HandleFunc("POST /api/sessions/{id}/memories", a.withSession(a.memory))
 	mux.HandleFunc("POST /api/sessions/{id}/finale", a.withSession(a.finale))
 	mux.HandleFunc("POST /api/sessions/{id}/rating", a.withSession(a.rating))
-	mux.HandleFunc("POST /api/sessions/{id}/npc", a.npcChat)
 	mux.HandleFunc("GET /api/rankings", a.rankings)
 	mux.HandleFunc("GET /api/lobby", a.lobby)
 	mux.HandleFunc("GET /api/me", a.me)
@@ -88,6 +85,9 @@ func New(d Deps) http.Handler {
 	mux.HandleFunc("GET /api/events/{id}", a.event)
 	mux.HandleFunc("POST /api/events", a.createEvent)
 	mux.HandleFunc("POST /api/events/{id}/enroll", a.enroll)
+	mux.HandleFunc("GET /api/events/{id}/enrollments", a.enrollments)
+	mux.HandleFunc("GET /api/events/{id}/board", a.board)
+	mux.HandleFunc("POST /api/events/{id}/broadcast", a.broadcast)
 	mux.HandleFunc("POST /api/generations", a.generate)
 	mux.HandleFunc("GET /api/generations/{id}/stream", a.stream)
 	mux.HandleFunc("/api/", func(w http.ResponseWriter, r *http.Request) { writeErr(w, http.StatusNotFound, "接口不存在") })
@@ -167,6 +167,7 @@ func (a *api) createSession(w http.ResponseWriter, r *http.Request) {
 		TeamName    string `json:"team_name"`
 		TeamSize    int    `json:"team_size"`
 		FromPost    string `json:"from_post"`
+		EventID     string `json:"event_id"`
 	}
 	if !readJSON(w, r, &in) {
 		return
@@ -174,6 +175,17 @@ func (a *api) createSession(w http.ResponseWriter, r *http.Request) {
 	adv, ok := a.loadAdventure(w, r, in.AdventureID)
 	if !ok {
 		return
+	}
+	if in.EventID != "" {
+		e, err := a.Community.Event(r.Context(), in.EventID)
+		if errors.Is(err, store.ErrNotFound) || err == nil && e.AdventureID != adv.ID {
+			writeErr(w, http.StatusBadRequest, "这场活动不存在或没有关联该探险")
+			return
+		}
+		if err != nil {
+			internal(w, err)
+			return
+		}
 	}
 	team := strings.TrimSpace(in.TeamName)
 	if team == "" {
@@ -184,11 +196,12 @@ func (a *api) createSession(w http.ResponseWriter, r *http.Request) {
 	}
 	size := min(max(in.TeamSize, 1), 8)
 	s := play.NewSession(adv, "s"+randHex(6), randHex(16), team, size, time.Now())
+	s.EventID = in.EventID
 	if err := a.Store.PutSession(r.Context(), s); err != nil {
 		internal(w, err)
 		return
 	}
-	slog.Info("session created", "session", s.ID, "adventure", adv.ID, "team", team, "from_post", in.FromPost)
+	slog.Info("session created", "session", s.ID, "adventure", adv.ID, "team", team, "from_post", in.FromPost, "event", in.EventID)
 	if in.FromPost != "" {
 		if err := a.Community.Remix(r.Context(), in.FromPost); err != nil {
 			slog.Warn("remix count failed", "post", in.FromPost, "err", err)
@@ -322,7 +335,11 @@ func (a *api) photo(w http.ResponseWriter, r *http.Request, adv *model.Adventure
 	if err != nil {
 		return nil, err
 	}
-	return play.SubmitPhoto(adv, s, nodeID, url, a.judgePhoto(r.Context(), n, s, url), time.Now())
+	var v *play.PhotoVerdict
+	if !adv.ManualPhotoReview {
+		v = a.judgePhoto(r.Context(), n, s, url)
+	}
+	return play.SubmitPhoto(adv, s, nodeID, url, v, time.Now())
 }
 
 // maxJudgeBytes 送模型的照片上限：前端已压到 1600px 内，超过说明没压，直接人审。

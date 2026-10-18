@@ -1,9 +1,11 @@
-/* 组织方看板 bd- */
+/* 组织方控制台 bd- */
 .bd-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px var(--pad-x) 0; font-size: var(--fs-l); }
 .bd-live { flex: none; display: inline-flex; align-items: center; gap: 5px; font-size: var(--fs-xs); color: var(--green); }
 .bd-live i { width: 7px; height: 7px; border-radius: 50%; background: var(--green); animation: bd-blink 1.6s ease-in-out infinite; }
 @keyframes bd-blink { 50% { opacity: .3; } }
 .bd-stats { display: grid; grid-template-columns: repeat(3, 1fr); margin: 12px var(--pad-x) 0; padding: 12px 0; }
+.bd .k-tabs { margin-top: 12px; }
+.bd-code { letter-spacing: 1px; color: var(--text-1); }
 .bd-map { position: relative; height: 300px; margin: 12px var(--pad-x) 0; overflow: hidden; }
 
 .bd-cast { display: flex; flex-direction: column; gap: 10px; padding: 12px; }

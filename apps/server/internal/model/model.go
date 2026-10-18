@@ -83,16 +83,12 @@ type Adventure struct {
 	Segments []Segment `json:"segments"`
 	// Finale 终局：玩家收集各点位碎片后拼出的终极口令
 	Finale *Finale `json:"finale,omitempty"`
-	// NPC 剧情里陪玩家对话的角色；为空时由世界观推出默认角色
-	NPC       *NPC      `json:"npc,omitempty"`
-	CreatedAt time.Time `json:"created_at"`
-	CreatedBy string    `json:"created_by"`
-}
-
-type NPC struct {
-	Name     string `json:"name"`
-	Persona  string `json:"persona"` // 只给模型看的人设与说话方式
-	Greeting string `json:"greeting"`
+	// Challenge 固定的团队手势；为空时每个会话随机抽一个
+	Challenge string `json:"challenge,omitempty"`
+	// ManualPhotoReview 拍照题不走视觉模型，上传即存档待人审（路演演示线不在现场，判定必然不过）
+	ManualPhotoReview bool      `json:"manual_photo_review,omitempty"`
+	CreatedAt         time.Time `json:"created_at"`
+	CreatedBy         string    `json:"created_by"`
 }
 
 type Quality struct {
@@ -222,21 +218,23 @@ type POI struct {
 }
 
 type Session struct {
-	ID          string         `json:"id"`
-	Token       string         `json:"-"`
-	AdventureID string         `json:"adventure_id"`
-	TeamName    string         `json:"team_name"`
-	TeamSize    int            `json:"team_size"`
-	Unlocked    []string       `json:"unlocked_nodes"`
-	Solved      []string       `json:"solved_nodes"`
-	Arrived     []string       `json:"arrived_nodes"`
-	HintsUsed   map[string]int `json:"hints_used"`
-	Attempts    map[string]int `json:"attempts"`
-	Score       int            `json:"score"`
-	StartedAt   time.Time      `json:"started_at"`
-	FinishedAt  *time.Time     `json:"finished_at,omitempty"`
-	ElapsedSec  int            `json:"elapsed_sec"`
-	Photos      []Photo        `json:"photos"`
+	ID          string `json:"id"`
+	Token       string `json:"-"`
+	AdventureID string `json:"adventure_id"`
+	// EventID 从线下活动入口开局时记下，活动控制台据此圈定参赛队伍
+	EventID    string         `json:"event_id,omitempty"`
+	TeamName   string         `json:"team_name"`
+	TeamSize   int            `json:"team_size"`
+	Unlocked   []string       `json:"unlocked_nodes"`
+	Solved     []string       `json:"solved_nodes"`
+	Arrived    []string       `json:"arrived_nodes"`
+	HintsUsed  map[string]int `json:"hints_used"`
+	Attempts   map[string]int `json:"attempts"`
+	Score      int            `json:"score"`
+	StartedAt  time.Time      `json:"started_at"`
+	FinishedAt *time.Time     `json:"finished_at,omitempty"`
+	ElapsedSec int            `json:"elapsed_sec"`
+	Photos     []Photo        `json:"photos"`
 	// Memories 点位拍照记忆：与任务判定无关，只进行程记录与海报
 	Memories   []Photo `json:"memories"`
 	Rating     int     `json:"rating,omitempty"`

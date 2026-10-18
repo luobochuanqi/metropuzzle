@@ -16,8 +16,6 @@ import (
 
 const (
 	kindBroadcast = "broadcast"
-	// boardWindow 与大厅同口径：24 小时内开局的队伍算"这一场"
-	boardWindow = 24 * time.Hour
 	// broadcastTTL 一场城市探险的时长量级；过期的通知不再打扰之后开局的队伍
 	broadcastTTL = 3 * time.Hour
 )
@@ -41,15 +39,15 @@ type BoardTeam struct {
 }
 
 type Board struct {
+	Event     *model.CityEvent `json:"event"`
 	Adventure play.Card        `json:"adventure"`
 	Teams     []BoardTeam      `json:"teams"`
 	Broadcast *model.Broadcast `json:"broadcast,omitempty"`
 }
 
-// Board 一场活动的实时看板：进度多者在前，同进度比分数，再比用时。
-func (c *Service) Board(ctx context.Context, a *model.Adventure, now time.Time) (*Board, error) {
-	since := now.Add(-boardWindow)
-	active, err := c.st.ListActiveSessions(ctx, since)
+// Board 一场线下活动的实时看板，只算从该活动入口开局的队伍：进度多者在前，同进度比分数，再比用时。
+func (c *Service) Board(ctx context.Context, e *model.CityEvent, a *model.Adventure, now time.Time) (*Board, error) {
+	active, err := c.st.ListActiveSessions(ctx, time.Time{})
 	if err != nil {
 		return nil, err
 	}
@@ -63,9 +61,9 @@ func (c *Service) Board(ctx context.Context, a *model.Adventure, now time.Time) 
 			total++
 		}
 	}
-	b := &Board{Adventure: play.CardOf(a), Teams: []BoardTeam{}, Broadcast: c.Broadcast(ctx, a.ID, now)}
+	b := &Board{Event: e, Adventure: play.CardOf(a), Teams: []BoardTeam{}, Broadcast: c.Broadcast(ctx, e.ID, now)}
 	for _, s := range slices.Concat(active, done) {
-		if s.AdventureID != a.ID || !s.StartedAt.After(since) {
+		if s.EventID != e.ID {
 			continue
 		}
 		t := BoardTeam{
@@ -97,12 +95,12 @@ func (c *Service) Board(ctx context.Context, a *model.Adventure, now time.Time) 
 	return b, nil
 }
 
-// Broadcast 返回活动当前有效的组织方通知；没有或已过期为 nil。
-func (c *Service) Broadcast(ctx context.Context, adventureID string, now time.Time) *model.Broadcast {
+// Broadcast 返回线下活动当前有效的组织方通知；没有或已过期为 nil。
+func (c *Service) Broadcast(ctx context.Context, eventID string, now time.Time) *model.Broadcast {
 	var bc model.Broadcast
-	err := c.st.GetDoc(ctx, kindBroadcast, adventureID, &bc)
+	err := c.st.GetDoc(ctx, kindBroadcast, eventID, &bc)
 	if err != nil && !errors.Is(err, store.ErrNotFound) {
-		slog.Warn("read broadcast failed", "adventure", adventureID, "err", err)
+		slog.Warn("read broadcast failed", "event", eventID, "err", err)
 	}
 	if err != nil || now.Sub(bc.At) > broadcastTTL {
 		return nil
@@ -111,7 +109,7 @@ func (c *Service) Broadcast(ctx context.Context, adventureID string, now time.Ti
 }
 
 // SetBroadcast 覆盖活动的通知：只保留最新一条，玩家端按 at 去重。
-func (c *Service) SetBroadcast(ctx context.Context, adventureID, text string, now time.Time) (*model.Broadcast, error) {
+func (c *Service) SetBroadcast(ctx context.Context, eventID, text string, now time.Time) (*model.Broadcast, error) {
 	text = strings.TrimSpace(text)
 	if text == "" {
 		return nil, bad("通知内容不能为空")
@@ -120,9 +118,8 @@ func (c *Service) SetBroadcast(ctx context.Context, adventureID, text string, no
 		return nil, bad("通知最多 80 个字")
 	}
 	bc := &model.Broadcast{Text: text, At: now}
-	if err := c.st.PutDoc(ctx, kindBroadcast, adventureID, now, bc); err != nil {
+	if err := c.st.PutDoc(ctx, kindBroadcast, eventID, now, bc); err != nil {
 		return nil, err
 	}
 	return bc, nil
 }
-

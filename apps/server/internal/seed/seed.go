@@ -10,6 +10,7 @@ import (
 	"io/fs"
 	"log/slog"
 	"path"
+	"strings"
 	"time"
 
 	"github.com/luobochuanqi/metropuzzle/apps/server/internal/geo"
@@ -135,10 +136,14 @@ func Load(ctx context.Context, st *store.Store, router *geo.Router) error {
 	}
 	inserted := 0
 	for _, ss := range sessions {
-		if _, err := st.GetSession(ctx, ss.ID); err == nil {
-			continue
-		} else if !errors.Is(err, store.ErrNotFound) {
+		// 「正在比赛」的演示队伍每次启动都按此刻重放，否则重启前的开局时间会让用时越拉越长
+		live := strings.HasPrefix(ss.ID, "seed-live-")
+		_, err := st.GetSession(ctx, ss.ID)
+		if err != nil && !errors.Is(err, store.ErrNotFound) {
 			return err
+		}
+		if err == nil && !live {
+			continue
 		}
 		s := ss.Session
 		s.Token = ss.Token
@@ -190,8 +195,26 @@ func Load(ctx context.Context, st *store.Store, router *geo.Router) error {
 			newEvents++
 		}
 	}
+
+	// 名单总人数与 events.json 的 enrolled 对齐，控制台上两处数字一致
+	var ens []model.Enrollment
+	if err := readJSON("data/enrollments.json", &ens); err != nil {
+		return err
+	}
+	newEns := 0
+	for i := range ens {
+		en := &ens[i]
+		en.At = en.At.Add(days)
+		ok, err := st.InsertDoc(ctx, KindEnrollment, en.ID, en.At, en)
+		if err != nil {
+			return fmt.Errorf("put enrollment %s: %w", en.ID, err)
+		}
+		if ok {
+			newEns++
+		}
+	}
 	slog.Info("seed loaded", "pois", len(pois), "adventures", len(files), "sessions_inserted", inserted,
-		"demo_sessions", len(demo.Sessions), "posts_inserted", newPosts, "events_inserted", newEvents)
+		"demo_sessions", len(demo.Sessions), "posts_inserted", newPosts, "events_inserted", newEvents, "enrollments_inserted", newEns)
 	return nil
 }
 

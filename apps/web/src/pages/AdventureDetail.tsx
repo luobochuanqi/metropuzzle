@@ -1,12 +1,12 @@
 import {
   BookOpenText, Bed, CaretDown, CaretRight, CheckCircle, Footprints, ForkKnife, Heart, Lightbulb, MapPinLine, PuzzlePiece, ShareNetwork,
-  PresentationChart, Signpost, Ticket, Train, Trophy, WarningCircle,
+  Signpost, Ticket, Train, Trophy, WarningCircle,
 } from '@phosphor-icons/react'
 import { useMemo, useState } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router'
 import { api } from '../api/client'
 import { AdventureCard } from '../components/AdventureCard'
-import { BottomBar, Button, Carousel, Cell, ErrorState, NavBar, Page, Section, Skeleton, Stars, Tag, toast } from '../components/ui'
+import { BottomBar, Button, Carousel, ErrorState, NavBar, Page, Section, Skeleton, Stars, Tag, toast } from '../components/ui'
 import { difficultyMark, dur, formatLabel, wan } from '../lib/labels'
 import { shareLink } from '../lib/share'
 import { useAsync } from '../lib/useAsync'
@@ -35,7 +35,6 @@ const HOW = [
 export function Component() {
   const { id = '' } = useParams()
   const [search] = useSearchParams()
-  const fromPost = search.get('from_post')
   const nav = useNavigate()
   const adv = useAsync(() => api.adventure(id), [id])
   const ranks = useAsync(() => api.rankings('speed', id), [id])
@@ -77,7 +76,9 @@ export function Component() {
   ].filter((s, i) => i === 0 || s.img !== a.cover)
   const teams = ranks.data?.teams?.slice(0, 3) ?? []
   const others = (similar.data ?? []).filter((x) => x.id !== a.id && x.city === a.city).slice(0, 4)
-  const go = `/contract/${a.id}${fromPost ? `?from_post=${encodeURIComponent(fromPost)}` : ''}`
+  // 来源参数（from_post 复刻计数、event 活动控制台）原样带进签约页
+  const qs = search.toString()
+  const go = `/contract/${a.id}${qs ? `?${qs}` : ''}`
 
   return (
     <Page bar white className="dt">
@@ -200,17 +201,6 @@ export function Component() {
           ))}
           <CaretRight size={16} className="dt-svc__arrow" />
         </Link>
-      </Section>
-
-      <Section title="组织方" sub="带队办活动时用">
-        <div className="dt-card">
-          <Cell
-            icon={<PresentationChart size={22} weight="duotone" />}
-            title="实时看板"
-            desc="各队位置与排名，一键推送通知"
-            to={`/a/${a.id}/board`}
-          />
-        </div>
       </Section>
 
       {teams.length ? (

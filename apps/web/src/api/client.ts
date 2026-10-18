@@ -1,6 +1,6 @@
 import type {
   Adventure, AdventureCard, AnswerResult, Board, Broadcast, CityEvent, Enrollment, EventDraft, EventKind, FinaleResult, GenEvent, GenerateRequest,
-  HintResult, LobbyActivity, MapPOI, Meta, NpcTurn, PlayState, Post, PostDraft, PostTab, Profile, Rankings, ServiceBundle, Session,
+  HintResult, LobbyActivity, MapPOI, Meta, PlayState, Post, PostDraft, PostTab, Profile, Rankings, Roster, ServiceBundle, Session,
   SessionCreated, ShareCard, Shelf,
 } from './types'
 import { shrink } from '../lib/shrink'
@@ -59,16 +59,15 @@ export const api = {
   adventures: (origin?: string) => request<AdventureCard[]>(`/api/adventures${origin ? `?origin=${origin}` : ''}`),
   adventure: (id: string) => request<Adventure>(`/api/adventures/${id}`),
   services: (id: string) => request<ServiceBundle>(`/api/adventures/${id}/services`),
-  /** 组织方看板：与发布活动一样无鉴权（演示期没有组织方账号） */
-  board: (id: string) => request<Board>(`/api/adventures/${id}/board`),
-  broadcast: (id: string, text: string) => post<Broadcast>(`/api/adventures/${id}/broadcast`, { text }),
   rankings: (board: Rankings['board'], adventureId?: string) =>
     request<Rankings>(`/api/rankings?board=${board}${adventureId ? `&adventure_id=${adventureId}` : ''}`),
   lobby: () => request<LobbyActivity[]>('/api/lobby'),
 
-  /** fromPost：从社区档案卡「开启同款」进入时带上，用于累计复刻数 */
-  async createSession(adventureId: string, teamName: string, teamSize: number, fromPost?: string) {
-    const r = await post<SessionCreated>('/api/sessions', { adventure_id: adventureId, team_name: teamName, team_size: teamSize, from_post: fromPost })
+  /** fromPost：从社区档案卡「开启同款」进入时带上，用于累计复刻数；eventId：从线下活动进入，队伍计入该活动控制台 */
+  async createSession(adventureId: string, teamName: string, teamSize: number, fromPost?: string, eventId?: string) {
+    const r = await post<SessionCreated>('/api/sessions', {
+      adventure_id: adventureId, team_name: teamName, team_size: teamSize, from_post: fromPost, event_id: eventId,
+    })
     sessionTokens.set(r.session.id, r.token)
     return r.session
   },
@@ -84,9 +83,6 @@ export const api = {
   hint: (id: string, nodeId: string) => post<HintResult>(`/api/sessions/${id}/hint`, { node_id: nodeId }, id),
   finale: (id: string, answer: string) => post<FinaleResult>(`/api/sessions/${id}/finale`, { answer }, id),
   rate: (id: string, stars: number) => post<Session>(`/api/sessions/${id}/rating`, { stars }, id),
-  /** image 为压缩后的 data URI；node_id 告诉 NPC 玩家正在看哪一站 */
-  npc: (id: string, body: { message: string; history: NpcTurn[]; image?: string; node_id?: string }) =>
-    post<{ reply: string }>(`/api/sessions/${id}/npc`, body, id),
   /** 任务照片会送视觉模型判定：先压缩，判定慢且贵的是大图 */
   async uploadPhoto(id: string, nodeId: string, file: Blob) {
     const fd = new FormData()
@@ -117,6 +113,10 @@ export const api = {
   createEvent: (d: EventDraft) => post<CityEvent>('/api/events', d),
   enroll: (id: string, body: { name: string; phone: string; count: number }) =>
     post<{ enrollment: Enrollment; event: CityEvent }>(`/api/events/${id}/enroll`, body),
+  /** 活动控制台：与发布活动一样无鉴权（演示期没有组织方账号） */
+  enrollments: (id: string) => request<Roster>(`/api/events/${id}/enrollments`),
+  board: (id: string) => request<Board>(`/api/events/${id}/board`),
+  broadcast: (id: string, text: string) => post<Broadcast>(`/api/events/${id}/broadcast`, { text }),
 
   generate: (req: GenerateRequest) => post<{ id: string }>('/api/generations', req),
   /** SSE：服务端从头重放事件，断线重连不丢阶段 */

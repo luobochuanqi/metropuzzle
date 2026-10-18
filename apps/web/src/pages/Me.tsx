@@ -282,7 +282,7 @@ function MineSheet({ kind, onClose }: { kind: 'events' | 'posts'; onClose: () =>
     () =>
       kind === 'events'
         ? Promise.all(myEvents.get().map((id) => api.event(id).catch(() => undefined))).then((es) =>
-            es.filter((e) => !!e).map((e) => ({ id: e.id, to: `/events/${e.id}`, img: e.cover, title: e.title, sub: `${eventTime(e.start_at)} · 已报 ${e.enrolled}/${e.quota}` })),
+            es.filter((e) => !!e).map((e) => ({ id: e.id, to: `/events/${e.id}/console`, img: e.cover, title: e.title, sub: `${eventTime(e.start_at)} · 已报 ${e.enrolled}/${e.quota} · 进入控制台` })),
           )
         : api.posts('latest').then((ps) => {
             const mine = sessionTokens.all()

@@ -136,13 +136,6 @@ export interface Adventure extends Omit<AdventureCard, 'node_count' | 'outline'>
   /** answer 只在本会话终局解开后下发 */
   finale?: { prompt: string; answer_spec: string; answer?: string }
   created_by: string
-  /** 人设只在服务端；前端只拿名字和开场白 */
-  npc: { name: string; greeting: string }
-}
-
-export interface NpcTurn {
-  role: 'user' | 'assistant'
-  content: string
 }
 
 export interface Shelf {
@@ -153,6 +146,8 @@ export interface Shelf {
 export interface Session {
   id: string
   adventure_id: string
+  /** 从线下活动入口开局时才有，活动控制台据此圈定参赛队伍 */
+  event_id?: string
   team_name: string
   team_size: number
   unlocked_nodes: string[]
@@ -330,7 +325,9 @@ export interface BoardTeam {
   node_title?: string
 }
 
+/** 活动控制台的实时看板：只含从该活动入口开局的队伍 */
 export interface Board {
+  event: CityEvent
   adventure: AdventureCard
   teams: BoardTeam[]
   broadcast?: Broadcast
@@ -513,4 +510,11 @@ export interface Enrollment {
   name: string
   count: number
   at: string
+}
+
+/** 活动报名名单：新报名在前；orders 报名单数，people 总人数 */
+export interface Roster {
+  enrollments: Enrollment[]
+  orders: number
+  people: number
 }

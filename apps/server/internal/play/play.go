@@ -41,7 +41,10 @@ func NewSession(a *model.Adventure, id, token, team string, size int, now time.T
 		ID: id, Token: token, AdventureID: a.ID, TeamName: team, TeamSize: size,
 		Unlocked: []string{}, Solved: []string{}, Arrived: []string{},
 		HintsUsed: map[string]int{}, Attempts: map[string]int{}, Photos: []model.Photo{}, Memories: []model.Photo{},
-		StartedAt: now, Challenge: Challenges[rand.IntN(len(Challenges))],
+		StartedAt: now, Challenge: a.Challenge,
+	}
+	if s.Challenge == "" {
+		s.Challenge = Challenges[rand.IntN(len(Challenges))]
 	}
 	for _, u := range a.Unlocks {
 		if u.From == "" && u.Condition != model.OnAnyKOf {

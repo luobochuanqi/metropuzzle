@@ -230,3 +230,27 @@ func (c *Service) Enroll(ctx context.Context, id, name, phone string, count int,
 	}
 	return en, &e, nil
 }
+
+type Roster struct {
+	Enrollments []model.Enrollment `json:"enrollments"`
+	Orders      int                `json:"orders"`
+	People      int                `json:"people"`
+}
+
+// Enrollments 活动报名名单，新报名在前；手机号从不落库，名单里只有姓名与核销码。
+func (c *Service) Enrollments(ctx context.Context, eventID string) (*Roster, error) {
+	// ponytail: 全量读出再按活动过滤，报名量上万时给 docs 加 event_id 列与索引
+	all, err := store.ListDocs[model.Enrollment](ctx, c.st, seed.KindEnrollment)
+	if err != nil {
+		return nil, err
+	}
+	r := &Roster{Enrollments: []model.Enrollment{}}
+	for _, en := range all {
+		if en.EventID == eventID {
+			r.Enrollments = append(r.Enrollments, en)
+			r.People += en.Count
+		}
+	}
+	r.Orders = len(r.Enrollments)
+	return r, nil
+}

@@ -61,6 +61,7 @@
 .ev-crowd__text { flex: 1; min-width: 0; font-size: var(--fs-s); color: var(--text-2); }
 .ev-crowd__text b { color: var(--orange); }
 .ev-crowd .ev-prog i { width: 64px; }
+.ev-console { margin-top: 14px; border: 1px solid var(--line); border-radius: var(--r-m); overflow: hidden; }
 .ev-pane { padding: 14px var(--pad-x) 8px; background: var(--card); min-height: 50dvh; }
 .ev-pane h3 { margin: 14px 0 8px; font-size: var(--fs-l); font-weight: 700; }
 .ev-pane h3:first-child { margin-top: 0; }

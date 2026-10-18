@@ -1,7 +1,7 @@
 // 答题页：实景预览、故事与现场任务分层呈现，底部统一答题。
 // 预览图保留模糊，地点真名与碎片仍只在答对后揭晓。
 
-import { ArrowRight, Camera, ChatCircleDots, Lightbulb, MapTrifold, SealCheck, Star } from '@phosphor-icons/react'
+import { ArrowRight, Camera, Lightbulb, MapTrifold, SealCheck, Star } from '@phosphor-icons/react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate, useParams } from 'react-router'
 import { api } from '../../api/client'
@@ -12,7 +12,6 @@ import { TASK_MODE } from '../../lib/labels'
 import { useAsync } from '../../lib/useAsync'
 import { AnswerCells, parseSpec } from './components/AnswerCells'
 import { HintLadder } from './components/HintLadder'
-import { NpcChat } from './components/NpcChat'
 import { TaskModeBody } from './components/TaskModes'
 import './play.css'
 
@@ -32,7 +31,6 @@ export function Component() {
   const [hintPending, setHintPending] = useState(false)
   const [hintError, setHintError] = useState<string>()
   const [memoryBusy, setMemoryBusy] = useState(false)
-  const [npcOpen, setNpcOpen] = useState(false)
   const memoryInput = useRef<HTMLInputElement>(null)
 
   const data = live ?? state.data
@@ -156,14 +154,9 @@ export function Component() {
         title={`第 ${index + 1} 章 · 探索线索`}
         onBack={() => nav(`/play/${sid}`)}
         right={
-          <>
-            <button type="button" className="k-nav__btn" aria-label={data.adventure.npc.name} onClick={() => setNpcOpen(true)}>
-              <ChatCircleDots size={20} />
-            </button>
-            <button type="button" className="k-nav__btn" aria-label="拍照记忆" disabled={memoryBusy} onClick={() => memoryInput.current?.click()}>
-              <Camera size={20} />
-            </button>
-          </>
+          <button type="button" className="k-nav__btn" aria-label="拍照记忆" disabled={memoryBusy} onClick={() => memoryInput.current?.click()}>
+            <Camera size={20} />
+          </button>
         }
       />
 
@@ -335,7 +328,6 @@ export function Component() {
           onUnlock={() => void unlockHint()}
         />
       ) : null}
-      <NpcChat open={npcOpen} onClose={() => setNpcOpen(false)} sid={sid} nodeId={nodeId} npc={data.adventure.npc} />
     </Page>
   )
 }
