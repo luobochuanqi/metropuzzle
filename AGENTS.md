@@ -23,14 +23,6 @@
 - **前端视觉**：整个 App（含游戏内）对齐国内主流 App 版式。设计令牌在 `apps/web/src/styles/tokens.css`，组件统一从 `components/ui` 取（`kit.tsx`，`k-` 前缀类名）；纸境 / 火漆只保留在签约展开仪式里。实景图一律经 `Img` / `lib/img.ts` 取图——携程图床只接受白名单尺寸，任意 `_C_w_h` 会 400。
 - **演示数据**：首页时间线、社区、活动、我的都预置了演示内容，与真实功能产出的数据并存。新增 mock 一律放进 `seed/data/`，不要写进前端代码。
 
-## 部署
-
-演示环境：`http://101.200.145.184:5090`，systemd 服务 `metropuzzle-mvp`，目录 `/srv/metropuzzle`（二进制、`.env`、`var/` 数据）。凭据不入库，向队长索取。
-
-- 更新：`CGO_ENABLED=0 GOOS=linux GOARCH=amd64` 交叉编译（先 `pnpm build:web`）→ 上传为 `/srv/metropuzzle/metropuzzle` → `systemctl restart metropuzzle-mvp`。
-- 看图缓存：生成时视觉挖掘按图片 URL 缓存在同一个 SQLite。新环境先跑一次 `genbench -data /srv/metropuzzle/var`（同法交叉编译 `./cmd/genbench`），把 57 个精调点位的看图结果预热进库，现场生成即可全部命中缓存（实测热缓存 13–22 秒）。
-- 同机还有一个**无关的** `metropuzzle.service`（`/opt/metropuzzle`，Node，127.0.0.1:4173），名字相近，切勿改动其 unit、用户或目录。
-
 ## 哲学
 
 我们要讲的不是"AI 做了个解谜游戏"，而是:

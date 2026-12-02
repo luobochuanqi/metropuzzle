@@ -107,10 +107,6 @@ pnpm build
 
 检查：`pnpm check`（前端类型检查 + `go vet` + `go test`）。
 
-## 部署
-
-演示环境 <http://101.200.145.184:5090>（systemd 服务 `metropuzzle-mvp`，目录 `/srv/metropuzzle`）。更新流程与注意事项见 [`AGENTS.md`](AGENTS.md#部署)，服务器凭据向队长索取。
-
 ## 当前进度（分支 `feat/v2-ux`）
 
 已可用（本地全链路走通：生成 → 详情 → 签约展开 → 游玩 → 答题 → 终局 → 结算 → 海报；社区发帖 / 点赞、活动报名 / 发布）：
